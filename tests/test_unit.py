@@ -13,9 +13,24 @@ from app.pipeline import (
     PipelineValidationError,
     compute_plan_window,
     grade_mcq_deterministically,
+    run_plan_step,
     validate_and_normalize_plan_durations,
+    validate_plan_day_structure,
 )
-from app.schemas import DailyPlanItem, QuizOption, QuizQuestionLLM, StudyPlanLLM, StudySession
+from app.schemas import DailyPlanItem, QuizOption, QuizQuestionLLM, StudyPlanLLM, StudySession, WeakTopic
+
+
+class MockPlanClient:
+    """Yalnızca birim testleri için kullanılan sahte (mock) LLM istemcisi."""
+
+    def __init__(self, responses):
+        self._responses = list(responses)
+        self.call_count = 0
+
+    def generate_structured(self, system_prompt, user_prompt, schema_cls):
+        self.call_count += 1
+        item = self._responses[min(self.call_count - 1, len(self._responses) - 1)]
+        return item, item.model_dump_json(), 0.1
 
 
 class DeterministicLogicTests(unittest.TestCase):
@@ -119,6 +134,121 @@ class DeterministicLogicTests(unittest.TestCase):
             extract_text_from_upload("not.docx", b"hello")
         with self.assertRaises(NoteParseError):
             extract_text_from_upload("bos.pdf", b"%PDF-1.4 invalid")
+
+    def test_plan_day_structure_validation(self):
+        def _make_plan(day_nums, empty_day=None):
+            return StudyPlanLLM(
+                is_realistic=True,
+                feasibility_warning=None,
+                daily_plan=[
+                    DailyPlanItem(
+                        day=d,
+                        date_label=f"Gün {d}",
+                        sessions=[] if d == empty_day else [StudySession(topic="Konu", duration_minutes=30, task="Özet")],
+                    )
+                    for d in day_nums
+                ],
+                remaining_period_note=None,
+                motivation_note="Başarılar!",
+            )
+
+        ok, issues = validate_plan_day_structure(_make_plan([1, 2, 3]), planned_days=3)
+        self.assertTrue(ok)
+        self.assertEqual(issues, [])
+
+        ok_missing, issues_missing = validate_plan_day_structure(_make_plan([1, 2]), planned_days=3)
+        self.assertFalse(ok_missing)
+        self.assertTrue(any("Beklenen gün sayısı 3" in i for i in issues_missing))
+
+        ok_dup, issues_dup = validate_plan_day_structure(_make_plan([1, 2, 2]), planned_days=3)
+        self.assertFalse(ok_dup)
+        self.assertTrue(any("tekrar" in i for i in issues_dup))
+
+        ok_start, issues_start = validate_plan_day_structure(_make_plan([2, 3, 4]), planned_days=3)
+        self.assertFalse(ok_start)
+        self.assertTrue(any("1..3" in i for i in issues_start))
+
+        ok_empty, issues_empty = validate_plan_day_structure(_make_plan([1, 2], empty_day=2), planned_days=2)
+        self.assertFalse(ok_empty)
+        self.assertTrue(any("Oturum içermeyen" in i for i in issues_empty))
+
+    def test_plan_retry_behavior_app_vs_test_mode(self):
+        incomplete = StudyPlanLLM(
+            is_realistic=True,
+            feasibility_warning=None,
+            daily_plan=[
+                DailyPlanItem(
+                    day=1,
+                    date_label="Gün 1",
+                    sessions=[StudySession(topic="T1", duration_minutes=30, task="Tekrar")],
+                )
+            ],
+            remaining_period_note=None,
+            motivation_note="Devam!",
+        )
+        complete = StudyPlanLLM(
+            is_realistic=True,
+            feasibility_warning=None,
+            daily_plan=[
+                DailyPlanItem(
+                    day=d,
+                    date_label=f"Gün {d}",
+                    sessions=[StudySession(topic="T1", duration_minutes=30, task="Tekrar")],
+                )
+                for d in [1, 2, 3]
+            ],
+            remaining_period_note=None,
+            motivation_note="Devam!",
+        )
+        weak = [WeakTopic(topic="T1", priority="yuksek", reason="Eksik")]
+
+        # Uygulama modu (retry=True): ilk eksik, ikinci tam -> 2 çağrıda düzelir, uyarı yok
+        mock_recover = MockPlanClient([incomplete, complete])
+        resp_ok, _, _, _ = run_plan_step(
+            client=mock_recover,
+            weak_topics=weak,
+            exam_date_str="2026-12-26",
+            daily_hours=2.0,
+            overall_score=60,
+            prompt_version="v3",
+            reference_date=date(2026, 12, 23),
+            retry_on_incomplete_days=True,
+        )
+        self.assertEqual(mock_recover.call_count, 2)
+        self.assertTrue(resp_ok.day_count_check_passed)
+        self.assertIsNone(resp_ok.day_count_warning)
+
+        # Uygulama modu (retry=True): iki kez eksik -> Türkçe uyarı ile döner
+        mock_still_bad = MockPlanClient([incomplete, incomplete])
+        resp_warn, _, _, _ = run_plan_step(
+            client=mock_still_bad,
+            weak_topics=weak,
+            exam_date_str="2026-12-26",
+            daily_hours=2.0,
+            overall_score=60,
+            prompt_version="v3",
+            reference_date=date(2026, 12, 23),
+            retry_on_incomplete_days=True,
+        )
+        self.assertEqual(mock_still_bad.call_count, 2)
+        self.assertFalse(resp_warn.day_count_check_passed)
+        self.assertIsNotNone(resp_warn.day_count_warning)
+
+        # Test modu (retry=False): yeniden üretme yapmaz, ham hatayı gizlemez
+        mock_test_mode = MockPlanClient([incomplete, complete])
+        resp_raw, _, _, _ = run_plan_step(
+            client=mock_test_mode,
+            weak_topics=weak,
+            exam_date_str="2026-12-26",
+            daily_hours=2.0,
+            overall_score=60,
+            prompt_version="v3",
+            reference_date=date(2026, 12, 23),
+            adjust_overflow=False,
+            retry_on_incomplete_days=False,
+        )
+        self.assertEqual(mock_test_mode.call_count, 1)
+        self.assertFalse(resp_raw.day_count_check_passed)
 
 
 if __name__ == "__main__":

@@ -204,6 +204,7 @@ def create_study_plan(payload: PlanRequest):
             overall_score=evaluation.overall_score,
             prompt_version=version,
             adjust_overflow=True,
+            retry_on_incomplete_days=True,
         )
     )
     return plan_response

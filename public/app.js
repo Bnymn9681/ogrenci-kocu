@@ -57,6 +57,7 @@ const els = {
   planOutput: document.getElementById("plan-output"),
   planMeta: document.getElementById("plan-meta"),
   planWarning: document.getElementById("plan-warning"),
+  planDayWarning: document.getElementById("plan-day-warning"),
   planAdjustedNote: document.getElementById("plan-adjusted-note"),
   planDays: document.getElementById("plan-days"),
   planRemainingBox: document.getElementById("plan-remaining-box"),
@@ -396,6 +397,13 @@ function renderPlan(data) {
     els.planWarning.classList.remove("hidden");
   } else {
     els.planWarning.classList.add("hidden");
+  }
+
+  if (data.day_count_warning) {
+    els.planDayWarning.textContent = data.day_count_warning;
+    els.planDayWarning.classList.remove("hidden");
+  } else {
+    els.planDayWarning.classList.add("hidden");
   }
 
   if (data.duration_adjusted_note) {

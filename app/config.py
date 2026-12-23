@@ -8,7 +8,7 @@ load_dotenv(BASE_DIR / ".env")
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 GEMINI_THINKING_LEVEL: str = os.getenv("GEMINI_THINKING_LEVEL", "LOW").strip().upper() or "LOW"
-DEFAULT_PROMPT_VERSION: str = os.getenv("PROMPT_VERSION", "v2").strip() or "v2"
+DEFAULT_PROMPT_VERSION: str = os.getenv("PROMPT_VERSION", "v3").strip() or "v3"
 
 MAX_NOTES_CHARS: int = 15000
 MIN_NOTES_CHARS: int = 20

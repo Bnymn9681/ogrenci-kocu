@@ -311,6 +311,31 @@ def build_plan_user_prompt(
     )
 
 
+def validate_plan_day_structure(
+    llm_plan: StudyPlanLLM,
+    planned_days: int,
+) -> Tuple[bool, List[str]]:
+    """daily_plan uzunluğunun planned_days ile eşleştiğini, gün numaralarının 1..planned_days eksiksiz ve tekrarsız olduğunu kontrol eder."""
+    issues: List[str] = []
+    days = llm_plan.daily_plan or []
+
+    if len(days) != planned_days:
+        issues.append(f"Beklenen gün sayısı {planned_days}, modelin ürettiği gün sayısı {len(days)}.")
+
+    day_nums = [d.day for d in days]
+    expected_nums = list(range(1, planned_days + 1))
+    if len(set(day_nums)) != len(day_nums):
+        issues.append(f"Gün numaralarında tekrar var: {day_nums}.")
+    elif day_nums != expected_nums:
+        issues.append(f"Gün numaraları 1..{planned_days} arasında eksiksiz ve sıralı değil: {day_nums}.")
+
+    empty_days = [d.day for d in days if not d.sessions]
+    if empty_days:
+        issues.append(f"Oturum içermeyen günler var: {empty_days}.")
+
+    return len(issues) == 0, issues
+
+
 def validate_and_normalize_plan_durations(
     llm_plan: StudyPlanLLM,
     daily_max_minutes: int,
@@ -373,11 +398,33 @@ def run_plan_step(
     prompt_version: str,
     reference_date: Optional[date] = None,
     adjust_overflow: bool = True,
+    retry_on_incomplete_days: bool = False,
 ) -> Tuple[PlanResponse, StudyPlanLLM, str, float]:
     window = compute_plan_window(exam_date_str, daily_hours, reference_date=reference_date)
     system_prompt = load_prompt("plan", prompt_version)
     user_prompt = build_plan_user_prompt(weak_topics, window, overall_score)
     llm_plan, raw_text, elapsed = client.generate_structured(system_prompt, user_prompt, StudyPlanLLM)
+
+    day_ok, day_issues = validate_plan_day_structure(llm_plan, window["planned_days"])
+    if retry_on_incomplete_days and not day_ok:
+        retry_prompt = (
+            user_prompt
+            + "\n\n<DUZELTME_NOTU>\n"
+            + f"Önceki çıktıda gün yapısı eksik veya hatalıydı ({' '.join(day_issues)}). "
+            + f"Lütfen daily_plan listesini tam olarak {window['planned_days']} gün (day: 1..{window['planned_days']}, "
+            + "eksiksiz, tekrarsız ve her günde en az 1 oturum) olacak şekilde yeniden üret.\n"
+            + "</DUZELTME_NOTU>"
+        )
+        llm_plan, raw_text, retry_elapsed = client.generate_structured(system_prompt, retry_prompt, StudyPlanLLM)
+        elapsed = round(elapsed + retry_elapsed, 2)
+        day_ok, day_issues = validate_plan_day_structure(llm_plan, window["planned_days"])
+
+    day_warning = None
+    if not day_ok:
+        day_warning = (
+            f"Uyarı: Plan {window['planned_days']} gün olarak istenmesine rağmen model çıktısında gün yapısı eksik veya tutarsız kaldı "
+            f"({'; '.join(day_issues)}). Mevcut plan aşağıda gösteriliyor."
+        )
 
     validated_days, duration_ok, violations, adj_note = validate_and_normalize_plan_durations(
         llm_plan,
@@ -396,6 +443,9 @@ def run_plan_step(
         duration_check_passed=duration_ok,
         duration_violations=violations,
         duration_adjusted_note=adj_note,
+        day_count_check_passed=day_ok,
+        day_count_issues=day_issues,
+        day_count_warning=day_warning,
         daily_plan=validated_days,
         remaining_period_note=llm_plan.remaining_period_note,
         motivation_note=llm_plan.motivation_note,

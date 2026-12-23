@@ -188,6 +188,9 @@ class PlanResponse(BaseModel):
     duration_check_passed: bool
     duration_violations: List[str] = Field(default_factory=list)
     duration_adjusted_note: Optional[str] = None
+    day_count_check_passed: bool = True
+    day_count_issues: List[str] = Field(default_factory=list)
+    day_count_warning: Optional[str] = None
     daily_plan: List[DailyPlanValidated]
     remaining_period_note: Optional[str] = None
     motivation_note: str

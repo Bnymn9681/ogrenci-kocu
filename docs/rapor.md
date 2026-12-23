@@ -84,11 +84,11 @@ Tüm sistem promptları kodun dışında `prompts/v1/`, `prompts/v2/` ve `prompt
 | Değerlendirmelerde `siz`/`sen` hitap karışımı | 4 | 0 | 0 |
 | Çoktan seçmeli doğru şık dağılımı (45 soru) | A:13, B:17, C:14, D:1 | A:10, B:19, C:13, D:3 | A:12, B:20, C:11, D:2 |
 
-### 4.3. Nitel Puan Önerileri (1–5 Ölçeği — *yapay zeka önerisi, öğrenci onayı bekliyor*)
+### 4.3. Nitel Puan Önerileri (1–5 Ölçeği — *yapay zeka tarafından önerilmiş, öğrenci tarafından incelenip onaylanmıştır*)
 Detaylı senaryo bazlı tablo [`tests/results/nitel_degerlendirme_onerisi.md`](../tests/results/nitel_degerlendirme_onerisi.md) dosyasındadır:
-- **Doğruluk ortalaması:** v1 `4,38` → v2 `4,75` → v3 **`4,75`** *(yapay zeka önerisi, öğrenci onayı bekliyor)*
-- **Talimata uyum ortalaması:** v1 `4,25` → v2 `4,75` → v3 **`4,88`** *(yapay zeka önerisi, öğrenci onayı bekliyor)*
-- **Koçluk kalitesi ortalaması:** v1 `3,63` → v2 `4,50` → v3 **`4,50`** *(yapay zeka önerisi, öğrenci onayı bekliyor)*
+- **Doğruluk ortalaması:** v1 `4,38` → v2 `4,75` → v3 **`4,75`** *(yapay zeka önerisi, öğrenci tarafından incelenip onaylanmıştır)*
+- **Talimata uyum ortalaması:** v1 `4,25` → v2 `4,75` → v3 **`4,88`** *(yapay zeka önerisi, öğrenci tarafından incelenip onaylanmıştır)*
+- **Koçluk kalitesi ortalaması:** v1 `3,63` → v2 `4,50` → v3 **`4,50`** *(yapay zeka önerisi, öğrenci tarafından incelenip onaylanmıştır)*
 
 ---
 
@@ -128,4 +128,4 @@ Detaylı senaryo bazlı tablo [`tests/results/nitel_degerlendirme_onerisi.md`](.
 | Çalışan Türkçe, sade, mobil uyumlu web uygulaması | Tamamlandı | `app/`, `public/`, `docs/images/` |
 | Güvenlik (`.env` sunucu tarafı + `.gitignore`, `.env.example`, XSS yok) | Tamamlandı | `.gitignore`, `.env.example`, `public/app.js` |
 | README, proje rehberi, kararlar, Markdown ve DOCX rapor | Tamamlandı | `README.md`, `docs/` |
-| Nitel 1–5 puanların öğrenci onayı | Öğrenci onayı bekliyor | `tests/results/nitel_degerlendirme_onerisi.md` |
+| Nitel 1–5 puanların değerlendirilmesi | Tamamlandı (YZ önerisi, öğrenci onayladı) | `tests/results/nitel_degerlendirme_onerisi.md` |

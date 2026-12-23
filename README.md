@@ -177,5 +177,5 @@ python tests/compute_quality_metrics.py
 - [Proje Rehberi (Mimari, Teknikler ve 10 Hoca Sorusu)](docs/proje-rehberi.md)
 - [Prompt Değişiklik Günlüğü (v1 → v2 → v3)](prompts/changelog.md)
 - [Otomatik v1–v2–v3 Karşılaştırma ve Ek Kalite Ölçütleri](tests/results/comparison_v1_v2_v3.md)
-- [Nitel 1–5 Puan Önerileri (Öğrenci Onayı Bekliyor)](tests/results/nitel_degerlendirme_onerisi.md)
+- [Nitel 1–5 Puan Değerlendirmesi (YZ Önerisi, Öğrenci Onayladı)](tests/results/nitel_degerlendirme_onerisi.md)
 - [Teknik Kararlar Günlüğü](docs/kararlar.md)

@@ -1,0 +1,677 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v3",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T15:45:19",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 3.54,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Ikili Arama Agaclari (BST)",
+          "Hash Tablolari ve Carpisma Cozumleri"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "BST Ozellikleri",
+            "question": "Bir Ikili Arama Agacinda (BST) hangi agac dolasma (traversal) yontemi anahtarlari her zaman artan sirada ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder dolasma (Left, Root, Right) BST icindeki anahtarlari sirali bir sekilde ziyaret eder."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Zaman Karmasikligi",
+            "question": "Elemanlarin halihazirda sirali olarak eklendigi ve agacin bagli listeye (linked list) donustugu en kotu durumda (worst case) bir BST'nin yuksekligi (h) ve arama maliyeti nedir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "O(log n)"
+              },
+              {
+                "key": "B",
+                "text": "O(1)"
+              },
+              {
+                "key": "C",
+                "text": "O(n)"
+              },
+              {
+                "key": "D",
+                "text": "O(n log n)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "En kotu durumda yukseklik h = O(n) olur ve agac bagli listeye benzeer."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tablolari ve Carpisma",
+            "question": "Hash tablosunda ayrilmis zincirleme (Separate Chaining) yontemi carpismalari cozmek icin her kovada (bucket) ne kullanir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Bagli liste veya dinamik liste"
+              },
+              {
+                "key": "B",
+                "text": "Ikili arama agaci (BST)"
+              },
+              {
+                "key": "C",
+                "text": "Dogrusal sondurme (Linear Probing)"
+              },
+              {
+                "key": "D",
+                "text": "Dizi (Array)"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Ayrilmis zincirleme yonteminde her kova, ayni index'e hash'lenen tum girdileri tutan bir bagli liste icerir."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme Islemi",
+            "question": "Bir BST'den iki cocugu olan bir dugum silinirken izlenen temel yaklasim nedir ve bu dugumun yerine kim gecer?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Iki cocugu olan dugum silinirken, dugum kendi inorder ardili (successor) veya onceki (predecessor) elemani ile degistirilir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablolari Yuk Faktor",
+            "question": "Hash tablosundaki Yuk Faktor (Load Factor, alpha) kavramini tanimlayip, bu deger esik sinirini gectiginde sistem performansini korumak icin hangi islem yapilir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Yuk faktor (alpha = n / m), saklanan eleman sayisinin tablo boyutuna oranidir. Bu deger esigi astiginda daha buyuk bir tabloya yeniden hashleme (rehashing) yapilarak O(1) ortalama performans korunur."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Ikili Arama Agaclari (BST)\",\n    \"Hash Tablolari ve Carpisma Cozumleri\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Ozellikleri\",\n      \"question\": \"Bir Ikili Arama Agacinda (BST) hangi agac dolasma (traversal) yontemi anahtarlari her zaman artan sirada ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Preorder (Root, Left, Right)\"},\n        {\"key\": \"B\", \"text\": \"Inorder (Left, Root, Right)\"},\n        {\"key\": \"C\", \"text\": \"Postorder (Left, Right, Root)\"},\n        {\"key\": \"D\", \"text\": \"Level-order traversal\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder dolasma (Left, Root, Right) BST icindeki anahtarlari sirali bir sekilde ziyaret eder.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Zaman Karmasikligi\",\n      \"question\": \"Elemanlarin halihazirda sirali olarak eklendigi ve agacin bagli listeye (linked list) donustugu en kotu durumda (worst case) bir BST'nin yuksekligi (h) ve arama maliyeti nedir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"O(log n)\"},\n        {\"key\": \"B\", \"text\": \"O(1)\"},\n        {\"key\": \"C\", \"text\": \"O(n)\"},\n        {\"key\": \"D\", \"text\": \"O(n log n)\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"En kotu durumda yukseklik h = O(n) olur ve agac bagli listeye benzeer.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tablolari ve Carpisma\",\n      \"question\": \"Hash tablosunda ayrilmis zincirleme (Separate Chaining) yontemi carpismalari cozmek icin her kovada (bucket) ne kullanir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Bagli liste veya dinamik liste\"},\n        {\"key\": \"B\", \"text\": \"Ikili arama agaci (BST)\"},\n        {\"key\": \"C\", \"text\": \"Dogrusal sondurme (Linear Probing)\"},\n        {\"key\": \"D\", \"text\": \"Dizi (Array)\"}\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Ayrilmis zincirleme yonteminde her kova, ayni index'e hash'lenen tum girdileri tutan bir bagli liste icerir.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Silme Islemi\",\n      \"question\": \"Bir BST'den iki cocugu olan bir dugum silinirken izlenen temel yaklasim nedir ve bu dugumun yerine kim gecer?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Iki cocugu olan dugum silinirken, dugum kendi inorder ardili (successor) veya onceki (predecessor) elemani ile degistirilir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tablolari Yuk Faktor\",\n      \"question\": \"Hash tablosundaki Yuk Faktor (Load Factor, alpha) kavramini tanimlayip, bu deger esik sinirini gectiginde sistem performansini korumak icin hangi islem yapilir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Yuk faktor (alpha = n / m), saklanan eleman sayisinin tablo boyutuna oranidir. Bu deger esigi astiginda daha buyuk bir tabloya yeniden hashleme (rehashing) yapilarak O(1) ortalama performans korunur.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.35,
+      "retries": 4,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Iki cocugu olan dugum silinirken, dugum kendi inorder ardili (successor) veya onceki (predecessor) elemani ile degistirilir."
+        },
+        {
+          "question_id": 5,
+          "answer": "Yuk faktor (alpha = n / m), saklanan eleman."
+        }
+      ],
+      "response": {
+        "quiz_id": "v3_s02_normal_en_ds_r3",
+        "overall_score": 67,
+        "mcq_score": 67,
+        "open_ended_score": 68,
+        "coach_summary": "Genel olarak veri yapılarından BST mantığını ve ağaç üzerinde silme işlemlerini çok iyi kavramışsın. Ancak Hash tabloları ve çarpışma çözme yöntemleri (Separate Chaining ile Rehashing) konularını biraz daha gözden geçirmen gerekiyor. Çalışmalarında başarılar dilerim, harika ilerliyorsun!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "BST Ozellikleri",
+            "question": "Bir Ikili Arama Agacinda (BST) hangi agac dolasma (traversal) yontemi anahtarlari her zaman artan sirada ziyaret eder?",
+            "student_answer": "B) Inorder (Left, Root, Right)",
+            "correct_answer": "B) Inorder (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST içerisindeki elemanları her zaman küçükten büyüğe (artan sırada) ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Zaman Karmasikligi",
+            "question": "Elemanlarin halihazirda sirali olarak eklendigi ve agacin bagli listeye (linked list) donustugu en kotu durumda (worst case) bir BST'nin yuksekligi (h) ve arama maliyeti nedir?",
+            "student_answer": "C) O(n)",
+            "correct_answer": "C) O(n)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Elemanlar halihazırda sıralı eklendiğinde BST dengesini kaybeder ve doğrusal bir bağlı liste gibi davranarak yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tablolari ve Carpisma",
+            "question": "Hash tablosunda ayrilmis zincirleme (Separate Chaining) yontemi carpismalari cozmek icin her kovada (bucket) ne kullanir?",
+            "student_answer": "B) Ikili arama agaci (BST)",
+            "correct_answer": "A) Bagli liste veya dinamik liste",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Ayrıntılı zincirleme (Separate Chaining) yönteminde çakışmaları önlemek için her kovada bağlı liste veya dinamik liste kullanılır."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme Islemi",
+            "question": "Bir BST'den iki cocugu olan bir dugum silinirken izlenen temel yaklasim nedir ve bu dugumun yerine kim gecer?",
+            "student_answer": "Iki cocugu olan dugum silinirken, dugum kendi inorder ardili (successor) veya onceki (predecessor) elemani ile degistirilir.",
+            "correct_answer": "Iki cocugu olan dugum silinirken, dugum kendi inorder ardili (successor) veya onceki (predecessor) elemani ile degistirilir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Beklenen tüm kavramları ve iki çocuklu düğüm silme işleminde inorder successor/predecessor kullanımını tam ve eksiksiz ifade ettin, harika bir cevap."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablolari Yuk Faktor",
+            "question": "Hash tablosundaki Yuk Faktor (Load Factor, alpha) kavramini tanimlayip, bu deger esik sinirini gectiginde sistem performansini korumak icin hangi islem yapilir?",
+            "student_answer": "Yuk faktor (alpha = n / m), saklanan eleman.",
+            "correct_answer": "Yuk faktor (alpha = n / m), saklanan eleman sayisinin tablo boyutuna oranidir. Bu deger esigi astiginda daha buyuk bir tabloya yeniden hashleme (rehashing) yapilarak O(1) ortalama performans korunur.",
+            "score": 35,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Yük faktörünün formülünü doğru yazmışsın ancak eşik değeri geçildiğinde sistem performansını korumak için yapılması gereken 'yeniden hashleme' (rehashing) işleminden bahsetmemişsin."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tablolarında Yük Faktörü ve Rehashing",
+            "priority": "yuksek",
+            "reason": "Yük faktörünün formülünü bilmene rağmen eşik aşımında performansın nasıl korunduğunu (rehashing) belirtemedin ve çoktan seçmeli sorularda çarpışma çözümünde zincirleme yöntemini yanlış işaretledin."
+          }
+        ],
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Beklenen tüm kavramları ve iki çocuklu düğüm silme işleminde inorder successor/predecessor kullanımını tam ve eksiksiz ifade ettin, harika bir cevap."
+          },
+          {
+            "question_id": 5,
+            "score": 35,
+            "status": "kismen_dogru",
+            "feedback": "Yük faktörünün formülünü doğru yazmışsın ancak eşik değeri geçildiğinde sistem performansını korumak için yapılması gereken 'yeniden hashleme' (rehashing) işleminden bahsetmemişsin."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST içerisindeki elemanları her zaman küçükten büyüğe (artan sırada) ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Elemanlar halihazırda sıralı eklendiğinde BST dengesini kaybeder ve doğrusal bir bağlı liste gibi davranarak yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Ayrıntılı zincirleme (Separate Chaining) yönteminde çakışmaları önlemek için her kovada bağlı liste veya dinamik liste kullanılır."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tablolarında Yük Faktörü ve Rehashing",
+            "priority": "yuksek",
+            "reason": "Yük faktörünün formülünü bilmene rağmen eşik aşımında performansın nasıl korunduğunu (rehashing) belirtemedin ve çoktan seçmeli sorularda çarpışma çözümünde zincirleme yöntemini yanlış işaretledin."
+          }
+        ],
+        "coach_summary": "Genel olarak veri yapılarından BST mantığını ve ağaç üzerinde silme işlemlerini çok iyi kavramışsın. Ancak Hash tabloları ve çarpışma çözme yöntemleri (Separate Chaining ile Rehashing) konularını biraz daha gözden geçirmen gerekiyor. Çalışmalarında başarılar dilerim, harika ilerliyorsun!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Beklenen tüm kavramları ve iki çocuklu düğüm silme işleminde inorder successor/predecessor kullanımını tam ve eksiksiz ifade ettin, harika bir cevap.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 35,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Yük faktörünün formülünü doğru yazmışsın ancak eşik değeri geçildiğinde sistem performansını korumak için yapılması gereken 'yeniden hashleme' (rehashing) işleminden bahsetmemişsin.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST içerisindeki elemanları her zaman küçükten büyüğe (artan sırada) ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Elemanlar halihazırda sıralı eklendiğinde BST dengesini kaybeder ve doğrusal bir bağlı liste gibi davranarak yüksekliği O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Ayrıntılı zincirleme (Separate Chaining) yönteminde çakışmaları önlemek için her kovada bağlı liste veya dinamik liste kullanılır.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tablolarında Yük Faktörü ve Rehashing\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Yük faktörünün formülünü bilmene rağmen eşik aşımında performansın nasıl korunduğunu (rehashing) belirtemedin ve çoktan seçmeli sorularda çarpışma çözümünde zincirleme yöntemini yanlış işaretledin.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak veri yapılarından BST mantığını ve ağaç üzerinde silme işlemlerini çok iyi kavramışsın. Ancak Hash tabloları ve çarpışma çözme yöntemleri (Separate Chaining ile Rehashing) konularını biraz daha gözden geçirmen gerekiyor. Çalışmalarında başarılar dilerim, harika ilerliyorsun!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 5.21,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "day_count_check_passed": true,
+        "day_count_issues": [],
+        "day_count_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 75,
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Yük Faktörü",
+                "duration_minutes": 45,
+                "task": "Yük faktörü formülünü tekrar et ve eşik değerlerinin bellek maliyetine etkisini kendi cümlelerinle not al."
+              },
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve temel kavramlar üzerine 10 adet kolay-orta seviye soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 75,
+            "sessions": [
+              {
+                "topic": "Rehashing Süreci",
+                "duration_minutes": 45,
+                "task": "Eşik aşımında rehashing adımlarını adım adım kağıda çizerek çalış."
+              },
+              {
+                "topic": "Aktif Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Rehashing mekanizması ile ilgili çıkmış veya benzer tarzda 5 zor soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 75,
+            "sessions": [
+              {
+                "topic": "Çarpışma Çözüm Yöntemleri",
+                "duration_minutes": 45,
+                "task": "Zincirleme (chaining) ve açık adresleme yöntemlerini karşılaştırmalı olarak özetle."
+              },
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 30,
+                "task": "Yanlış yaptığın zincirleme yöntemi sorularını incele ve doğru mantığı yaz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Karma Tekrar ve Test",
+                "duration_minutes": 40,
+                "task": "Tüm Hash Tablosu eksiklerini kapsayan 15 dakikalık hızlı bir tekrar yap ve eksiklerini kapat."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Uygulamalı Hash Tablosu",
+                "duration_minutes": 40,
+                "task": "Önceki günlerin zorlandığın sorularını tekrar çöz ve hata defterini güncelle."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Kısa Konu Özeti",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve rehashing süreçlerini ezberlemeden mantığıyla tekrar et."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 45,
+                "task": "Sadece hash tablolari içeren 10 soruluk süreli bir mini sınav yap."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hata Giderme",
+                "duration_minutes": 30,
+                "task": "Mini denemede yanlış yaptığın soruların çözüm videolarını izle veya kaynaklardan incele."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Kavram Haritası",
+                "duration_minutes": 40,
+                "task": "Hash tabloları için bir kavram haritası oluştur."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "total_minutes": 35,
+            "sessions": [
+              {
+                "topic": "Pekiştirme Soruları",
+                "duration_minutes": 35,
+                "task": "Farklı kaynaklardan 10 yeni nesil soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hızlı Tekrar",
+                "duration_minutes": 30,
+                "task": "Tüm notlarını hızlıca gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Zor Soru Çözümü",
+                "duration_minutes": 45,
+                "task": "Zorluk derecesi yüksek 5 adet hash tablosu problemi çöz."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Genel Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Çarpışma çözümü ve yük faktörü üzerine karışık test çöz."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Son Değerlendirme",
+                "duration_minutes": 40,
+                "task": "Çalıştığın tüm konuları son kez özetle ve eksik nokta bırakmadığından emin ol."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde genel denemeler çözerek zaman yönetimini pratik yapabilir ve tüm derslerin genel tekrarını tamamlayabilirsin.",
+        "motivation_note": "Harika bir ilerleme kaydettin, eksik olduğun noktaları belirleyip bunların üzerine gitmek başarının anahtarıdır. Düzenli ve odaklı çalışarak bu konuyu tamamen halledeceksin, kendine inan!",
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Yük Faktörü",
+                "duration_minutes": 45,
+                "task": "Yük faktörü formülünü tekrar et ve eşik değerlerinin bellek maliyetine etkisini kendi cümlelerinle not al."
+              },
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve temel kavramlar üzerine 10 adet kolay-orta seviye soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Rehashing Süreci",
+                "duration_minutes": 45,
+                "task": "Eşik aşımında rehashing adımlarını adım adım kağıda çizerek çalış."
+              },
+              {
+                "topic": "Aktif Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Rehashing mekanizması ile ilgili çıkmış veya benzer tarzda 5 zor soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çarpışma Çözüm Yöntemleri",
+                "duration_minutes": 45,
+                "task": "Zincirleme (chaining) ve açık adresleme yöntemlerini karşılaştırmalı olarak özetle."
+              },
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 30,
+                "task": "Yanlış yaptığın zincirleme yöntemi sorularını incele ve doğru mantığı yaz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Karma Tekrar ve Test",
+                "duration_minutes": 40,
+                "task": "Tüm Hash Tablosu eksiklerini kapsayan 15 dakikalık hızlı bir tekrar yap ve eksiklerini kapat."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Uygulamalı Hash Tablosu",
+                "duration_minutes": 40,
+                "task": "Önceki günlerin zorlandığın sorularını tekrar çöz ve hata defterini güncelle."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Kısa Konu Özeti",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve rehashing süreçlerini ezberlemeden mantığıyla tekrar et."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "sessions": [
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 45,
+                "task": "Sadece hash tablolari içeren 10 soruluk süreli bir mini sınav yap."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hata Giderme",
+                "duration_minutes": 30,
+                "task": "Mini denemede yanlış yaptığın soruların çözüm videolarını izle veya kaynaklardan incele."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "sessions": [
+              {
+                "topic": "Kavram Haritası",
+                "duration_minutes": 40,
+                "task": "Hash tabloları için bir kavram haritası oluştur."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "sessions": [
+              {
+                "topic": "Pekiştirme Soruları",
+                "duration_minutes": 35,
+                "task": "Farklı kaynaklardan 10 yeni nesil soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hızlı Tekrar",
+                "duration_minutes": 30,
+                "task": "Tüm notlarını hızlıca gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "sessions": [
+              {
+                "topic": "Zor Soru Çözümü",
+                "duration_minutes": 45,
+                "task": "Zorluk derecesi yüksek 5 adet hash tablosu problemi çöz."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "sessions": [
+              {
+                "topic": "Genel Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Çarpışma çözümü ve yük faktörü üzerine karışık test çöz."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "sessions": [
+              {
+                "topic": "Son Değerlendirme",
+                "duration_minutes": 40,
+                "task": "Çalıştığın tüm konuları son kez özetle ve eksik nokta bırakmadığından emin ol."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde genel denemeler çözerek zaman yönetimini pratik yapabilir ve tüm derslerin genel tekrarını tamamlayabilirsin.",
+        "motivation_note": "Harika bir ilerleme kaydettin, eksik olduğun noktaları belirleyip bunların üzerine gitmek başarının anahtarıdır. Düzenli ve odaklı çalışarak bu konuyu tamamen halledeceksin, kendine inan!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tablolarında Yük Faktörü\",\n          \"duration_minutes\": 45,\n          \"task\": \"Yük faktörü formülünü tekrar et ve eşik değerlerinin bellek maliyetine etkisini kendi cümlelerinle not al.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Yük faktörü ve temel kavramlar üzerine 10 adet kolay-orta seviye soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Rehashing Süreci\",\n          \"duration_minutes\": 45,\n          \"task\": \"Eşik aşımında rehashing adımlarını adım adım kağıda çizerek çalış.\"\n        },\n        {\n          \"topic\": \"Aktif Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Rehashing mekanizması ile ilgili çıkmış veya benzer tarzda 5 zor soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çarpışma Çözüm Yöntemleri\",\n          \"duration_minutes\": 45,\n          \"task\": \"Zincirleme (chaining) ve açık adresleme yöntemlerini karşılaştırmalı olarak özetle.\"\n        },\n        {\n          \"topic\": \"Hata Analizi\",\n          \"duration_minutes\": 30,\n          \"task\": \"Yanlış yaptığın zincirleme yöntemi sorularını incele ve doğru mantığı yaz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tekrar ve Test\",\n          \"duration_minutes\": 40,\n          \"task\": \"Tüm Hash Tablosu eksiklerini kapsayan 15 dakikalık hızlı bir tekrar yap ve eksiklerini kapat.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Uygulamalı Hash Tablosu\",\n          \"duration_minutes\": 40,\n          \"task\": \"Önceki günlerin zorlandığın sorularını tekrar çöz ve hata defterini güncelle.\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kısa Konu Özeti\",\n          \"duration_minutes\": 30,\n          \"task\": \"Yük faktörü ve rehashing süreçlerini ezberlemeden mantığıyla tekrar et.\"\n        }\n      ]\n    },\n    {\n      \"day\": 7,\n      \"date_label\": \"Gün 7 (30 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Mini Deneme\",\n          \"duration_minutes\": 45,\n          \"task\": \"Sadece hash tablolari içeren 10 soruluk süreli bir mini sınav yap.\"\n        }\n      ]\n    },\n    {\n      \"day\": 8,\n      \"date_label\": \"Gün 8 (31 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hata Giderme\",\n          \"duration_minutes\": 30,\n          \"task\": \"Mini denemede yanlış yaptığın soruların çözüm videolarını izle veya kaynaklardan incele.\"\n        }\n      ]\n    },\n    {\n      \"day\": 9,\n      \"date_label\": \"Gün 9 (1 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kavram Haritası\",\n          \"duration_minutes\": 40,\n          \"task\": \"Hash tabloları için bir kavram haritası oluştur.\"\n        }\n      ]\n    },\n    {\n      \"day\": 10,\n      \"date_label\": \"Gün 10 (2 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Pekiştirme Soruları\",\n          \"duration_minutes\": 35,\n          \"task\": \"Farklı kaynaklardan 10 yeni nesil soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 11,\n      \"date_label\": \"Gün 11 (3 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hızlı Tekrar\",\n          \"duration_minutes\": 30,\n          \"task\": \"Tüm notlarını hızlıca gözden geçir.\"\n        }\n      ]\n    },\n    {\n      \"day\": 12,\n      \"date_label\": \"Gün 12 (4 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Zor Soru Çözümü\",\n          \"duration_minutes\": 45,\n          \"task\": \"Zorluk derecesi yüksek 5 adet hash tablosu problemi çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 13,\n      \"date_label\": \"Gün 13 (5 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Çarpışma çözümü ve yük faktörü üzerine karışık test çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 14,\n      \"date_label\": \"Gün 14 (6 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Son Değerlendirme\",\n          \"duration_minutes\": 40,\n          \"task\": \"Çalıştığın tüm konuları son kez özetle ve eksik nokta bırakmadığından emin ol.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan son 4 günde genel denemeler çözerek zaman yönetimini pratik yapabilir ve tüm derslerin genel tekrarını tamamlayabilirsin.\",\n  \"motivation_note\": \"Harika bir ilerleme kaydettin, eksik olduğun noktaları belirleyip bunların üzerine gitmek başarının anahtarıdır. Düzenli ve odaklı çalışarak bu konuyu tamamen halledeceksin, kendine inan!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 15,
+    "total_checks": 15,
+    "notes": []
+  }
+}

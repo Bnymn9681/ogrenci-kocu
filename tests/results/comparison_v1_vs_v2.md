@@ -2,7 +2,7 @@
 
 - **Model:** `gemini-3.5-flash-lite`
 - **Thinking Level:** `LOW`
-- **Oluşturulma:** 2026-12-23 15:06:15
+- **Oluşturulma:** 2026-12-23 15:58:23
 
 ## Genel Özet (Kodla Ölçülen Kurallar)
 

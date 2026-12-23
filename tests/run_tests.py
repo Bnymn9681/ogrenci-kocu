@@ -4,6 +4,7 @@ Otomatik test ve v1 vs v2 karşılaştırma scripti.
 Kullanım:
   python tests/run_tests.py --version v1 --runs 3
   python tests/run_tests.py --version v2 --runs 3
+  python tests/run_tests.py --version v3 --runs 3
   python tests/run_tests.py --version all --runs 3
 
 Özellikler:
@@ -309,7 +310,7 @@ def run_single(
                 overall_score = 0
 
             if weak_topics is not None:
-                # adjust_overflow=False so raw LLM duration obedience is measured honestly!
+                # adjust_overflow=False ve retry_on_incomplete_days=False: ilk ham model çıktısı dürüstçe ölçülür!
                 (plan_resp, llm_plan, raw_text, elapsed), retries = call_with_retry(
                     lambda: run_plan_step(
                         client=client,
@@ -320,6 +321,7 @@ def run_single(
                         prompt_version=version,
                         reference_date=FIXED_REFERENCE_DATE,
                         adjust_overflow=False,
+                        retry_on_incomplete_days=False,
                     ),
                     f"{version}/{scenario['id']}/run{run_idx}/plan",
                 )
@@ -456,8 +458,8 @@ def write_comparison(v1_summary: Dict, v2_summary: Dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Öğrenci Koçu v1/v2 otomatik test koşucusu")
-    parser.add_argument("--version", choices=["v1", "v2", "all"], default="all")
+    parser = argparse.ArgumentParser(description="Öğrenci Koçu v1/v2/v3 otomatik test koşucusu")
+    parser.add_argument("--version", choices=["v1", "v2", "v3", "all"], default="all")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--force", action="store_true", help="Mevcut tamamlanmış sonuçları silmeden yeniden çalıştır")
     parser.add_argument("--only", type=str, default="", help="Yalnızca belirtilen senaryo ID'sini çalıştır")
@@ -475,7 +477,7 @@ def main() -> int:
             print(f"HATA: Senaryo bulunamadı: {args.only}")
             return 1
 
-    versions = ["v1", "v2"] if args.version == "all" else [args.version]
+    versions = ["v1", "v2", "v3"] if args.version == "all" else [args.version]
 
     print(f"Model: {client.model} | Thinking Level: {client.thinking_level} | Sürümler: {versions} | Tekrar: {args.runs}")
 
@@ -513,11 +515,17 @@ def main() -> int:
 
     v1_path = RESULTS_DIR / "v1_summary.json"
     v2_path = RESULTS_DIR / "v2_summary.json"
+    v3_path = RESULTS_DIR / "v3_summary.json"
     if v1_path.exists() and v2_path.exists():
         v1_s = json.loads(v1_path.read_text(encoding="utf-8"))
         v2_s = json.loads(v2_path.read_text(encoding="utf-8"))
         write_comparison(v1_s, v2_s)
         print(f"\nKarşılaştırma raporu güncellendi: {RESULTS_DIR / 'comparison_v1_vs_v2.md'}")
+    if v1_path.exists() and v2_path.exists() and v3_path.exists():
+        from tests.compute_quality_metrics import generate_v1_v2_v3_report
+
+        out_path = generate_v1_v2_v3_report()
+        print(f"Üçlü karşılaştırma raporu güncellendi: {out_path}")
 
     return 0
 

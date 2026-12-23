@@ -1,0 +1,657 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v3",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T15:44:43",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 4.65,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "İkili Arama Ağacı (BST)",
+          "Hash Tabloları ve Çakışma Çözümleme"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "BST Sıralama Özelliği",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order (Breadth-first)"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder dolaşma yöntemi, BST içerisindeki elemanları sol alt ağaç, kök ve sağ alt ağaç sırasıyla ziyaret ederek artan sırada verir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum senaryosunda, dengesiz bir BST'nin yüksekliği (h) ve işlem süreleri hangi ifadeye dönüşür?",
+            "options": [
+              {
+                "key": "A",
+                "text": "h = O(log n)"
+              },
+              {
+                "key": "B",
+                "text": "h = O(1)"
+              },
+              {
+                "key": "C",
+                "text": "h = O(n) ve tek yönlü bağlı liste yapısı oluşur"
+              },
+              {
+                "key": "D",
+                "text": "h = O(n log n)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Sıralı ekleme durumunda ağaç bozulur ve yüksekliği O(n) olan bağlı bir listeye dönüşür."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları Çakışma Çözümleme",
+            "question": "Açık adresleme yöntemlerinden biri olan Doğrusal Propleme (Linear Probing) ait en büyük dezavantaj aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Birincil kümelenme (primary clustering) sorununa yol açması"
+              },
+              {
+                "key": "B",
+                "text": "Her bir kovada ayrı bir bağlı liste tutulmasını zorunlu kılması"
+              },
+              {
+                "key": "C",
+                "text": "Arama süresini her koşulda O(n) seviyesine düşürmesi"
+              },
+              {
+                "key": "D",
+                "text": "Yük faktörünün (load factor) her zaman 0 olması gerekliliği"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Doğrusal probing yöntemi, çakışma durumunda bir sonraki boş slotu ararken birincil kümelenme (primary clustering) problemi yaratabilir."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemleri",
+            "question": "Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu kısaca açıkla.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Silme işlemi üç senaryoda incelenir: 1) Yaprak (leaf) düğümün silinmesi, 2) Tek çocuğu olan düğümün silinmesi, 3) İki çocuğu olan düğümün silinmesi (yerine inorder ardılı veya öncülü geçirilir)."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tabloları ve Yük Faktörü",
+            "question": "Hash tablolarında yük faktörü (load factor, alpha) kavramını tanımlayarak performans açısından neden önemli olduğunu açıkla.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n/m). Bu oran belirli bir eşiği aştığında yeniden rehashing yapılarak ortalama O(1) arrama, ekleme ve silme performansı korunur."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"İkili Arama Ağacı (BST)\",\n    \"Hash Tabloları ve Çakışma Çözümleme\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Sıralama Özelliği\",\n      \"question\": \"Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Preorder (Root, Left, Right)\"},\n        {\"key\": \"B\", \"text\": \"Inorder (Left, Root, Right)\"},\n        {\"key\": \"C\", \"text\": \"Postorder (Left, Right, Root)\"},\n        {\"key\": \"D\", \"text\": \"Level-order (Breadth-first)\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder dolaşma yöntemi, BST içerisindeki elemanları sol alt ağaç, kök ve sağ alt ağaç sırasıyla ziyaret ederek artan sırada verir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Karmaşıklığı\",\n      \"question\": \"Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum senaryosunda, dengesiz bir BST'nin yüksekliği (h) ve işlem süreleri hangi ifadeye dönüşür?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"h = O(log n)\"},\n        {\"key\": \"B\", \"text\": \"h = O(1)\"},\n        {\"key\": \"C\", \"text\": \"h = O(n) ve tek yönlü bağlı liste yapısı oluşur\"},\n        {\"key\": \"D\", \"text\": \"h = O(n log n)\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Sıralı ekleme durumunda ağaç bozulur ve yüksekliği O(n) olan bağlı bir listeye dönüşür.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tabloları Çakışma Çözümleme\",\n      \"question\": \"Açık adresleme yöntemlerinden biri olan Doğrusal Propleme (Linear Probing) ait en büyük dezavantaj aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Birincil kümelenme (primary clustering) sorununa yol açması\"},\n        {\"key\": \"B\", \"text\": \"Her bir kovada ayrı bir bağlı liste tutulmasını zorunlu kılması\"},\n        {\"key\": \"C\", \"text\": \"Arama süresini her koşulda O(n) seviyesine düşürmesi\"},\n        {\"key\": \"D\", \"text\": \"Yük faktörünün (load factor) her zaman 0 olması gerekliliği\"}\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Doğrusal probing yöntemi, çakışma durumunda bir sonraki boş slotu ararken birincil kümelenme (primary clustering) problemi yaratabilir.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Silme İşlemleri\",\n      \"question\": \"Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu kısaca açıkla.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Silme işlemi üç senaryoda incelenir: 1) Yaprak (leaf) düğümün silinmesi, 2) Tek çocuğu olan düğümün silinmesi, 3) İki çocuğu olan düğümün silinmesi (yerine inorder ardılı veya öncülü geçirilir).\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n      \"question\": \"Hash tablolarında yük faktörü (load factor, alpha) kavramını tanımlayarak performans açısından neden önemli olduğunu açıkla.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n/m). Bu oran belirli bir eşiği aştığında yeniden rehashing yapılarak ortalama O(1) arrama, ekleme ve silme performansı korunur.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.8,
+      "retries": 1,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Silme işlemi üç senaryoda incelenir: 1) Yaprak (leaf) düğümün silinmesi, 2) Tek çocuğu olan düğümün silinmesi, 3) İki çocuğu olan düğümün silinmesi (yerine inorder ardılı veya öncülü geçirilir)."
+        },
+        {
+          "question_id": 5,
+          "answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır."
+        }
+      ],
+      "response": {
+        "quiz_id": "v3_s02_normal_en_ds_r2",
+        "overall_score": 72,
+        "mcq_score": 67,
+        "open_ended_score": 80,
+        "coach_summary": "Genel olarak çalışman oldukça başarılı; özellikle BST özellikleri ve silme adımları konusunu çok iyi kavramışsın. Ancak Hash tablolarında çakışma çözümleme yöntemleri ve yük faktörünün yeniden boyutlandırma (rehashing) ile ilişkisi üzerine biraz daha pratik yapmanı öneririm. Harika bir ilerleme kaydediyorsun, aynı disiplinle çalışmaya devam et!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "BST Sıralama Özelliği",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada ziyaret eder?",
+            "student_answer": "B) Inorder (Left, Root, Right)",
+            "correct_answer": "B) Inorder (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder dolaşma yöntemi (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum senaryosunda, dengesiz bir BST'nin yüksekliği (h) ve işlem süreleri hangi ifadeye dönüşür?",
+            "student_answer": "C) h = O(n) ve tek yönlü bağlı liste yapısı oluşur",
+            "correct_answer": "C) h = O(n) ve tek yönlü bağlı liste yapısı oluşur",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sıralı ekleme durumunda dengesiz BST yüksekliği O(n) olur ve yapı tek yönlü bağlı liste gibi davranır."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları Çakışma Çözümleme",
+            "question": "Açık adresleme yöntemlerinden biri olan Doğrusal Propleme (Linear Probing) ait en büyük dezavantaj aşağıdakilerden hangisidir?",
+            "student_answer": "B) Her bir kovada ayrı bir bağlı liste tutulmasını zorunlu kılması",
+            "correct_answer": "A) Birincil kümelenme (primary clustering) sorununa yol açması",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Doğrusal araştırma (Linear Probing), boş slot ararken birincil kümelenme (primary clustering) sorununa yol açabilir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemleri",
+            "question": "Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu kısaca açıkla.",
+            "student_answer": "Silme işlemi üç senaryoda incelenir: 1) Yaprak (leaf) düğümün silinmesi, 2) Tek çocuğu olan düğümün silinmesi, 3) İki çocuğu olan düğümün silinmesi (yerine inorder ardılı veya öncülü geçirilir).",
+            "correct_answer": "Silme işlemi üç senaryoda incelenir: 1) Yaprak (leaf) düğümün silinmesi, 2) Tek çocuğu olan düğümün silinmesi, 3) İki çocuğu olan düğümün silinmesi (yerine inorder ardılı veya öncülü geçirilir).",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir cevap! BST'den eleman silme işlemlerindeki üç temel durumu eksiksiz ve doğru şekilde ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tabloları ve Yük Faktörü",
+            "question": "Hash tablolarında yük faktörü (load factor, alpha) kavramını tanımlayarak performans açısından neden önemli olduğunu açıkla.",
+            "student_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır.",
+            "correct_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n/m). Bu oran belirli bir eşiği aştığında yeniden rehashing yapılarak ortalama O(1) arrama, ekleme ve silme performansı korunur.",
+            "score": 60,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Yük faktörünün tanımını (n/m) doğru yapmışsın, ancak bu oran eşiği aştığında performansın korunması için yapılması gereken rehashing işleminden ve O(1) performans etkisinden bahsetmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli sorularda doğrusal propleme ile ilgili kümelenme sorusunu yanlış yanıtladın ve yük faktörünün performans etkisini eksik açıkladın."
+          }
+        ],
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir cevap! BST'den eleman silme işlemlerindeki üç temel durumu eksiksiz ve doğru şekilde ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "score": 60,
+            "status": "kismen_dogru",
+            "feedback": "Yük faktörünün tanımını (n/m) doğru yapmışsın, ancak bu oran eşiği aştığında performansın korunması için yapılması gereken rehashing işleminden ve O(1) performans etkisinden bahsetmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder dolaşma yöntemi (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sıralı ekleme durumunda dengesiz BST yüksekliği O(n) olur ve yapı tek yönlü bağlı liste gibi davranır."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Doğrusal araştırma (Linear Probing), boş slot ararken birincil kümelenme (primary clustering) sorununa yol açabilir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli sorularda doğrusal propleme ile ilgili kümelenme sorusunu yanlış yanıtladın ve yük faktörünün performans etkisini eksik açıkladın."
+          }
+        ],
+        "coach_summary": "Genel olarak çalışman oldukça başarılı; özellikle BST özellikleri ve silme adımları konusunu çok iyi kavramışsın. Ancak Hash tablolarında çakışma çözümleme yöntemleri ve yük faktörünün yeniden boyutlandırma (rehashing) ile ilişkisi üzerine biraz daha pratik yapmanı öneririm. Harika bir ilerleme kaydediyorsun, aynı disiplinle çalışmaya devam et!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir cevap! BST'den eleman silme işlemlerindeki üç temel durumu eksiksiz ve doğru şekilde ifade ettin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 60,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Yük faktörünün tanımını (n/m) doğru yapmışsın, ancak bu oran eşiği aştığında performansın korunması için yapılması gereken rehashing işleminden ve O(1) performans etkisinden bahsetmediğin için puanın kısmi kaldı.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder dolaşma yöntemi (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sıralı ekleme durumunda dengesiz BST yüksekliği O(n) olur ve yapı tek yönlü bağlı liste gibi davranır.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Doğrusal araştırma (Linear Probing), boş slot ararken birincil kümelenme (primary clustering) sorununa yol açabilir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tabloları Çakışma Çözümleme ve Yük Faktörü\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli sorularda doğrusal propleme ile ilgili kümelenme sorusunu yanlış yanıtladın ve yük faktörünün performans etkisini eksik açıkladın.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak çalışman oldukça başarılı; özellikle BST özellikleri ve silme adımları konusunu çok iyi kavramışsın. Ancak Hash tablolarında çakışma çözümleme yöntemleri ve yük faktörünün yeniden boyutlandırma (rehashing) ile ilişkisi üzerine biraz daha pratik yapmanı öneririm. Harika bir ilerleme kaydediyorsun, aynı disiplinle çalışmaya devam et!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 4.31,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "day_count_check_passed": true,
+        "day_count_issues": [],
+        "day_count_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 80,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+                "duration_minutes": 40,
+                "task": "Doğrusal probgeleme (linear probing) ve kümelenme mantığını kendi cümlelerinle özetle."
+              },
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+                "duration_minutes": 40,
+                "task": "Yük faktörünün (load factor) performans etkisini incele ve 3 örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Karesel probgeleme (quadratic probing) ve çift hashleme (double hashing) yöntemlerini tekrar et."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Çakışma çözümleme yöntemleri üzerine 5 adet orta zorlukta soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Yük Faktörü ve Yeniden Boyutlandırma",
+                "duration_minutes": 30,
+                "task": "Yük faktörü eşik değerleri aşıldığında tablo boyutlandırma mantığını çalış."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 25,
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 25,
+                "task": "Çıkmış soruları incele ve yanlış yaptığın soruların analizini yap."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Uygulamaları",
+                "duration_minutes": 30,
+                "task": "Zincirleme (chaining) yöntemi ile çakışma çözümleme farklarını karşılaştır."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "total_minutes": 35,
+            "sessions": [
+              {
+                "topic": "Aktif Soru Çözme",
+                "duration_minutes": 35,
+                "task": "Farklı çakışma senaryoları içeren kod parçacıklarını incele."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Kavram Haritası Çıkarımı",
+                "duration_minutes": 30,
+                "task": "Tüm hash tablo konularını içeren tek sayfalık bir kavram haritası hazırla."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hata Analizi ve Tekrar",
+                "duration_minutes": 30,
+                "task": "Geçmişte yanlış yaptığın soruları tekrar çöz."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Performans Analizi",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve zaman karmaşıklığı (Big-O) ilişkisini gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 40,
+                "task": "Konuyla ilgili süre tutarak 10 soruluk mini test çöz."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Eksik Tamamlama",
+                "duration_minutes": 30,
+                "task": "Mini testte yanlış veya boş bıraktığın soruların konularına odaklan."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Genel Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Karma soru bankasından 10 soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Son Tekrar",
+                "duration_minutes": 30,
+                "task": "Özet notlarını hızlıca gözden geçir ve zihnini dinlendir."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Sınava kalan son 4 günde genel denemeler çözerek zaman yönetimini pekiştirebilir ve tüm müfredatın genel bir tekrarını yapabilirsin.",
+        "motivation_note": "Harika bir temel durumun var, bu planla eksik olduğun noktayı tamamen kapatıp sınavda başarılı olacağına inanıyorum!",
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+                "duration_minutes": 40,
+                "task": "Doğrusal probgeleme (linear probing) ve kümelenme mantığını kendi cümlelerinle özetle."
+              },
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme ve Yük Faktörü",
+                "duration_minutes": 40,
+                "task": "Yük faktörünün (load factor) performans etkisini incele ve 3 örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çakışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Karesel probgeleme (quadratic probing) ve çift hashleme (double hashing) yöntemlerini tekrar et."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Çakışma çözümleme yöntemleri üzerine 5 adet orta zorlukta soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Yük Faktörü ve Yeniden Boyutlandırma",
+                "duration_minutes": 30,
+                "task": "Yük faktörü eşik değerleri aşıldığında tablo boyutlandırma mantığını çalış."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 25,
+                "task": "Çıkmış soruları incele ve yanlış yaptığın soruların analizini yap."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Uygulamaları",
+                "duration_minutes": 30,
+                "task": "Zincirleme (chaining) yöntemi ile çakışma çözümleme farklarını karşılaştır."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "sessions": [
+              {
+                "topic": "Aktif Soru Çözme",
+                "duration_minutes": 35,
+                "task": "Farklı çakışma senaryoları içeren kod parçacıklarını incele."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "sessions": [
+              {
+                "topic": "Kavram Haritası Çıkarımı",
+                "duration_minutes": 30,
+                "task": "Tüm hash tablo konularını içeren tek sayfalık bir kavram haritası hazırla."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hata Analizi ve Tekrar",
+                "duration_minutes": 30,
+                "task": "Geçmişte yanlış yaptığın soruları tekrar çöz."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "sessions": [
+              {
+                "topic": "Performans Analizi",
+                "duration_minutes": 30,
+                "task": "Yük faktörü ve zaman karmaşıklığı (Big-O) ilişkisini gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "sessions": [
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 40,
+                "task": "Konuyla ilgili süre tutarak 10 soruluk mini test çöz."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "sessions": [
+              {
+                "topic": "Eksik Tamamlama",
+                "duration_minutes": 30,
+                "task": "Mini testte yanlış veya boş bıraktığın soruların konularına odaklan."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "sessions": [
+              {
+                "topic": "Genel Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Karma soru bankasından 10 soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "sessions": [
+              {
+                "topic": "Son Tekrar",
+                "duration_minutes": 30,
+                "task": "Özet notlarını hızlıca gözden geçir ve zihnini dinlendir."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Sınava kalan son 4 günde genel denemeler çözerek zaman yönetimini pekiştirebilir ve tüm müfredatın genel bir tekrarını yapabilirsin.",
+        "motivation_note": "Harika bir temel durumun var, bu planla eksik olduğun noktayı tamamen kapatıp sınavda başarılı olacağına inanıyorum!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Çakışma Çözümleme ve Yük Faktörü\",\n          \"duration_minutes\": 40,\n          \"task\": \"Doğrusal probgeleme (linear probing) ve kümelenme mantığını kendi cümlelerinle özetle.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Çakışma Çözümleme ve Yük Faktörü\",\n          \"duration_minutes\": 40,\n          \"task\": \"Yük faktörünün (load factor) performans etkisini incele ve 3 örnek senaryo çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Çakışma Çözümleme\",\n          \"duration_minutes\": 30,\n          \"task\": \"Karesel probgeleme (quadratic probing) ve çift hashleme (double hashing) yöntemlerini tekrar et.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Çakışma çözümleme yöntemleri üzerine 5 adet orta zorlukta soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Yük Faktörü ve Yeniden Boyutlandırma\",\n          \"duration_minutes\": 30,\n          \"task\": \"Yük faktörü eşik değerleri aşıldığında tablo boyutlandırma mantığını çalış.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tekrar\",\n          \"duration_minutes\": 25,\n          \"task\": \"Çıkmış soruları incele ve yanlış yaptığın soruların analizini yap.\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Uygulamaları\",\n          \"duration_minutes\": 30,\n          \"task\": \"Zincirleme (chaining) yöntemi ile çakışma çözümleme farklarını karşılaştır.\"\n        }\n      ]\n    },\n    {\n      \"day\": 7,\n      \"date_label\": \"Gün 7 (30 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Aktif Soru Çözme\",\n          \"duration_minutes\": 35,\n          \"task\": \"Farklı çakışma senaryoları içeren kod parçacıklarını incele.\"\n        }\n      ]\n    },\n    {\n      \"day\": 8,\n      \"date_label\": \"Gün 8 (31 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kavram Haritası Çıkarımı\",\n          \"duration_minutes\": 30,\n          \"task\": \"Tüm hash tablo konularını içeren tek sayfalık bir kavram haritası hazırla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 9,\n      \"date_label\": \"Gün 9 (1 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hata Analizi ve Tekrar\",\n          \"duration_minutes\": 30,\n          \"task\": \"Geçmişte yanlış yaptığın soruları tekrar çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 10,\n      \"date_label\": \"Gün 10 (2 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Performans Analizi\",\n          \"duration_minutes\": 30,\n          \"task\": \"Yük faktörü ve zaman karmaşıklığı (Big-O) ilişkisini gözden geçir.\"\n        }\n      ]\n    },\n    {\n      \"day\": 11,\n      \"date_label\": \"Gün 11 (3 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Mini Deneme\",\n          \"duration_minutes\": 40,\n          \"task\": \"Konuyla ilgili süre tutarak 10 soruluk mini test çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 12,\n      \"date_label\": \"Gün 12 (4 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Eksik Tamamlama\",\n          \"duration_minutes\": 30,\n          \"task\": \"Mini testte yanlış veya boş bıraktığın soruların konularına odaklan.\"\n        }\n      ]\n    },\n    {\n      \"day\": 13,\n      \"date_label\": \"Gün 13 (5 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Karma soru bankasından 10 soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 14,\n      \"date_label\": \"Gün 14 (6 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Son Tekrar\",\n          \"duration_minutes\": 30,\n          \"task\": \"Özet notlarını hızlıca gözden geçir ve zihnini dinlendir.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Sınava kalan son 4 günde genel denemeler çözerek zaman yönetimini pekiştirebilir ve tüm müfredatın genel bir tekrarını yapabilirsin.\",\n  \"motivation_note\": \"Harika bir temel durumun var, bu planla eksik olduğun noktayı tamamen kapatıp sınavda başarılı olacağına inanıyorum!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 15,
+    "total_checks": 15,
+    "notes": []
+  }
+}

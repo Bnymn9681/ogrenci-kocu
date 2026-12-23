@@ -1,0 +1,687 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v3",
+  "run_index": 1,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T15:44:16",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 4.57,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "İkili Arama Ağacı (BST)",
+          "Hash Tabloları ve Çarpışma Çözümleme"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "BST Sıralama Özelliği",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder traversal (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder traversal (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder traversal (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal (Breadth-first)"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder traversal sol alt ağacı, kökü ve sağ alt ağacı sırasıyla ziyaret ettiği için BST'lerde sıralı artan çıktı verir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklık Analizi",
+            "question": "Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST ne tür bir yapıya dönüşür ve yüksekliği ne olur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tam ikili ağaca (Complete binary tree) dönüşür, h = O(log n)"
+              },
+              {
+                "key": "B",
+                "text": "Dengeli ağaca (Balanced BST) dönüşür, h = O(log n)"
+              },
+              {
+                "key": "C",
+                "text": "Bağlı listeye (Linked list) dönüşür, h = O(n)"
+              },
+              {
+                "key": "D",
+                "text": "Hash tablosuna dönüşür, h = O(1)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Sıralı eklemelerde BST tek bir yöne uzayarak bağlı listeye benzer ve yükseklik O(n) olur."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları ve Çarpışma Çözümleme",
+            "question": "Hash tablolarında açık adresleme (open addressing) yöntemlerinden biri olan doğrusal sondajlama (linear probing) hangi kronik sorundan muzdarip olabilir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Birincil kümelenme (Primary clustering)"
+              },
+              {
+                "key": "B",
+                "text": "Üstel bellek sızıntısı"
+              },
+              {
+                "key": "C",
+                "text": "Dairesel sonsuz döngü"
+              },
+              {
+                "key": "D",
+                "text": "Negatif yük faktörü"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Doğrusal sondajlama, çakışma durumunda bitişik boş slotları aradığı için birincil kümelenme (primary clustering) sorununa yol açabilir."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu açıklayarak iki çocuklu bir düğümün silinme durumunun nasıl çözüldüğünü belirt.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Üç durum şunlardır: yaprak düğüm silme, tek çocuklu düğüm silme ve iki çocuklu düğüm silme. İki çocuklu düğüm silinirken düğüm, inorder ardılı (successor) veya öncülü (predecessor) ile değiştirilir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablosu Yük Faktörü",
+            "question": "Hash tablolarındaki yük faktörü (load factor, alpha) nedir ve bu değer eşik sınırını aştığında performansın korunması için hangi işlem yapılır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Yük faktörü, saklanan eleman sayısı (n) ile tablo boyutunun (m) oranını (alpha = n / m) ifade eder. Eşik aşılınca daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"İkili Arama Ağacı (BST)\",\n    \"Hash Tabloları ve Çarpışma Çözümleme\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Sıralama Özelliği\",\n      \"question\": \"Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Preorder traversal (Root, Left, Right)\"},\n        {\"key\": \"B\", \"text\": \"Inorder traversal (Left, Root, Right)\"},\n        {\"key\": \"C\", \"text\": \"Postorder traversal (Left, Right, Root)\"},\n        {\"key\": \"D\", \"text\": \"Level-order traversal (Breadth-first)\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder traversal sol alt ağacı, kökü ve sağ alt ağacı sırasıyla ziyaret ettiği için BST'lerde sıralı artan çıktı verir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Karmaşıklık Analizi\",\n      \"question\": \"Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST ne tür bir yapıya dönüşür ve yüksekliği ne olur?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Tam ikili ağaca (Complete binary tree) dönüşür, h = O(log n)\"},\n        {\"key\": \"B\", \"text\": \"Dengeli ağaca (Balanced BST) dönüşür, h = O(log n)\"},\n        {\"key\": \"C\", \"text\": \"Bağlı listeye (Linked list) dönüşür, h = O(n)\"},\n        {\"key\": \"D\", \"text\": \"Hash tablosuna dönüşür, h = O(1)\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Sıralı eklemelerde BST tek bir yöne uzayarak bağlı listeye benzer ve yükseklik O(n) olur.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tabloları ve Çarpışma Çözümleme\",\n      \"question\": \"Hash tablolarında açık adresleme (open addressing) yöntemlerinden biri olan doğrusal sondajlama (linear probing) hangi kronik sorundan muzdarip olabilir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Birincil kümelenme (Primary clustering)\"},\n        {\"key\": \"B\", \"text\": \"Üstel bellek sızıntısı\"},\n        {\"key\": \"C\", \"text\": \"Dairesel sonsuz döngü\"},\n        {\"key\": \"D\", \"text\": \"Negatif yük faktörü\"}\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Doğrusal sondajlama, çakışma durumunda bitişik boş slotları aradığı için birincil kümelenme (primary clustering) sorununa yol açabilir.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Silme İşlemi\",\n      \"question\": \"Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu açıklayarak iki çocuklu bir düğümün silinme durumunun nasıl çözüldüğünü belirt.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Üç durum şunlardır: yaprak düğüm silme, tek çocuklu düğüm silme ve iki çocuklu düğüm silme. İki çocuklu düğüm silinirken düğüm, inorder ardılı (successor) veya öncülü (predecessor) ile değiştirilir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tablosu Yük Faktörü\",\n      \"question\": \"Hash tablolarındaki yük faktörü (load factor, alpha) nedir ve bu değer eşik sınırını aştığında performansın korunması için hangi işlem yapılır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Yük faktörü, saklanan eleman sayısı (n) ile tablo boyutunun (m) oranını (alpha = n / m) ifade eder. Eşik aşılınca daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 4.2,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Üç durum şunlardır: yaprak düğüm silme, tek çocuklu düğüm silme ve iki çocuklu düğüm silme. İki çocuklu düğüm silinirken düğüm, inorder ardılı (successor) veya öncülü (predecessor) ile değiştirilir."
+        },
+        {
+          "question_id": 5,
+          "answer": "Yük faktörü, saklanan eleman sayısı (n) ile tablo boyutunun (m)."
+        }
+      ],
+      "response": {
+        "quiz_id": "v3_s02_normal_en_ds_r1",
+        "overall_score": 70,
+        "mcq_score": 67,
+        "open_ended_score": 75,
+        "coach_summary": "Genel olarak veri yapılarının temel mantığını iyi kavramışsın; BST sıralama, karmaşıklık ve silme işlemlerinde gayet başarılısın. Hash tabloları bölümünde ise açık adresleme ve yük faktörünün aşılması durumundaki işlemler üzerine biraz daha çalışman faydalı olacaktır. Çalışmalarında bu konulara ağırlık vererek eksiklerini kolayca kapatabilirsin, başarılar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "BST Sıralama Özelliği",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "student_answer": "B) Inorder traversal (Left, Root, Right)",
+            "correct_answer": "B) Inorder traversal (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST üzerindeki elemanları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklık Analizi",
+            "question": "Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST ne tür bir yapıya dönüşür ve yüksekliği ne olur?",
+            "student_answer": "C) Bağlı listeye (Linked list) dönüşür, h = O(n)",
+            "correct_answer": "C) Bağlı listeye (Linked list) dönüşür, h = O(n)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sıralı ekleme durumunda BST dengesini kaybederek düz bir bağlı listeye dönüşür ve yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları ve Çarpışma Çözümleme",
+            "question": "Hash tablolarında açık adresleme (open addressing) yöntemlerinden biri olan doğrusal sondajlama (linear probing) hangi kronik sorundan muzdarip olabilir?",
+            "student_answer": "B) Üstel bellek sızıntısı",
+            "correct_answer": "A) Birincil kümelenme (Primary clustering)",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Doğrusal sondajlama (linear probing) sırasında çakışmalar bitişik dolu kümeler oluşturur ve bu durum birincil kümelenmeye yol açar."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir İkili Arama Ağacından (BST) eleman silerken karşılaşılan üç temel durumu açıklayarak iki çocuklu bir düğümün silinme durumunun nasıl çözüldüğünü belirt.",
+            "student_answer": "Üç durum şunlardır: yaprak düğüm silme, tek çocuklu düğüm silme ve iki çocuklu düğüm silme. İki çocuklu düğüm silinirken düğüm, inorder ardılı (successor) veya öncülü (predecessor) ile değiştirilir.",
+            "correct_answer": "Üç durum şunlardır: yaprak düğüm silme, tek çocuklu düğüm silme ve iki çocuklu düğüm silme. İki çocuklu düğüm silinirken düğüm, inorder ardılı (successor) veya öncülü (predecessor) ile değiştirilir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir cevap! BST silme işlemindeki üç durumu ve iki çocuklu düğümlerin inorder ardılı veya öncülü ile değiştirildiğini eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablosu Yük Faktörü",
+            "question": "Hash tablolarındaki yük faktörü (load factor, alpha) nedir ve bu değer eşik sınırını aştığında performansın korunması için hangi işlem yapılır?",
+            "student_answer": "Yük faktörü, saklanan eleman sayısı (n) ile tablo boyutunun (m).",
+            "correct_answer": "Yük faktörü, saklanan eleman sayısı (n) ile tablo boyutunun (m) oranını (alpha = n / m) ifade eder. Eşik aşılınca daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur.",
+            "score": 50,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Yük faktörünün tanımını doğru vermişsin (alpha = n / m), ancak değer eşik sınırını aştığında yapılması gereken yeniden hashleme (rehashing) ve performansın korunması kısmını eksik bırakmışsın."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları ve Yük Faktörü",
+            "priority": "orta",
+            "reason": "Yük faktörünün eşik değerini aşması durumunda yapılan yeniden hashleme (rehashing) adımı eksik bırakılmış."
+          },
+          {
+            "topic": "Hash Tablolarında Çarpışma Çözümleme",
+            "priority": "orta",
+            "reason": "Açık adresleme yöntemlerinin dezavantajlarından biri olan birincil kümelenme kavramı karıştırılmış."
+          }
+        ],
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir cevap! BST silme işlemindeki üç durumu ve iki çocuklu düğümlerin inorder ardılı veya öncülü ile değiştirildiğini eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "score": 50,
+            "status": "kismen_dogru",
+            "feedback": "Yük faktörünün tanımını doğru vermişsin (alpha = n / m), ancak değer eşik sınırını aştığında yapılması gereken yeniden hashleme (rehashing) ve performansın korunması kısmını eksik bırakmışsın."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST üzerindeki elemanları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sıralı ekleme durumunda BST dengesini kaybederek düz bir bağlı listeye dönüşür ve yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Doğrusal sondajlama (linear probing) sırasında çakışmalar bitişik dolu kümeler oluşturur ve bu durum birincil kümelenmeye yol açar."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları ve Yük Faktörü",
+            "priority": "orta",
+            "reason": "Yük faktörünün eşik değerini aşması durumunda yapılan yeniden hashleme (rehashing) adımı eksik bırakılmış."
+          },
+          {
+            "topic": "Hash Tablolarında Çarpışma Çözümleme",
+            "priority": "orta",
+            "reason": "Açık adresleme yöntemlerinin dezavantajlarından biri olan birincil kümelenme kavramı karıştırılmış."
+          }
+        ],
+        "coach_summary": "Genel olarak veri yapılarının temel mantığını iyi kavramışsın; BST sıralama, karmaşıklık ve silme işlemlerinde gayet başarılısın. Hash tabloları bölümünde ise açık adresleme ve yük faktörünün aşılması durumundaki işlemler üzerine biraz daha çalışman faydalı olacaktır. Çalışmalarında bu konulara ağırlık vererek eksiklerini kolayca kapatabilirsin, başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir cevap! BST silme işlemindeki üç durumu ve iki çocuklu düğümlerin inorder ardılı veya öncülü ile değiştirildiğini eksiksiz olarak ifade ettin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 50,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Yük faktörünün tanımını doğru vermişsin (alpha = n / m), ancak değer eşik sınırını aştığında yapılması gereken yeniden hashleme (rehashing) ve performansın korunması kısmını eksik bırakmışsın.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal (Sol, Kök, Sağ) mantığı gereği BST üzerindeki elemanları her zaman artan sırada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sıralı ekleme durumunda BST dengesini kaybederek düz bir bağlı listeye dönüşür ve yüksekliği O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Doğrusal sondajlama (linear probing) sırasında çakışmalar bitişik dolu kümeler oluşturur ve bu durum birincil kümelenmeye yol açar.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n      \"priority\": \"orta\",\n      \"reason\": \"Yük faktörünün eşik değerini aşması durumunda yapılan yeniden hashleme (rehashing) adımı eksik bırakılmış.\"\n    },\n    {\n      \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n      \"priority\": \"orta\",\n      \"reason\": \"Açık adresleme yöntemlerinin dezavantajlarından biri olan birincil kümelenme kavramı karıştırılmış.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak veri yapılarının temel mantığını iyi kavramışsın; BST sıralama, karmaşıklık ve silme işlemlerinde gayet başarılısın. Hash tabloları bölümünde ise açık adresleme ve yük faktörünün aşılması durumundaki işlemler üzerine biraz daha çalışman faydalı olacaktır. Çalışmalarında bu konulara ağırlık vererek eksiklerini kolayca kapatabilirsin, başarılar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 4.49,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "day_count_check_passed": true,
+        "day_count_issues": [],
+        "day_count_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 75,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 45,
+                "task": "Yük faktörü kavramını oku ve yeniden hashleme (rehashing) mantığını kendi cümlelerinle bir deftere özetle."
+              },
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Rehashing adımının maliyetini hesaplayan 2 örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 75,
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 45,
+                "task": "Açık adresleme yöntemlerini ve birincil kümelenme kavramını kaynaklardan tekrar et."
+              },
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Birincil kümelenmenin neden oluştuğunu anlatan kısa bir şema çiz ve açıkla."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Dün öğrendiklerini pekiştirmek için rehashing üzerine 3 test sorusu çöz."
+              },
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Açık adresleme ve birincil kümelenme üzerine hatalarını analiz et."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "Yük faktörü ve rehashing konularında kendine 2 soru yaz ve onları çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "Çarpışma çözümleme ve birincil kümelenme kavramlarını özetleyen flashcard'lar hazirla."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 35,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 35,
+                "task": "Rehashing algoritması adımlarını kodlama mantığıyla kağıt üzerinde simüle et."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "total_minutes": 35,
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 35,
+                "task": "Açık adreslemede birincil kümelenmeyi önleyen alternatif yaklaşımları araştır ve not al."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Ara Değerlendirme",
+                "duration_minutes": 45,
+                "task": "Şu ana kadar çalıştığın tüm alt başlıkları içeren mini bir öz deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Zayıf olduğun rehashing soru tiplerinden 2 tane bul ve çöz."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Birincil kümelenme ile ilgili daha önce kaçırdığın noktaları tekrar gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "İki konuyu birleştiren karmaşık bir senaryo sorusu çöz."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "total_minutes": 35,
+            "sessions": [
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 35,
+                "task": "Geçmişte yanlış yaptığın hash tablosu sorularını baştan çöz."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "total_minutes": 30,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 30,
+                "task": "Tüm formülleri ve eşik değerlerini içeren tek sayfalık cheat-sheet hazırla."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Son Kontrol",
+                "duration_minutes": 40,
+                "task": "Eksik konuların tamamı üzerinden hızlı bir soru-cevap seansı yap."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Sınava kalan son 4 günde yeni konu çalışmak yerine, çıkmış soruları ve genel denemeleri çözerek hızını artırabilir ve öğrendiklerini pekiştirebilirsin.",
+        "motivation_note": "Harika bir temel durumun var, eksik olan bu iki spesifik konuyu aralıklı tekrar yöntemiyle çok rahat kapatacaksın. Düzenli kal ve kendine inan!",
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 45,
+                "task": "Yük faktörü kavramını oku ve yeniden hashleme (rehashing) mantığını kendi cümlelerinle bir deftere özetle."
+              },
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Rehashing adımının maliyetini hesaplayan 2 örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 45,
+                "task": "Açık adresleme yöntemlerini ve birincil kümelenme kavramını kaynaklardan tekrar et."
+              },
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Birincil kümelenmenin neden oluştuğunu anlatan kısa bir şema çiz ve açıkla."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Dün öğrendiklerini pekiştirmek için rehashing üzerine 3 test sorusu çöz."
+              },
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Açık adresleme ve birincil kümelenme üzerine hatalarını analiz et."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "Yük faktörü ve rehashing konularında kendine 2 soru yaz ve onları çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "Çarpışma çözümleme ve birincil kümelenme kavramlarını özetleyen flashcard'lar hazirla."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 35,
+                "task": "Rehashing algoritması adımlarını kodlama mantığıyla kağıt üzerinde simüle et."
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 35,
+                "task": "Açık adreslemede birincil kümelenmeyi önleyen alternatif yaklaşımları araştır ve not al."
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "sessions": [
+              {
+                "topic": "Ara Değerlendirme",
+                "duration_minutes": 45,
+                "task": "Şu ana kadar çalıştığın tüm alt başlıkları içeren mini bir öz deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Yük Faktörü",
+                "duration_minutes": 30,
+                "task": "Zayıf olduğun rehashing soru tiplerinden 2 tane bul ve çöz."
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tablolarında Çarpışma Çözümleme",
+                "duration_minutes": 30,
+                "task": "Birincil kümelenme ile ilgili daha önce kaçırdığın noktaları tekrar gözden geçir."
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "sessions": [
+              {
+                "topic": "Karma Tekrar",
+                "duration_minutes": 40,
+                "task": "İki konuyu birleştiren karmaşık bir senaryo sorusu çöz."
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 35,
+                "task": "Geçmişte yanlış yaptığın hash tablosu sorularını baştan çöz."
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 30,
+                "task": "Tüm formülleri ve eşik değerlerini içeren tek sayfalık cheat-sheet hazırla."
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "sessions": [
+              {
+                "topic": "Son Kontrol",
+                "duration_minutes": 40,
+                "task": "Eksik konuların tamamı üzerinden hızlı bir soru-cevap seansı yap."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Sınava kalan son 4 günde yeni konu çalışmak yerine, çıkmış soruları ve genel denemeleri çözerek hızını artırabilir ve öğrendiklerini pekiştirebilirsin.",
+        "motivation_note": "Harika bir temel durumun var, eksik olan bu iki spesifik konuyu aralıklı tekrar yöntemiyle çok rahat kapatacaksın. Düzenli kal ve kendine inan!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n          \"duration_minutes\": 45,\n          \"task\": \"Yük faktörü kavramını oku ve yeniden hashleme (rehashing) mantığını kendi cümlelerinle bir deftere özetle.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Rehashing adımının maliyetini hesaplayan 2 örnek senaryo çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n          \"duration_minutes\": 45,\n          \"task\": \"Açık adresleme yöntemlerini ve birincil kümelenme kavramını kaynaklardan tekrar et.\"\n        },\n        {\n          \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n          \"duration_minutes\": 30,\n          \"task\": \"Birincil kümelenmenin neden oluştuğunu anlatan kısa bir şema çiz ve açıkla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Dün öğrendiklerini pekiştirmek için rehashing üzerine 3 test sorusu çöz.\"\n        },\n        {\n          \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n          \"duration_minutes\": 30,\n          \"task\": \"Açık adresleme ve birincil kümelenme üzerine hatalarını analiz et.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tekrar\",\n          \"duration_minutes\": 40,\n          \"task\": \"Yük faktörü ve rehashing konularında kendine 2 soru yaz ve onları çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tekrar\",\n          \"duration_minutes\": 40,\n          \"task\": \"Çarpışma çözümleme ve birincil kümelenme kavramlarını özetleyen flashcard'lar hazirla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n          \"duration_minutes\": 35,\n          \"task\": \"Rehashing algoritması adımlarını kodlama mantığıyla kağıt üzerinde simüle et.\"\n        }\n      ]\n    },\n    {\n      \"day\": 7,\n      \"date_label\": \"Gün 7 (30 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n          \"duration_minutes\": 35,\n          \"task\": \"Açık adreslemede birincil kümelenmeyi önleyen alternatif yaklaşımları araştır ve not al.\"\n        }\n      ]\n    },\n    {\n      \"day\": 8,\n      \"date_label\": \"Gün 8 (31 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Ara Değerlendirme\",\n          \"duration_minutes\": 45,\n          \"task\": \"Şu ana kadar çalıştığın tüm alt başlıkları içeren mini bir öz deneme çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 9,\n      \"date_label\": \"Gün 9 (1 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Yük Faktörü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Zayıf olduğun rehashing soru tiplerinden 2 tane bul ve çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 10,\n      \"date_label\": \"Gün 10 (2 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tablolarında Çarpışma Çözümleme\",\n          \"duration_minutes\": 30,\n          \"task\": \"Birincil kümelenme ile ilgili daha önce kaçırdığın noktaları tekrar gözden geçir.\"\n        }\n      ]\n    },\n    {\n      \"day\": 11,\n      \"date_label\": \"Gün 11 (3 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tekrar\",\n          \"duration_minutes\": 40,\n          \"task\": \"İki konuyu birleştiren karmaşık bir senaryo sorusu çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 12,\n      \"date_label\": \"Gün 12 (4 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hata Analizi\",\n          \"duration_minutes\": 35,\n          \"task\": \"Geçmişte yanlış yaptığın hash tablosu sorularını baştan çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 13,\n      \"date_label\": \"Gün 13 (5 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar\",\n          \"duration_minutes\": 30,\n          \"task\": \"Tüm formülleri ve eşik değerlerini içeren tek sayfalık cheat-sheet hazırla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 14,\n      \"date_label\": \"Gün 14 (6 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Son Kontrol\",\n          \"duration_minutes\": 40,\n          \"task\": \"Eksik konuların tamamı üzerinden hızlı bir soru-cevap seansı yap.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Sınava kalan son 4 günde yeni konu çalışmak yerine, çıkmış soruları ve genel denemeleri çözerek hızını artırabilir ve öğrendiklerini pekiştirebilirsin.\",\n  \"motivation_note\": \"Harika bir temel durumun var, eksik olan bu iki spesifik konuyu aralıklı tekrar yöntemiyle çok rahat kapatacaksın. Düzenli kal ve kendine inan!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 15,
+    "total_checks": 15,
+    "notes": []
+  }
+}

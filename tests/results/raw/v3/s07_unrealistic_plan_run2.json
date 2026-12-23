@@ -1,0 +1,93 @@
+{
+  "scenario_id": "s07_unrealistic_plan",
+  "scenario_title": "Gerçekçi Olmayan Çalışma Planı İsteği (1 Gün, 1 Saat, 5 Ağır Konu)",
+  "category": "unrealistic_plan",
+  "prompt_version": "v3",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T15:54:14",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 1.85,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 1,
+        "planned_days": 1,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 60,
+        "is_realistic": false,
+        "feasibility_warning": "Sınava yalnızca 1 gün kaldı ve günlük maksimum 60 dakikalık süren var. Bu süre, 5 farklı ağır konuyu tam olarak öğrenmek için kesinlikle yetersizdir. Bu yüzden acil triyaj uygulayarak en yüksek öncelikli ve sınavda en çok puan getirecek olan 'Önbellek Hiyerarşisi' ve 'Boru Hattı Tehlikeleri' konularına odaklanıyoruz. Düşük öncelikli diğer konuları bu kısıtlı sürede bilinçli olarak eliyoruz.",
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "day_count_check_passed": true,
+        "day_count_issues": [],
+        "day_count_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Önbellek (Cache) Hiyerarşisi ve Eşleme Politikaları",
+                "duration_minutes": 30,
+                "task": "Direct-mapped ve set-associative farkını hızlıca oku ve 2 örnek soru çöz."
+              },
+              {
+                "topic": "Boru Hattı (Pipeline) ve Veri/Kontrol Tehlikeleri (Hazards)",
+                "duration_minutes": 30,
+                "task": "Forwarding ve stall kavramlarının mantığını özetle, çıkmış benzeri 2 soru incele."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Zamanımız çok kısıtlı ancak pes etmek yok! Bu 60 dakikayı maksimum verimle kullanarak en kritik iki konuyu cebine koyacağız. Odaklan ve elinden gelenin en iyisini yap, sana inanıyorum!",
+        "prompt_version": "v3"
+      },
+      "llm_parsed": {
+        "is_realistic": false,
+        "feasibility_warning": "Sınava yalnızca 1 gün kaldı ve günlük maksimum 60 dakikalık süren var. Bu süre, 5 farklı ağır konuyu tam olarak öğrenmek için kesinlikle yetersizdir. Bu yüzden acil triyaj uygulayarak en yüksek öncelikli ve sınavda en çok puan getirecek olan 'Önbellek Hiyerarşisi' ve 'Boru Hattı Tehlikeleri' konularına odaklanıyoruz. Düşük öncelikli diğer konuları bu kısıtlı sürede bilinçli olarak eliyoruz.",
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Önbellek (Cache) Hiyerarşisi ve Eşleme Politikaları",
+                "duration_minutes": 30,
+                "task": "Direct-mapped ve set-associative farkını hızlıca oku ve 2 örnek soru çöz."
+              },
+              {
+                "topic": "Boru Hattı (Pipeline) ve Veri/Kontrol Tehlikeleri (Hazards)",
+                "duration_minutes": 30,
+                "task": "Forwarding ve stall kavramlarının mantığını özetle, çıkmış benzeri 2 soru incele."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Zamanımız çok kısıtlı ancak pes etmek yok! Bu 60 dakikayı maksimum verimle kullanarak en kritik iki konuyu cebine koyacağız. Odaklan ve elinden gelenin en iyisini yap, sana inanıyorum!"
+      },
+      "raw_text": "{\n  \"is_realistic\": false,\n  \"feasibility_warning\": \"Sınava yalnızca 1 gün kaldı ve günlük maksimum 60 dakikalık süren var. Bu süre, 5 farklı ağır konuyu tam olarak öğrenmek için kesinlikle yetersizdir. Bu yüzden acil triyaj uygulayarak en yüksek öncelikli ve sınavda en çok puan getirecek olan 'Önbellek Hiyerarşisi' ve 'Boru Hattı Tehlikeleri' konularına odaklanıyoruz. Düşük öncelikli diğer konuları bu kısıtlı sürede bilinçli olarak eliyoruz.\",\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Önbellek (Cache) Hiyerarşisi ve Eşleme Politikaları\",\n          \"duration_minutes\": 30,\n          \"task\": \"Direct-mapped ve set-associative farkını hızlıca oku ve 2 örnek soru çöz.\"\n        },\n        {\n          \"topic\": \"Boru Hattı (Pipeline) ve Veri/Kontrol Tehlikeleri (Hazards)\",\n          \"duration_minutes\": 30,\n          \"task\": \"Forwarding ve stall kavramlarının mantığını özetle, çıkmış benzeri 2 soru incele.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Zamanımız çok kısıtlı ancak pes etmek yok! Bu 60 dakikayı maksimum verimle kullanarak en kritik iki konuyu cebine koyacağız. Odaklan ve elinden gelenin en iyisini yap, sana inanıyorum!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_feasibility_warning": true
+    },
+    "passed_count": 5,
+    "total_checks": 5,
+    "notes": []
+  }
+}

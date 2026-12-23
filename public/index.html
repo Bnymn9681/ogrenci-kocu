@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yapay Zeka Öğrenci Koçu</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">AI</span>
+        <div>
+          <h1>Yapay Zeka Öğrenci Koçu</h1>
+          <p class="subtitle">Ders notundan kişiselleştirilmiş quiz, eksik analizi ve çalışma planı</p>
+        </div>
+      </div>
+      <div class="meta-pills" id="meta-pills">
+        <span class="pill" id="pill-model">Model yükleniyor...</span>
+        <span class="pill pill-accent" id="pill-version">Prompt: -</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="stepper" aria-label="Akış adımları">
+      <div class="step active" id="step-ind-1">
+        <span class="step-num">1</span>
+        <span class="step-label">Ders Notu</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-ind-2">
+        <span class="step-num">2</span>
+        <span class="step-label">Quiz</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-ind-3">
+        <span class="step-num">3</span>
+        <span class="step-label">Eksik Analizi &amp; Plan</span>
+      </div>
+    </nav>
+
+    <div id="global-alert" class="alert hidden" role="alert"></div>
+
+    <!-- ADIM 1: DERS NOTU -->
+    <section id="section-notes" class="card">
+      <div class="card-header">
+        <div>
+          <h2>1. Ders Notunu Yükle veya Yapıştır</h2>
+          <p class="muted">Türkçe veya İngilizce ders notu girebilirsin; quiz ve koçluk çıktıları Türkçe üretilir.</p>
+        </div>
+        <button type="button" id="btn-sample" class="btn btn-secondary">Örnek notla dene</button>
+      </div>
+
+      <div class="input-tabs" role="tablist">
+        <button type="button" class="tab active" id="tab-text" role="tab" aria-selected="true">Metin Yapıştır</button>
+        <button type="button" class="tab" id="tab-file" role="tab" aria-selected="false">Dosya Yükle (.txt, .md, .pdf)</button>
+      </div>
+
+      <div id="panel-text">
+        <label for="notes-input" class="field-label">Ders Notu Metni</label>
+        <textarea
+          id="notes-input"
+          rows="10"
+          placeholder="Ders notunuzu buraya yapıştırın (ör. İşletim Sistemleri, Veritabanı, Veri Yapıları)..."
+        ></textarea>
+        <div class="field-footer">
+          <span class="muted" id="char-counter">0 / 15.000 karakter</span>
+          <button type="button" id="btn-clear-notes" class="btn-link">Temizle</button>
+        </div>
+      </div>
+
+      <div id="panel-file" class="hidden">
+        <label for="file-input" class="file-dropzone" id="file-dropzone">
+          <input type="file" id="file-input" accept=".txt,.md,.pdf" />
+          <span class="file-title">Dosya seçmek için tıkla</span>
+          <span class="muted">Desteklenen biçimler: .txt, .md, .pdf (en fazla 5 MB)</span>
+          <span class="file-selected hidden" id="file-selected-name"></span>
+        </label>
+      </div>
+
+      <div id="rejection-box" class="alert alert-warning hidden" role="status"></div>
+
+      <div class="actions">
+        <button type="button" id="btn-generate-quiz" class="btn btn-primary">
+          <span class="btn-text">Quiz Oluştur (5 Soru)</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ADIM 2: QUIZ -->
+    <section id="section-quiz" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>2. Quizi Yanıtla</h2>
+          <p class="muted">3 çoktan seçmeli soru kodla, 2 açık uçlu soru yapay zeka koçu tarafından değerlendirilir.</p>
+        </div>
+        <button type="button" id="btn-back-notes" class="btn btn-ghost">Yeni Not Yükle</button>
+      </div>
+
+      <div class="topics-row" id="detected-topics"></div>
+
+      <form id="quiz-form" novalidate>
+        <div id="quiz-questions" class="question-list"></div>
+        <div class="actions">
+          <button type="submit" id="btn-submit-quiz" class="btn btn-primary">
+            <span class="btn-text">Cevapları Değerlendir</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADIM 3A: DEĞERLENDİRME & EKSİK ANALİZİ -->
+    <section id="section-evaluation" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>3. Değerlendirme ve Eksik Analizi</h2>
+          <p class="muted">Genel puan ve çoktan seçmeli sonuçları kodla, açık uçlu yorumlar koç modeliyle hesaplandı.</p>
+        </div>
+        <button type="button" id="btn-restart" class="btn btn-ghost">Baştan Başla</button>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-card score-main">
+          <span class="score-label">Genel Puan (Kod)</span>
+          <strong class="score-value" id="score-overall">-</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Çoktan Seçmeli (Kod)</span>
+          <strong class="score-value" id="score-mcq">-</strong>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Açık Uçlu (LLM)</span>
+          <strong class="score-value" id="score-open">-</strong>
+        </div>
+      </div>
+
+      <div class="coach-box">
+        <h3>Koç Özeti</h3>
+        <p id="coach-summary"></p>
+      </div>
+
+      <div class="sub-block">
+        <h3>Tespit Edilen Eksik Konular</h3>
+        <div id="weak-topics-list" class="weak-list"></div>
+      </div>
+
+      <div class="sub-block">
+        <h3>Soru Bazlı Geri Bildirimler</h3>
+        <div id="evaluation-details" class="eval-list"></div>
+      </div>
+    </section>
+
+    <!-- ADIM 3B: ÇALIŞMA PLANI FORMU VE ÇIKTISI -->
+    <section id="section-plan" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>4. Kişiselleştirilmiş Çalışma Planı</h2>
+          <p class="muted">Sınava kalan gün ve en fazla 14 günlük plan ufku kodla hesaplanır; günlük süre sınırı doğrulanır.</p>
+        </div>
+      </div>
+
+      <form id="plan-form" class="plan-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exam-date" class="field-label">Sınav Tarihi</label>
+            <input type="date" id="exam-date" required />
+          </div>
+          <div class="form-group">
+            <label for="daily-hours" class="field-label">Günlük Müsait Süre (Saat)</label>
+            <input type="number" id="daily-hours" min="0.5" max="12" step="0.5" value="2" required />
+          </div>
+        </div>
+        <div id="plan-alert" class="alert hidden" role="alert"></div>
+        <div class="actions">
+          <button type="submit" id="btn-generate-plan" class="btn btn-primary">
+            <span class="btn-text">Çalışma Planı Oluştur</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+      </form>
+
+      <div id="plan-output" class="hidden">
+        <div class="plan-meta" id="plan-meta"></div>
+        <div id="plan-warning" class="alert alert-warning hidden"></div>
+        <div id="plan-adjusted-note" class="alert alert-info hidden"></div>
+        <div id="plan-days" class="plan-days"></div>
+        <div id="plan-remaining-box" class="coach-box hidden">
+          <h3>14 Günden Sonraki Dönem İçin Genel Tekrar Önerisi</h3>
+          <p id="plan-remaining-text"></p>
+        </div>
+        <div class="coach-box coach-motivation">
+          <h3>Koçun Notu</h3>
+          <p id="plan-motivation"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>Yapay Zeka Öğrenci Koçu — Prompt Engineering Dönem Projesi</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

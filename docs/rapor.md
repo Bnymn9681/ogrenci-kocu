@@ -5,7 +5,7 @@
 - **Öğrenci Numarası:** [DOLDURULACAK]
 - **Ders / Dönem:** Prompt Engineering — 2026 Güz
 - **Tarih:** 23 Aralık 2026
-- **GitHub Deposu:** [DOLDURULACAK]
+- **GitHub Deposu:** https://github.com/Bnymn9681/ogrenci-kocu
 
 ---
 

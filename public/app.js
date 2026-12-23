@@ -37,6 +37,7 @@ const els = {
 
   btnBackNotes: document.getElementById("btn-back-notes"),
   detectedTopics: document.getElementById("detected-topics"),
+  quizTurkishWarning: document.getElementById("quiz-turkish-warning"),
   quizForm: document.getElementById("quiz-form"),
   quizQuestions: document.getElementById("quiz-questions"),
   btnSubmitQuiz: document.getElementById("btn-submit-quiz"),
@@ -144,7 +145,7 @@ async function fetchJson(url, options) {
   try {
     response = await fetch(url, options);
   } catch (_) {
-    throw new Error("Sunucuya bağlanılamadı. Uygulamanın çalıştığından emin olun.");
+    throw new Error("Sunucuya bağlanılamadı. Uygulamanın çalıştığından emin ol.");
   }
 
   let data = null;
@@ -169,7 +170,7 @@ async function loadHealth() {
     els.pillVersion.textContent = `Prompt: ${data.prompt_version}`;
     updateCharCounter();
     if (!data.api_configured) {
-      showError("GEMINI_API_KEY tanımlı değil. Lütfen proje ana dizinindeki .env dosyasına anahtarınızı ekleyin.");
+      showError("GEMINI_API_KEY tanımlı değil. Proje ana dizinindeki .env dosyasına anahtarını ekle.");
     }
   } catch (err) {
     els.pillModel.textContent = "Sunucu bağlantısı yok";
@@ -199,6 +200,14 @@ function renderQuiz(data) {
     span.textContent = topic;
     els.detectedTopics.appendChild(span);
   });
+
+  if (data.turkish_warning && els.quizTurkishWarning) {
+    els.quizTurkishWarning.textContent = data.turkish_warning;
+    els.quizTurkishWarning.classList.remove("hidden");
+  } else if (els.quizTurkishWarning) {
+    els.quizTurkishWarning.textContent = "";
+    els.quizTurkishWarning.classList.add("hidden");
+  }
 
   clearChildren(els.quizQuestions);
   state.questions.forEach((q, idx) => {
@@ -476,6 +485,9 @@ function renderPlan(data) {
 function resetToStart() {
   clearError();
   els.rejectionBox.classList.add("hidden");
+  if (els.quizTurkishWarning) {
+    els.quizTurkishWarning.classList.add("hidden");
+  }
   els.secQuiz.classList.add("hidden");
   els.secEval.classList.add("hidden");
   els.secPlan.classList.add("hidden");
@@ -529,7 +541,7 @@ els.btnGenerateQuiz.addEventListener("click", async () => {
     if (state.inputMode === "text") {
       const notes = els.notesInput.value.trim();
       if (!notes) {
-        throw new Error("Lütfen bir ders notu yapıştırın veya 'Örnek notla dene' düğmesine tıklayın.");
+        throw new Error("Lütfen bir ders notu yapıştır veya 'Örnek notla dene' düğmesine tıkla.");
       }
       data = await fetchJson("/api/quiz", {
         method: "POST",
@@ -539,7 +551,7 @@ els.btnGenerateQuiz.addEventListener("click", async () => {
     } else {
       const file = els.fileInput.files && els.fileInput.files[0];
       if (!file) {
-        throw new Error("Lütfen .txt, .md veya .pdf biçiminde bir dosya seçin.");
+        throw new Error("Lütfen .txt, .md veya .pdf biçiminde bir dosya seç.");
       }
       const formData = new FormData();
       formData.append("file", file);
@@ -568,7 +580,7 @@ els.quizForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearError();
   if (!state.quizId) {
-    showError("Aktif bir quiz oturumu bulunamadı. Lütfen yeniden başlatın.");
+    showError("Aktif bir quiz oturumu bulunamadı. Lütfen yeniden başlat.");
     return;
   }
 
@@ -604,7 +616,7 @@ els.planForm.addEventListener("submit", async (e) => {
   const dailyHours = parseFloat(els.dailyHours.value);
 
   if (!examDate) {
-    showPlanError("Lütfen geçerli bir sınav tarihi seçin.");
+    showPlanError("Lütfen geçerli bir sınav tarihi seç.");
     return;
   }
   if (Number.isNaN(dailyHours) || dailyHours < 0.5 || dailyHours > 12) {

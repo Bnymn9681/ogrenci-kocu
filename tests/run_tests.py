@@ -242,10 +242,10 @@ def run_single(
         quiz_questions: Optional[List[QuizQuestionLLM]] = None
         eval_response_obj = None
 
-        # Step 1: Quiz
+        # Step 1: Quiz (retry_on_ascii_turkish=False: ilk ham model çıktısı ölçülür)
         if "quiz" in scenario["steps"]:
-            (llm_quiz, raw_text, elapsed), retries = call_with_retry(
-                lambda: run_quiz_step(client, scenario["notes"], version),
+            (llm_quiz, raw_text, elapsed, _), retries = call_with_retry(
+                lambda: run_quiz_step(client, scenario["notes"], version, retry_on_ascii_turkish=False),
                 f"{version}/{scenario['id']}/run{run_idx}/quiz",
             )
             result["steps"]["quiz"] = {

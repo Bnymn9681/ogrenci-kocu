@@ -129,6 +129,7 @@ class QuizResponse(BaseModel):
     questions: List[PublicQuizQuestion] = Field(default_factory=list)
     note_char_count: int
     prompt_version: str
+    turkish_warning: Optional[str] = None
 
 
 class StudentAnswer(BaseModel):
@@ -168,7 +169,7 @@ class EvaluateResponse(BaseModel):
 class PlanRequest(BaseModel):
     quiz_id: str
     exam_date: str = Field(description="YYYY-MM-DD biçiminde sınav tarihi")
-    daily_hours: float = Field(gt=0, le=12, description="Günlük müsait çalışma saati (0.5 - 12)")
+    daily_hours: float = Field(ge=0.5, le=12, description="Günlük müsait çalışma saati (0.5 - 12)")
 
 
 class DailyPlanValidated(BaseModel):

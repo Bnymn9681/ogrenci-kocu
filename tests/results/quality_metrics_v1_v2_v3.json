@@ -1,6 +1,7 @@
 {
   "v1": {
     "version": "v1",
+    "total_steps_scanned": 54,
     "over_60_sessions": 47,
     "total_sessions": 127,
     "over_60_sessions_pct": 37.0,
@@ -31,11 +32,49 @@
       14,
       14
     ],
-    "s02_ascii_issues": 1,
-    "mixed_pronouns": 4
+    "full_ascii_count": 1,
+    "full_ascii_steps": [
+      {
+        "scenario_id": "s02_normal_en_ds",
+        "run": 2,
+        "step": "evaluate",
+        "tr_char_count": 1,
+        "char_count": 1080,
+        "ascii_hit_count": 30,
+        "sample_words": [
+          "acik",
+          "bagli",
+          "basarilar",
+          "basarili",
+          "belirtmissiniz",
+          "calismalarinizda",
+          "cevabiniz",
+          "cocuklu"
+        ]
+      }
+    ],
+    "single_word_typo_count": 1,
+    "single_word_typo_steps": [
+      {
+        "scenario_id": "s01_normal_tr_db",
+        "run": 1,
+        "step": "evaluate",
+        "words": [
+          "vermissin"
+        ]
+      }
+    ],
+    "mixed_pronouns": 4,
+    "mcq_correct_option_dist": {
+      "A": 13,
+      "B": 17,
+      "C": 14,
+      "D": 1
+    }
   },
   "v2": {
     "version": "v2",
+    "total_steps_scanned": 54,
     "over_60_sessions": 0,
     "total_sessions": 174,
     "over_60_sessions_pct": 0.0,
@@ -66,11 +105,40 @@
       3,
       3
     ],
-    "s02_ascii_issues": 0,
-    "mixed_pronouns": 0
+    "full_ascii_count": 1,
+    "full_ascii_steps": [
+      {
+        "scenario_id": "s02_normal_en_ds",
+        "run": 3,
+        "step": "quiz",
+        "tr_char_count": 4,
+        "char_count": 1892,
+        "ascii_hit_count": 53,
+        "sample_words": [
+          "acikla",
+          "agac",
+          "agaci",
+          "agacin",
+          "agacinda",
+          "agacinin",
+          "agaclar",
+          "agactaki"
+        ]
+      }
+    ],
+    "single_word_typo_count": 0,
+    "single_word_typo_steps": [],
+    "mixed_pronouns": 0,
+    "mcq_correct_option_dist": {
+      "A": 10,
+      "B": 19,
+      "C": 13,
+      "D": 3
+    }
   },
   "v3": {
     "version": "v3",
+    "total_steps_scanned": 54,
     "over_60_sessions": 0,
     "total_sessions": 153,
     "over_60_sessions_pct": 0.0,
@@ -101,7 +169,52 @@
       14,
       14
     ],
-    "s02_ascii_issues": 0,
-    "mixed_pronouns": 0
+    "full_ascii_count": 1,
+    "full_ascii_steps": [
+      {
+        "scenario_id": "s02_normal_en_ds",
+        "run": 3,
+        "step": "quiz",
+        "tr_char_count": 0,
+        "char_count": 1702,
+        "ascii_hit_count": 45,
+        "sample_words": [
+          "agac",
+          "agaci",
+          "agacin",
+          "agacinda",
+          "agaclari",
+          "anahtarlari",
+          "ardili",
+          "astiginda"
+        ]
+      }
+    ],
+    "single_word_typo_count": 2,
+    "single_word_typo_steps": [
+      {
+        "scenario_id": "s02_normal_en_ds",
+        "run": 1,
+        "step": "plan",
+        "words": [
+          "hazirla"
+        ]
+      },
+      {
+        "scenario_id": "s02_normal_en_ds",
+        "run": 3,
+        "step": "plan",
+        "words": [
+          "tablolari"
+        ]
+      }
+    ],
+    "mixed_pronouns": 0,
+    "mcq_correct_option_dist": {
+      "A": 12,
+      "B": 20,
+      "C": 11,
+      "D": 2
+    }
   }
 }

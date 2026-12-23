@@ -3,6 +3,7 @@ from typing import Dict, List, Optional, Tuple
 from app.config import MAX_PLAN_DAYS
 from app.llm_client import GeminiClient
 from app.prompt_loader import load_prompt
+from app.text_quality import analyze_turkish_diacritics, collect_quiz_text
 from app.schemas import (
     DailyPlanValidated,
     EvaluateResponse,
@@ -57,10 +58,36 @@ def run_quiz_step(
     client: GeminiClient,
     notes: str,
     prompt_version: str,
-) -> Tuple[QuizGenerationLLM, str, float]:
+    retry_on_ascii_turkish: bool = False,
+) -> Tuple[QuizGenerationLLM, str, float, Optional[str]]:
     system_prompt = load_prompt("quiz", prompt_version)
     user_prompt = build_quiz_user_prompt(notes)
-    return client.generate_structured(system_prompt, user_prompt, QuizGenerationLLM)
+    llm_quiz, raw_text, elapsed = client.generate_structured(system_prompt, user_prompt, QuizGenerationLLM)
+
+    turkish_warning: Optional[str] = None
+    if llm_quiz.is_valid_notes:
+        tq = analyze_turkish_diacritics(collect_quiz_text(llm_quiz.model_dump()))
+        if tq["is_full_ascii"] and retry_on_ascii_turkish:
+            retry_prompt = (
+                user_prompt
+                + "\n\n<DUZELTME_NOTU>\n"
+                + "Önceki çıktıda Türkçe özel harfler (ç, ğ, ı, İ, ö, ş, ü) kullanılmadı ve metin ASCII Türkçe üretildi. "
+                + "Lütfen tüm soruları, seçenekleri, konu başlıklarını ve beklenen cevapları eksiksiz Türkçe karakterlerle yeniden üret.\n"
+                + "</DUZELTME_NOTU>"
+            )
+            llm_quiz, raw_text, retry_elapsed = client.generate_structured(
+                system_prompt, retry_prompt, QuizGenerationLLM
+            )
+            elapsed = round(elapsed + retry_elapsed, 2)
+            tq = analyze_turkish_diacritics(collect_quiz_text(llm_quiz.model_dump()))
+
+        if tq["is_full_ascii"]:
+            turkish_warning = (
+                "Uyarı: Model bu quizde bazı Türkçe karakterleri (ç, ğ, ı, ö, ş, ü) eksik üretti. "
+                "Sorular aşağıda gösteriliyor; istersen yeni bir quiz oluşturabilirsin."
+            )
+
+    return llm_quiz, raw_text, elapsed, turkish_warning
 
 
 def grade_mcq_deterministically(
@@ -243,7 +270,7 @@ def compute_plan_window(
     try:
         exam_date = date.fromisoformat(exam_date_str.strip())
     except ValueError:
-        raise PipelineValidationError("Geçersiz sınav tarihi biçimi. Lütfen geçerli bir tarih seçin (YYYY-AA-GG).")
+        raise PipelineValidationError("Geçersiz sınav tarihi biçimi. Geçerli bir tarih seç (YYYY-AA-GG).")
 
     today = reference_date or date.today()
     days_until_exam = (exam_date - today).days
@@ -252,7 +279,7 @@ def compute_plan_window(
             "Sınav tarihi bugünden sonraki bir tarih olmalıdır. Geçmiş veya bugünkü tarih için çalışma planı oluşturulamaz."
         )
 
-    if daily_hours <= 0 or daily_hours > 12:
+    if daily_hours < 0.5 or daily_hours > 12:
         raise PipelineValidationError("Günlük müsait çalışma saati 0.5 ile 12 saat arasında olmalıdır.")
 
     planned_days = min(days_until_exam, MAX_PLAN_DAYS)

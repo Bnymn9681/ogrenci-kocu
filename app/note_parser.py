@@ -14,15 +14,15 @@ class NoteParseError(Exception):
 def validate_note_text(text: str) -> str:
     cleaned = (text or "").strip()
     if not cleaned:
-        raise NoteParseError("Lütfen bir ders notu yapıştırın veya dosya yükleyin.")
+        raise NoteParseError("Lütfen bir ders notu yapıştır veya dosya yükle.")
     if len(cleaned) < MIN_NOTES_CHARS:
         raise NoteParseError(
-            f"Ders notu çok kısa ({len(cleaned)} karakter). En az {MIN_NOTES_CHARS} karakterlik içerik girin."
+            f"Ders notu çok kısa ({len(cleaned)} karakter). En az {MIN_NOTES_CHARS} karakterlik içerik gir."
         )
     if len(cleaned) > MAX_NOTES_CHARS:
         raise NoteParseError(
             f"Ders notu uzunluk sınırını aşıyor ({len(cleaned)} / {MAX_NOTES_CHARS} karakter). "
-            "Lütfen notu kısaltarak veya bölümlere ayırarak yükleyin."
+            "Notu kısaltarak veya bölümlere ayırarak yükle."
         )
     return cleaned
 
@@ -31,7 +31,7 @@ def extract_text_from_upload(filename: str, content: bytes) -> str:
     if not content:
         raise NoteParseError("Yüklenen dosya boş görünüyor.")
     if len(content) > MAX_UPLOAD_BYTES:
-        raise NoteParseError("Dosya boyutu 5 MB sınırını aşıyor. Lütfen daha küçük bir dosya yükleyin.")
+        raise NoteParseError("Dosya boyutu 5 MB sınırını aşıyor. Daha küçük bir dosya yükle.")
 
     ext = Path(filename or "").suffix.lower()
     if ext in {".txt", ".md"}:
@@ -56,13 +56,13 @@ def extract_text_from_upload(filename: str, content: bytes) -> str:
         except Exception:
             raise NoteParseError(
                 "PDF dosyası okunamadı. Dosya bozuk veya şifreli olabilir. "
-                "Lütfen başka bir PDF deneyin ya da metni doğrudan yapıştırın."
+                "Başka bir PDF dene ya da metni doğrudan yapıştır."
             )
 
         if not combined:
             raise NoteParseError(
                 "PDF dosyasından metin çıkarılamadı. Dosya taranmış görüntü (OCR gerektiren) veya boş olabilir. "
-                "Lütfen metin tabanlı bir PDF yükleyin ya da notunuzu metin alanına yapıştırın."
+                "Metin tabanlı bir PDF yükle ya da notunu metin alanına yapıştır."
             )
         return validate_note_text(combined)
 

@@ -1,7 +1,9 @@
 import json
 import time
 from typing import Tuple, Type, TypeVar
+import httpx
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, ValidationError
 from app.config import GEMINI_API_KEY, GEMINI_MODEL, GEMINI_THINKING_LEVEL
@@ -37,7 +39,7 @@ class GeminiClient:
     def _ensure_client(self) -> genai.Client:
         if not self._client:
             raise LLMServiceError(
-                "GEMINI_API_KEY tanımlı değil. Lütfen proje ana dizinindeki .env dosyasına geçerli API anahtarınızı ekleyin.",
+                "GEMINI_API_KEY tanımlı değil. Proje ana dizinindeki .env dosyasına geçerli API anahtarını ekle.",
                 status_code=503,
                 error_code="missing_api_key",
                 retryable=False,
@@ -90,7 +92,7 @@ class GeminiClient:
         raw_text = (response.text or "").strip()
         if not raw_text:
             raise LLMServiceError(
-                "Yapay zeka modeli boş bir yanıt döndürdü. Lütfen tekrar deneyin.",
+                "Yapay zeka modeli boş bir yanıt döndürdü. Lütfen tekrar dene.",
                 status_code=502,
                 error_code="empty_response",
                 retryable=True,
@@ -100,7 +102,7 @@ class GeminiClient:
             parsed = schema_cls.model_validate_json(raw_text)
         except (ValidationError, json.JSONDecodeError) as exc:
             raise LLMServiceError(
-                "Yapay zeka modeli beklenen JSON şemasına uygun geçerli bir yanıt üretemedi. Lütfen tekrar deneyin.",
+                "Yapay zeka modeli beklenen JSON şemasına uygun geçerli bir yanıt üretemedi. Lütfen tekrar dene.",
                 status_code=502,
                 error_code="invalid_json_schema",
                 retryable=True,
@@ -110,45 +112,86 @@ class GeminiClient:
 
     @staticmethod
     def _map_exception(exc: Exception) -> LLMServiceError:
-        text = str(exc)
-        upper = text.upper()
-        if "429" in upper or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper or "RATE" in upper:
+        # 1. Bağlantı ve zaman aşımı hataları
+        if isinstance(exc, (httpx.ConnectError, httpx.TimeoutException, httpx.NetworkError, ConnectionError, TimeoutError)):
             return LLMServiceError(
-                "Gemini API istek limiti aşıldı (429). Lütfen kısa bir süre bekleyip tekrar deneyin.",
+                "Yapay zeka servisine bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.",
+                status_code=502,
+                error_code="connection_error",
+                retryable=True,
+            )
+
+        # 2. SDK APIError durum koduna göre kesin sınıflandırma
+        code = getattr(exc, "code", None)
+        status = str(getattr(exc, "status", "") or "").upper()
+        msg_upper = str(getattr(exc, "message", "") or exc).upper()
+
+        if isinstance(exc, genai_errors.APIError) or isinstance(code, int):
+            if code == 429 or status == "RESOURCE_EXHAUSTED":
+                return LLMServiceError(
+                    "Gemini API istek limiti aşıldı (429). Kısa bir süre bekleyip tekrar dene.",
+                    status_code=429,
+                    error_code="rate_limit",
+                    retryable=True,
+                )
+            if (
+                code in (401, 403)
+                or status in ("UNAUTHENTICATED", "PERMISSION_DENIED")
+                or "API_KEY_INVALID" in msg_upper
+                or (code == 400 and ("API KEY" in msg_upper or "API_KEY" in msg_upper))
+            ):
+                return LLMServiceError(
+                    "Gemini API anahtarı geçersiz veya yetkisiz görünüyor. .env dosyasındaki GEMINI_API_KEY ayarını kontrol et.",
+                    status_code=502,
+                    error_code="auth_error",
+                    retryable=False,
+                )
+            if code == 404 or status == "NOT_FOUND":
+                return LLMServiceError(
+                    "Yapılandırılan Gemini modeli bulunamadı (404). .env dosyasındaki GEMINI_MODEL değerini kontrol et.",
+                    status_code=502,
+                    error_code="model_not_found",
+                    retryable=False,
+                )
+            if code in (500, 502, 503, 504) or status in ("UNAVAILABLE", "INTERNAL", "DEADLINE_EXCEEDED"):
+                return LLMServiceError(
+                    "Gemini API şu anda geçici olarak yanıt veremiyor (503). Birkaç saniye sonra tekrar dene.",
+                    status_code=503,
+                    error_code="service_unavailable",
+                    retryable=True,
+                )
+
+        # 3. SDK dışı istisnalar için güvenli yedek kontrol (bare "RATE" aranmaz!)
+        if "RESOURCE_EXHAUSTED" in msg_upper or "RATE_LIMIT" in msg_upper or "RATE LIMIT" in msg_upper or "QUOTA" in msg_upper:
+            return LLMServiceError(
+                "Gemini API istek limiti aşıldı (429). Kısa bir süre bekleyip tekrar dene.",
                 status_code=429,
                 error_code="rate_limit",
                 retryable=True,
             )
-        if (
-            "401" in upper
-            or "403" in upper
-            or "API_KEY_INVALID" in upper
-            or "INVALID_ARGUMENT" in upper and "API KEY" in upper
-            or "PERMISSION_DENIED" in upper
-            or "UNAUTHENTICATED" in upper
-        ):
+        if "API_KEY_INVALID" in msg_upper or "UNAUTHENTICATED" in msg_upper or "PERMISSION_DENIED" in msg_upper:
             return LLMServiceError(
-                "Gemini API anahtarı geçersiz veya yetkisiz görünüyor. Lütfen .env dosyasındaki GEMINI_API_KEY ayarını kontrol edin.",
+                "Gemini API anahtarı geçersiz veya yetkisiz görünüyor. .env dosyasındaki GEMINI_API_KEY ayarını kontrol et.",
                 status_code=502,
                 error_code="auth_error",
                 retryable=False,
             )
-        if "404" in upper or "NOT_FOUND" in upper:
+        if "NOT_FOUND" in msg_upper:
             return LLMServiceError(
-                "Yapılandırılan Gemini modeli bulunamadı. Lütfen .env dosyasındaki GEMINI_MODEL değerini kontrol edin.",
+                "Yapılandırılan Gemini modeli bulunamadı (404). .env dosyasındaki GEMINI_MODEL değerini kontrol et.",
                 status_code=502,
                 error_code="model_not_found",
                 retryable=False,
             )
-        if "503" in upper or "UNAVAILABLE" in upper or "OVERLOADED" in upper or "500" in upper:
+        if "UNAVAILABLE" in msg_upper or "OVERLOADED" in msg_upper:
             return LLMServiceError(
-                "Gemini API şu anda geçici olarak yanıt veremiyor. Lütfen birkaç saniye sonra tekrar deneyin.",
+                "Gemini API şu anda geçici olarak yanıt veremiyor (503). Birkaç saniye sonra tekrar dene.",
                 status_code=503,
                 error_code="service_unavailable",
                 retryable=True,
             )
         return LLMServiceError(
-            "Yapay zeka servisiyle iletişim kurulurken beklenmeyen bir hata oluştu. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
+            "Yapay zeka servisiyle iletişim kurulurken beklenmeyen bir hata oluştu. Bağlantını kontrol edip tekrar dene.",
             status_code=502,
             error_code="api_error",
             retryable=True,

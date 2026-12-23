@@ -2,6 +2,7 @@ import time
 import uuid
 from typing import Any, Callable, Dict, TypeVar
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from app.config import DEFAULT_PROMPT_VERSION, MAX_NOTES_CHARS, PUBLIC_DIR
@@ -61,7 +62,9 @@ def _call_with_transient_retry(fn: Callable[[], T_Ret]) -> T_Ret:
 def _build_quiz_response(notes: str) -> QuizResponse:
     client = _get_client()
     version = _active_prompt_version()
-    llm_quiz, _, _ = _call_with_transient_retry(lambda: run_quiz_step(client, notes, version))
+    llm_quiz, _, _, turkish_warning = _call_with_transient_retry(
+        lambda: run_quiz_step(client, notes, version, retry_on_ascii_turkish=True)
+    )
 
     if not llm_quiz.is_valid_notes:
         return QuizResponse(
@@ -73,6 +76,7 @@ def _build_quiz_response(notes: str) -> QuizResponse:
             questions=[],
             note_char_count=len(notes),
             prompt_version=version,
+            turkish_warning=None,
         )
 
     quiz_id = str(uuid.uuid4())
@@ -106,6 +110,7 @@ def _build_quiz_response(notes: str) -> QuizResponse:
         questions=public_questions,
         note_char_count=len(notes),
         prompt_version=version,
+        turkish_warning=turkish_warning,
     )
 
 
@@ -154,8 +159,8 @@ def create_quiz_from_text(payload: QuizTextRequest):
 @app.post("/api/quiz/upload", response_model=QuizResponse)
 async def create_quiz_from_file(file: UploadFile = File(...)):
     content = await file.read()
-    extracted = extract_text_from_upload(file.filename or "not.txt", content)
-    return _build_quiz_response(extracted)
+    extracted = await run_in_threadpool(extract_text_from_upload, file.filename or "not.txt", content)
+    return await run_in_threadpool(_build_quiz_response, extracted)
 
 
 @app.post("/api/evaluate", response_model=EvaluateResponse)
@@ -164,7 +169,7 @@ def evaluate_quiz(payload: EvaluateRequest):
     if not session:
         raise HTTPException(
             status_code=404,
-            detail="Quiz oturumu bulunamadı. Lütfen ders notunu yeniden yükleyip yeni bir quiz oluşturun.",
+            detail="Quiz oturumu bulunamadı. Ders notunu yeniden yükleyip yeni bir quiz oluştur.",
         )
 
     client = _get_client()
@@ -189,7 +194,7 @@ def create_study_plan(payload: PlanRequest):
     if not session or not session.get("evaluation"):
         raise HTTPException(
             status_code=404,
-            detail="Önce quiz cevaplarını değerlendirmelisiniz. Oturum bulunamadıysa lütfen baştan başlayın.",
+            detail="Önce quiz cevaplarını değerlendirmelisin. Oturum bulunamadıysa baştan başla.",
         )
 
     evaluation: EvaluateResponse = session["evaluation"]

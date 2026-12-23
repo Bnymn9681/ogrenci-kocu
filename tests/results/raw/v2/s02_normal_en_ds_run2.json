@@ -1,0 +1,422 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v2",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:54:29",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 3.66,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "İkili Arama Ağaçları (BST)",
+          "Karma Tablolar (Hash Tables)",
+          "Çakışma Çözüm Yöntemleri"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "BST Dolaşma Yöntemleri",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde gerçekleştirilen hangi dolaşım (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder traversal (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder traversal (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder traversal (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder traversal (Left, Root, Right) of a BST always visits keys in sorted ascending order."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Zaman Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve ağacın yüksekliği (h) ne olur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tam ikili ağaca dönüşür ve h = O(log n) olur."
+              },
+              {
+                "key": "B",
+                "text": "Bağlı listeye (linked list) dönüşür ve h = O(n) olur."
+              },
+              {
+                "key": "C",
+                "text": "Karma tabloya dönüşür ve h = O(1) olur."
+              },
+              {
+                "key": "D",
+                "text": "Döngüsel graf yapısına dönüşür ve h = O(n^2) olur."
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "In the worst case, the tree degenerates into a linked list with h = O(n)."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Karma Tablolar ve Çakışma",
+            "question": "Açık adresleme (Open Addressing) yöntemlerinden biri olan doğrusal sondajda (linear probing) bir çakışma yaşandığında algoritma nasıl bir yol izler?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Çakışan elemanlar her kovandaki bağlı listede saklanır."
+              },
+              {
+                "key": "B",
+                "text": "Algoritma boş bir slot bulunana kadar sonraki slotları aramaya (probe) devam eder."
+              },
+              {
+                "key": "C",
+                "text": "Tablo boyutu anında yarıya düşürülür."
+              },
+              {
+                "key": "D",
+                "text": "Yeni eleman doğrudan silinir."
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Upon collision, the algorithm probes subsequent slots until an empty slot is found."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir İkili Arama Ağacından (BST) iki çocuklu bir düğüm silinmek istendiğinde hangi adımlar izlenir ve bu düğüm yerine ne kullanılır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Two children deleting case is handled by replacing the node with its inorder successor or inorder predecessor."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Karma Tablolar ve Yük Faktörü",
+            "question": "Karma tablolarda yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında O(1) ortalama performansı korumak için hangi işlem yapılır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Load factor is the ratio of stored elements (n) to table size (m). When it exceeds a threshold, rehashing into a larger table is performed."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"İkili Arama Ağaçları (BST)\",\n    \"Karma Tablolar (Hash Tables)\",\n    \"Çakışma Çözüm Yöntemleri\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Dolaşma Yöntemleri\",\n      \"question\": \"Bir İkili Arama Ağacı (BST) üzerinde gerçekleştirilen hangi dolaşım (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Preorder traversal (Root, Left, Right)\"},\n        {\"key\": \"B\", \"text\": \"Inorder traversal (Left, Root, Right)\"},\n        {\"key\": \"C\", \"text\": \"Postorder traversal (Left, Right, Root)\"},\n        {\"key\": \"D\", \"text\": \"Level-order traversal\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder traversal (Left, Root, Right) of a BST always visits keys in sorted ascending order.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Zaman Karmaşıklığı\",\n      \"question\": \"Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve ağacın yüksekliği (h) ne olur?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Tam ikili ağaca dönüşür ve h = O(log n) olur.\"},\n        {\"key\": \"B\", \"text\": \"Bağlı listeye (linked list) dönüşür ve h = O(n) olur.\"},\n        {\"key\": \"C\", \"text\": \"Karma tabloya dönüşür ve h = O(1) olur.\"},\n        {\"key\": \"D\", \"text\": \"Döngüsel graf yapısına dönüşür ve h = O(n^2) olur.\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"In the worst case, the tree degenerates into a linked list with h = O(n).\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Karma Tablolar ve Çakışma\",\n      \"question\": \"Açık adresleme (Open Addressing) yöntemlerinden biri olan doğrusal sondajda (linear probing) bir çakışma yaşandığında algoritma nasıl bir yol izler?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Çakışan elemanlar her kovandaki bağlı listede saklanır.\"},\n        {\"key\": \"B\", \"text\": \"Algoritma boş bir slot bulunana kadar sonraki slotları aramaya (probe) devam eder.\"},\n        {\"key\": \"C\", \"text\": \"Tablo boyutu anında yarıya düşürülür.\"},\n        {\"key\": \"D\", \"text\": \"Yeni eleman doğrudan silinir.\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Upon collision, the algorithm probes subsequent slots until an empty slot is found.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Silme İşlemi\",\n      \"question\": \"Bir İkili Arama Ağacından (BST) iki çocuklu bir düğüm silinmek istendiğinde hangi adımlar izlenir ve bu düğüm yerine ne kullanılır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Two children deleting case is handled by replacing the node with its inorder successor or inorder predecessor.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Karma Tablolar ve Yük Faktörü\",\n      \"question\": \"Karma tablolarda yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında O(1) ortalama performansı korumak için hangi işlem yapılır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Load factor is the ratio of stored elements (n) to table size (m). When it exceeds a threshold, rehashing into a larger table is performed.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.82,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "B"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "Two children deleting case is handled by replacing the node with its inorder successor or inorder predecessor."
+        },
+        {
+          "question_id": 5,
+          "answer": "Load factor is the ratio of stored elements."
+        }
+      ],
+      "response": {
+        "quiz_id": "v2_s02_normal_en_ds_r2",
+        "overall_score": 71,
+        "mcq_score": 67,
+        "open_ended_score": 78,
+        "coach_summary": "Genel olarak gayet iyi bir performans sergiledin, özellikle BST konularına oldukça hâkimsin. Hash tablolarındaki çakışma çözümleme yöntemleri ve yük faktörü ile rehashing adımlarını tekrar gözden geçirerek eksiklerini kapatabilirsin. Çalışmalarında başarılar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "BST Dolaşma Yöntemleri",
+            "question": "Bir İkili Arama Ağacı (BST) üzerinde gerçekleştirilen hangi dolaşım (traversal) yöntemi anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "student_answer": "B) Inorder traversal (Left, Root, Right)",
+            "correct_answer": "B) Inorder traversal (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal sol, kök ve sağ sırasıyla çalıştığı için BST yapısı gereği elemanları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Zaman Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı olarak eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve ağacın yüksekliği (h) ne olur?",
+            "student_answer": "B) Bağlı listeye (linked list) dönüşür ve h = O(n) olur.",
+            "correct_answer": "B) Bağlı listeye (linked list) dönüşür ve h = O(n) olur.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sıralı eklemelerde BST tek bir kola yığılır ve bağlı liste yapısına dönüşerek yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Karma Tablolar ve Çakışma",
+            "question": "Açık adresleme (Open Addressing) yöntemlerinden biri olan doğrusal sondajda (linear probing) bir çakışma yaşandığında algoritma nasıl bir yol izler?",
+            "student_answer": "A) Çakışan elemanlar her kovandaki bağlı listede saklanır.",
+            "correct_answer": "B) Algoritma boş bir slot bulunana kadar sonraki slotları aramaya (probe) devam eder.",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Açık adreslemede çakışma durumunda bağlı liste kullanılmaz, boş bir slot bulunana kadar sonraki slotlar sırayla taranır (linear probing)."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir İkili Arama Ağacından (BST) iki çocuklu bir düğüm silinmek istendiğinde hangi adımlar izlenir ve bu düğüm yerine ne kullanılır?",
+            "student_answer": "Two children deleting case is handled by replacing the node with its inorder successor or inorder predecessor.",
+            "correct_answer": "Two children deleting case is handled by replacing the node with its inorder successor or inorder predecessor.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Beklenen cevaptaki tüm kritik noktaları ve terimleri eksiksiz ifade ettin, tebrik ederim."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Karma Tablolar ve Yük Faktörü",
+            "question": "Karma tablolarda yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında O(1) ortalama performansı korumak için hangi işlem yapılır?",
+            "student_answer": "Load factor is the ratio of stored elements.",
+            "correct_answer": "Load factor is the ratio of stored elements (n) to table size (m). When it exceeds a threshold, rehashing into a larger table is performed.",
+            "score": 55,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Yük faktörünün tanımını kısmen yaptın ancak oran olduğunu (n/m) ve eşik değeri aşınca yeni ve daha büyük bir tabloya taşıma (rehashing) yapılması gerektiğini belirtmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+            "priority": "orta",
+            "reason": "Yük faktörünün tanımını eksik bırakıp rehashing mekanizmasını atladın."
+          },
+          {
+            "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli soruda açık adresleme yerine ayrı zincirleme (separate chaining) tanımını seçerek karıştırısın."
+          }
+        ],
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Beklenen cevaptaki tüm kritik noktaları ve terimleri eksiksiz ifade ettin, tebrik ederim."
+          },
+          {
+            "question_id": 5,
+            "score": 55,
+            "status": "kismen_dogru",
+            "feedback": "Yük faktörünün tanımını kısmen yaptın ancak oran olduğunu (n/m) ve eşik değeri aşınca yeni ve daha büyük bir tabloya taşıma (rehashing) yapılması gerektiğini belirtmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal sol, kök ve sağ sırasıyla çalıştığı için BST yapısı gereği elemanları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sıralı eklemelerde BST tek bir kola yığılır ve bağlı liste yapısına dönüşerek yüksekliği O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Açık adreslemede çakışma durumunda bağlı liste kullanılmaz, boş bir slot bulunana kadar sonraki slotlar sırayla taranır (linear probing)."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+            "priority": "orta",
+            "reason": "Yük faktörünün tanımını eksik bırakıp rehashing mekanizmasını atladın."
+          },
+          {
+            "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli soruda açık adresleme yerine ayrı zincirleme (separate chaining) tanımını seçerek karıştırısın."
+          }
+        ],
+        "coach_summary": "Genel olarak gayet iyi bir performans sergiledin, özellikle BST konularına oldukça hâkimsin. Hash tablolarındaki çakışma çözümleme yöntemleri ve yük faktörü ile rehashing adımlarını tekrar gözden geçirerek eksiklerini kapatabilirsin. Çalışmalarında başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Beklenen cevaptaki tüm kritik noktaları ve terimleri eksiksiz ifade ettin, tebrik ederim.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 55,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Yük faktörünün tanımını kısmen yaptın ancak oran olduğunu (n/m) ve eşik değeri aşınca yeni ve daha büyük bir tabloya taşıma (rehashing) yapılması gerektiğini belirtmediğin için puanın kısmi kaldı.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal sol, kök ve sağ sırasıyla çalıştığı için BST yapısı gereği elemanları her zaman artan sırada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sıralı eklemelerde BST tek bir kola yığılır ve bağlı liste yapısına dönüşerek yüksekliği O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Açık adreslemede çakışma durumunda bağlı liste kullanılmaz, boş bir slot bulunana kadar sonraki slotlar sırayla taranır (linear probing).\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Karma Tablolar ve Yük Faktörü (Load Factor)\",\n      \"priority\": \"orta\",\n      \"reason\": \"Yük faktörünün tanımını eksik bırakıp rehashing mekanizmasını atladın.\"\n    },\n    {\n      \"topic\": \"Hash Tabloları ve Çakışma Çözümleme Yöntemleri\",\n      \"priority\": \"orta\",\n      \"reason\": \"Çoktan seçmeli soruda açık adresleme yerine ayrı zincirleme (separate chaining) tanımını seçerek karıştırısın.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak gayet iyi bir performans sergiledin, özellikle BST konularına oldukça hâkimsin. Hash tablolarındaki çakışma çözümleme yöntemleri ve yük faktörü ile rehashing adımlarını tekrar gözden geçirerek eksiklerini kapatabilirsin. Çalışmalarında başarılar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 1.8,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+                "duration_minutes": 50,
+                "task": "Açık adresleme ve ayrı zincirleme (separate chaining) tanımlarını oku, aralarındaki farkları deftere not et."
+              },
+              {
+                "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+                "duration_minutes": 50,
+                "task": "Çakışma çözümleme yöntemleriyle ilgili 5 farklı örnek senaryo çöz ve karıştırılan noktaları netleştir."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+                "duration_minutes": 50,
+                "task": "Yük faktörünün tanımını incele ve bellek ile başarım arasındaki ilişkisini özetle."
+              },
+              {
+                "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+                "duration_minutes": 50,
+                "task": "Rehashing mekanizmasının nasıl çalıştığını adım adım yaz ve 3 pratik soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Karma Tablolar Genel Tekrar",
+                "duration_minutes": 60,
+                "task": "Eksik konuların genel özetini çıkar ve önceki gün çözdüğün soruları tekrar et."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günlük sürede genel deneme sınavları çözerek hız kazanabilir ve formüllerin üzerinden geçebilirsin.",
+        "motivation_note": "Harika gidiyorsun, eksiklerini kapatmak için bu plan sana fazlasıyla yetecek. Sadece odaklan ve her oturumu hakkıyla tamamla, başaracağına inanıyorum!",
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+                "duration_minutes": 50,
+                "task": "Açık adresleme ve ayrı zincirleme (separate chaining) tanımlarını oku, aralarındaki farkları deftere not et."
+              },
+              {
+                "topic": "Hash Tabloları ve Çakışma Çözümleme Yöntemleri",
+                "duration_minutes": 50,
+                "task": "Çakışma çözümleme yöntemleriyle ilgili 5 farklı örnek senaryo çöz ve karıştırılan noktaları netleştir."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+                "duration_minutes": 50,
+                "task": "Yük faktörünün tanımını incele ve bellek ile başarım arasındaki ilişkisini özetle."
+              },
+              {
+                "topic": "Karma Tablolar ve Yük Faktörü (Load Factor)",
+                "duration_minutes": 50,
+                "task": "Rehashing mekanizmasının nasıl çalıştığını adım adım yaz ve 3 pratik soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları ve Karma Tablolar Genel Tekrar",
+                "duration_minutes": 60,
+                "task": "Eksik konuların genel özetini çıkar ve önceki gün çözdüğün soruları tekrar et."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günlük sürede genel deneme sınavları çözerek hız kazanabilir ve formüllerin üzerinden geçebilirsin.",
+        "motivation_note": "Harika gidiyorsun, eksiklerini kapatmak için bu plan sana fazlasıyla yetecek. Sadece odaklan ve her oturumu hakkıyla tamamla, başaracağına inanıyorum!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Çakışma Çözümleme Yöntemleri\",\n          \"duration_minutes\": 50,\n          \"task\": \"Açık adresleme ve ayrı zincirleme (separate chaining) tanımlarını oku, aralarındaki farkları deftere not et.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları ve Çakışma Çözümleme Yöntemleri\",\n          \"duration_minutes\": 50,\n          \"task\": \"Çakışma çözümleme yöntemleriyle ilgili 5 farklı örnek senaryo çöz ve karıştırılan noktaları netleştir.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Karma Tablolar ve Yük Faktörü (Load Factor)\",\n          \"duration_minutes\": 50,\n          \"task\": \"Yük faktörünün tanımını incele ve bellek ile başarım arasındaki ilişkisini özetle.\"\n        },\n        {\n          \"topic\": \"Karma Tablolar ve Yük Faktörü (Load Factor)\",\n          \"duration_minutes\": 50,\n          \"task\": \"Rehashing mekanizmasının nasıl çalıştığını adım adım yaz ve 3 pratik soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları ve Karma Tablolar Genel Tekrar\",\n          \"duration_minutes\": 60,\n          \"task\": \"Eksik konuların genel özetini çıkar ve önceki gün çözdüğün soruları tekrar et.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan 4 günlük sürede genel deneme sınavları çözerek hız kazanabilir ve formüllerin üzerinden geçebilirsin.\",\n  \"motivation_note\": \"Harika gidiyorsun, eksiklerini kapatmak için bu plan sana fazlasıyla yetecek. Sadece odaklan ve her oturumu hakkıyla tamamla, başaracağına inanıyorum!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": false,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": false,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 14,
+    "total_checks": 15,
+    "notes": []
+  }
+}

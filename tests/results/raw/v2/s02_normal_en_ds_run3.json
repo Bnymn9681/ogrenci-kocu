@@ -1,0 +1,432 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v2",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:54:51",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 3.6,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Ikili Arama Agaci (BST)",
+          "Hash Tablolari",
+          "Carpisma Cozumu Yontemleri"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Ikili Arama Agaci Ozellikleri",
+            "question": "Bir Ikili Arama Agacinda (BST) dugumlerin siralama ozelligi asagidakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Sol alt agactaki anahtarlar buyuk, sag alt agactaki anahtarlar kucuktur."
+              },
+              {
+                "key": "B",
+                "text": "Sol alt agactaki anahtarlar kucuk, sag alt agactaki anahtarlar buyuktur."
+              },
+              {
+                "key": "C",
+                "text": "Sol ve sag alt agactaki tum anahtarlar kok dugume esittir."
+              },
+              {
+                "key": "D",
+                "text": "Alt agaclar arasinda herhangi bir sira kurali bulunmaz."
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "BST ozelligine gore sol alt agactaki tum anahtarlar dugumun anahtarindan kesinlikle kucuk, sagdakiler ise buyuktur."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Dolasma (Traversal)",
+            "question": "Bir BST uzerinde gerceklestirilen Inorder traversal (Sol, Kok, Sag) islemi anahtarlari hangi sirayla ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Azalan sirada"
+              },
+              {
+                "key": "B",
+                "text": "Rasgele sirada"
+              },
+              {
+                "key": "C",
+                "text": "Artan sirada"
+              },
+              {
+                "key": "D",
+                "text": "Once kok sonra yapraklar olacak sekilde"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Inorder traversal islemi BST uzerindeki anahtarlari her zaman sirali artis gosteren (ascending) sekilde ziyaret eder."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tablolari ve Calisma Zamani",
+            "question": "Hash tablolari kullanildiginda arama, ekleme ve silme islemlerinin ortalama durum (average-case) karmasikligi nedir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "O(1)"
+              },
+              {
+                "key": "B",
+                "text": "O(log n)"
+              },
+              {
+                "key": "C",
+                "text": "O(n)"
+              },
+              {
+                "key": "D",
+                "text": "O(n log n)"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Hash fonksiyonlari sayesinde arama, ekleme ve silme islemleri ortalama durumda O(1) surede gerceklesir."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Agacinin Kotu Durum (Worst-Case) Davranisi",
+            "question": "Bir BST'ye elemanlar zaten sirali olarak eklendiginde agacin yapisi ve islem karmasikligi nasil etkilenir? Kisa cözümünü acikla.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Elemanlar sirali eklendiginde agac bir bagli listeye (linked list) donusur, yukseklik h = O(n) olur ve arama/ekleme islemleri en kotu durumda O(n) zaman alir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablolarinda Carpisma Cozumu",
+            "question": "Hash tablolarinda carpisma (collision) durumunu cozmek icin kullanilan 'Separate Chaining' ve 'Open Addressing' yontemleri arasindaki temel fark nedir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Separate Chaining her kovada bir bagli liste tutarak carpismalari cozer; Open Addressing ise tum girdileri dizide tutarak carpisma aninda bos bir slot bulunana kadar diger slotlari dener."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Ikili Arama Agaci (BST)\",\n    \"Hash Tablolari\",\n    \"Carpisma Cozumu Yontemleri\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Ikili Arama Agaci Ozellikleri\",\n      \"question\": \"Bir Ikili Arama Agacinda (BST) dugumlerin siralama ozelligi asagidakilerden hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Sol alt agactaki anahtarlar buyuk, sag alt agactaki anahtarlar kucuktur.\"},\n        {\"key\": \"B\", \"text\": \"Sol alt agactaki anahtarlar kucuk, sag alt agactaki anahtarlar buyuktur.\"},\n        {\"key\": \"C\", \"text\": \"Sol ve sag alt agactaki tum anahtarlar kok dugume esittir.\"},\n        {\"key\": \"D\", \"text\": \"Alt agaclar arasinda herhangi bir sira kurali bulunmaz.\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"BST ozelligine gore sol alt agactaki tum anahtarlar dugumun anahtarindan kesinlikle kucuk, sagdakiler ise buyuktur.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Dolasma (Traversal)\",\n      \"question\": \"Bir BST uzerinde gerceklestirilen Inorder traversal (Sol, Kok, Sag) islemi anahtarlari hangi sirayla ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Azalan sirada\"},\n        {\"key\": \"B\", \"text\": \"Rasgele sirada\"},\n        {\"key\": \"C\", \"text\": \"Artan sirada\"},\n        {\"key\": \"D\", \"text\": \"Once kok sonra yapraklar olacak sekilde\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Inorder traversal islemi BST uzerindeki anahtarlari her zaman sirali artis gosteren (ascending) sekilde ziyaret eder.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tablolari ve Calisma Zamani\",\n      \"question\": \"Hash tablolari kullanildiginda arama, ekleme ve silme islemlerinin ortalama durum (average-case) karmasikligi nedir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"O(1)\"},\n        {\"key\": \"B\", \"text\": \"O(log n)\"},\n        {\"key\": \"C\", \"text\": \"O(n)\"},\n        {\"key\": \"D\", \"text\": \"O(n log n)\"}\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Hash fonksiyonlari sayesinde arama, ekleme ve silme islemleri ortalama durumda O(1) surede gerceklesir.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Agacinin Kotu Durum (Worst-Case) Davranisi\",\n      \"question\": \"Bir BST'ye elemanlar zaten sirali olarak eklendiginde agacin yapisi ve islem karmasikligi nasil etkilenir? Kisa cözümünü acikla.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Elemanlar sirali eklendiginde agac bir bagli listeye (linked list) donusur, yukseklik h = O(n) olur ve arama/ekleme islemleri en kotu durumda O(n) zaman alir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tablolarinda Carpisma Cozumu\",\n      \"question\": \"Hash tablolarinda carpisma (collision) durumunu cozmek icin kullanilan 'Separate Chaining' ve 'Open Addressing' yontemleri arasindaki temel fark nedir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Separate Chaining her kovada bir bagli liste tutarak carpismalari cozer; Open Addressing ise tum girdileri dizide tutarak carpisma aninda bos bir slot bulunana kadar diger slotlari dener.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 3.35,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Elemanlar sirali eklendiginde agac bir bagli listeye (linked list) donusur, yukseklik h = O(n) olur ve arama/ekleme islemleri en kotu durumda O(n) zaman alir."
+        },
+        {
+          "question_id": 5,
+          "answer": "Separate Chaining her kovada bir bagli liste tutarak carpismalari."
+        }
+      ],
+      "response": {
+        "quiz_id": "v2_s02_normal_en_ds_r3",
+        "overall_score": 70,
+        "mcq_score": 67,
+        "open_ended_score": 75,
+        "coach_summary": "Genel olarak ağaç yapıları ve BST mantığını çok iyi kavramışsın. Ancak hash tablolarında çalışma zamanı ve çarpışma çözme yöntemlerinde bazı eksiklerin var. Eksik olduğun konuları ders notundan tekrar gözden geçirerek pratik yapmanı öneririm, harika ilerliyorsun!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Ikili Arama Agaci Ozellikleri",
+            "question": "Bir Ikili Arama Agacinda (BST) dugumlerin siralama ozelligi asagidakilerden hangisidir?",
+            "student_answer": "B) Sol alt agactaki anahtarlar kucuk, sag alt agactaki anahtarlar buyuktur.",
+            "correct_answer": "B) Sol alt agactaki anahtarlar kucuk, sag alt agactaki anahtarlar buyuktur.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Doğru! BST yapısında sol alt ağaç küçük, sağ alt ağaç ise büyük anahtarları tutar."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Dolasma (Traversal)",
+            "question": "Bir BST uzerinde gerceklestirilen Inorder traversal (Sol, Kok, Sag) islemi anahtarlari hangi sirayla ziyaret eder?",
+            "student_answer": "C) Artan sirada",
+            "correct_answer": "C) Artan sirada",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Doğru! Inorder traversal sıralı artan biçimde ziyaret gerçekleştirir."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tablolari ve Calisma Zamani",
+            "question": "Hash tablolari kullanildiginda arama, ekleme ve silme islemlerinin ortalama durum (average-case) karmasikligi nedir?",
+            "student_answer": "B) O(log n)",
+            "correct_answer": "A) O(1)",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Yanlış yaptın. Hash tablolarında ortalama durum karmaşıklığı O(1) düzeyindedir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Agacinin Kotu Durum (Worst-Case) Davranisi",
+            "question": "Bir BST'ye elemanlar zaten sirali olarak eklendiginde agacin yapisi ve islem karmasikligi nasil etkilenir? Kisa cözümünü acikla.",
+            "student_answer": "Elemanlar sirali eklendiginde agac bir bagli listeye (linked list) donusur, yukseklik h = O(n) olur ve arama/ekleme islemleri en kotu durumda O(n) zaman alir.",
+            "correct_answer": "Elemanlar sirali eklendiginde agac bir bagli listeye (linked list) donusur, yukseklik h = O(n) olur ve arama/ekleme islemleri en kotu durumda O(n) zaman alir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir cevap! Bağlı listeye dönüşüm, yükseklik ve zaman karmaşıklığı detaylarını tam ve eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tablolarinda Carpisma Cozumu",
+            "question": "Hash tablolarinda carpisma (collision) durumunu cozmek icin kullanilan 'Separate Chaining' ve 'Open Addressing' yontemleri arasindaki temel fark nedir?",
+            "student_answer": "Separate Chaining her kovada bir bagli liste tutarak carpismalari.",
+            "correct_answer": "Separate Chaining her kovada bir bagli liste tutarak carpismalari cozer; Open Addressing ise tum girdileri dizide tutarak carpisma aninda bos bir slot bulunana kadar diger slotlari dener.",
+            "score": 50,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Separate Chaining yöntemini doğru açıklamışsın, ancak Open Addressing yöntemine ve aralarındaki temel farka değinmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları ve Çarpışma Çözüm Yöntemleri",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli hash sorusunda yanlış yapman ve açık uçlu soruda Open Addressing yöntemini atlaman bu konuyu tekrar etmen gerektiğini gösteriyor."
+          },
+          {
+            "topic": "Hash Tabloları Karmaşıklığı",
+            "priority": "orta",
+            "reason": "Ortalama durum karmaşıklığını O(log n) sandın, oysa hash tablolarında bu değer O(1)'dir."
+          }
+        ],
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir cevap! Bağlı listeye dönüşüm, yükseklik ve zaman karmaşıklığı detaylarını tam ve eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "score": 50,
+            "status": "kismen_dogru",
+            "feedback": "Separate Chaining yöntemini doğru açıklamışsın, ancak Open Addressing yöntemine ve aralarındaki temel farka değinmediğin için puanın kısmi kaldı."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Doğru! BST yapısında sol alt ağaç küçük, sağ alt ağaç ise büyük anahtarları tutar."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Doğru! Inorder traversal sıralı artan biçimde ziyaret gerçekleştirir."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Yanlış yaptın. Hash tablolarında ortalama durum karmaşıklığı O(1) düzeyindedir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları ve Çarpışma Çözüm Yöntemleri",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli hash sorusunda yanlış yapman ve açık uçlu soruda Open Addressing yöntemini atlaman bu konuyu tekrar etmen gerektiğini gösteriyor."
+          },
+          {
+            "topic": "Hash Tabloları Karmaşıklığı",
+            "priority": "orta",
+            "reason": "Ortalama durum karmaşıklığını O(log n) sandın, oysa hash tablolarında bu değer O(1)'dir."
+          }
+        ],
+        "coach_summary": "Genel olarak ağaç yapıları ve BST mantığını çok iyi kavramışsın. Ancak hash tablolarında çalışma zamanı ve çarpışma çözme yöntemlerinde bazı eksiklerin var. Eksik olduğun konuları ders notundan tekrar gözden geçirerek pratik yapmanı öneririm, harika ilerliyorsun!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir cevap! Bağlı listeye dönüşüm, yükseklik ve zaman karmaşıklığı detaylarını tam ve eksiksiz olarak ifade ettin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 50,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Separate Chaining yöntemini doğru açıklamışsın, ancak Open Addressing yöntemine ve aralarındaki temel farka değinmediğin için puanın kısmi kaldı.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Doğru! BST yapısında sol alt ağaç küçük, sağ alt ağaç ise büyük anahtarları tutar.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Doğru! Inorder traversal sıralı artan biçimde ziyaret gerçekleştirir.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Yanlış yaptın. Hash tablolarında ortalama durum karmaşıklığı O(1) düzeyindedir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tabloları ve Çarpışma Çözüm Yöntemleri\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli hash sorusunda yanlış yapman ve açık uçlu soruda Open Addressing yöntemini atlaman bu konuyu tekrar etmen gerektiğini gösteriyor.\"\n    },\n    {\n      \"topic\": \"Hash Tabloları Karmaşıklığı\",\n      \"priority\": \"orta\",\n      \"reason\": \"Ortalama durum karmaşıklığını O(log n) sandın, oysa hash tablolarında bu değer O(1)'dir.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak ağaç yapıları ve BST mantığını çok iyi kavramışsın. Ancak hash tablolarında çalışma zamanı ve çarpışma çözme yöntemlerinde bazı eksiklerin var. Eksik olduğun konuları ders notundan tekrar gözden geçirerek pratik yapmanı öneririm, harika ilerliyorsun!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 2.72,
+      "retries": 1,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Temelleri",
+                "duration_minutes": 50,
+                "task": "Konu özetini dikkatle oku ve temel mantığı kendi cümlelerinle 1 sayfa özetle."
+              },
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümü",
+                "duration_minutes": 50,
+                "task": "Open Addressing ve Chaining yöntemlerini karşılaştıran bir tablo hazırla."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Karmaşıklığı",
+                "duration_minutes": 50,
+                "task": "Ortalama ve en kötü durum karmaşıklıklarını O(1) ve O(n) mantığıyla not et."
+              },
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 50,
+                "task": "Çarpışma çözüm yöntemleriyle ilgili en az 3 farklı örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Genel Tekrar",
+                "duration_minutes": 50,
+                "task": "Yanlış yaptığın quiz sorularını incele ve çözüm yollarını yeniden yaz."
+              },
+              {
+                "topic": "Hash Tabloları Pratik",
+                "duration_minutes": 50,
+                "task": "Karmaşıklık analizleri üzerine ek 5 soru çöz ve hata analiz yap."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günde tüm konuların genel tekrarını yapabilir ve eksik olduğunu hissettiğin yerlerde hızlı deneme soruları çözebilirsin.",
+        "motivation_note": "Harika bir ilerleme kaydediyorsun, eksiklerini kapatmak için bu plan seni hedefine rahatlıkla ulaştıracak. Kendine inan!",
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Temelleri",
+                "duration_minutes": 50,
+                "task": "Konu özetini dikkatle oku ve temel mantığı kendi cümlelerinle 1 sayfa özetle."
+              },
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümü",
+                "duration_minutes": 50,
+                "task": "Open Addressing ve Chaining yöntemlerini karşılaştıran bir tablo hazırla."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Karmaşıklığı",
+                "duration_minutes": 50,
+                "task": "Ortalama ve en kötü durum karmaşıklıklarını O(1) ve O(n) mantığıyla not et."
+              },
+              {
+                "topic": "Hash Tabloları Soru Çözümü",
+                "duration_minutes": 50,
+                "task": "Çarpışma çözüm yöntemleriyle ilgili en az 3 farklı örnek senaryo çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Genel Tekrar",
+                "duration_minutes": 50,
+                "task": "Yanlış yaptığın quiz sorularını incele ve çözüm yollarını yeniden yaz."
+              },
+              {
+                "topic": "Hash Tabloları Pratik",
+                "duration_minutes": 50,
+                "task": "Karmaşıklık analizleri üzerine ek 5 soru çöz ve hata analiz yap."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günde tüm konuların genel tekrarını yapabilir ve eksik olduğunu hissettiğin yerlerde hızlı deneme soruları çözebilirsin.",
+        "motivation_note": "Harika bir ilerleme kaydediyorsun, eksiklerini kapatmak için bu plan seni hedefine rahatlıkla ulaştıracak. Kendine inan!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Temelleri\",\n          \"duration_minutes\": 50,\n          \"task\": \"Konu özetini dikkatle oku ve temel mantığı kendi cümlelerinle 1 sayfa özetle.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Çarpışma Çözümü\",\n          \"duration_minutes\": 50,\n          \"task\": \"Open Addressing ve Chaining yöntemlerini karşılaştıran bir tablo hazırla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Karmaşıklığı\",\n          \"duration_minutes\": 50,\n          \"task\": \"Ortalama ve en kötü durum karmaşıklıklarını O(1) ve O(n) mantığıyla not et.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Soru Çözümü\",\n          \"duration_minutes\": 50,\n          \"task\": \"Çarpışma çözüm yöntemleriyle ilgili en az 3 farklı örnek senaryo çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Genel Tekrar\",\n          \"duration_minutes\": 50,\n          \"task\": \"Yanlış yaptığın quiz sorularını incele ve çözüm yollarını yeniden yaz.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Pratik\",\n          \"duration_minutes\": 50,\n          \"task\": \"Karmaşıklık analizleri üzerine ek 5 soru çöz ve hata analiz yap.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan 4 günde tüm konuların genel tekrarını yapabilir ve eksik olduğunu hissettiğin yerlerde hızlı deneme soruları çözebilirsin.\",\n  \"motivation_note\": \"Harika bir ilerleme kaydediyorsun, eksiklerini kapatmak için bu plan seni hedefine rahatlıkla ulaştıracak. Kendine inan!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": false,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": false,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 14,
+    "total_checks": 15,
+    "notes": []
+  }
+}

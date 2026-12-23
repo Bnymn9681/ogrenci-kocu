@@ -1,0 +1,451 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v2",
+  "run_index": 1,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:53:35",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 3.42,
+      "retries": 2,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Binary Search Tree (BST)",
+          "Hash Tables and Collision Resolution"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "BST Özellikleri",
+            "question": "Bir İkili Arama Ağacında (BST) hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sıralı düzende ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder traversal (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder traversal (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder traversal (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder traversal (Left, Root, Right) BST yapısında anahtarları artan sırada ziyaret eder."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı bir düzende eklendiği en kötü durum (worst-case) senaryosunda, BST ağacının yüksekliği (h) ve işlem süresi ne olur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "h = O(log n)"
+              },
+              {
+                "key": "B",
+                "text": "h = O(1)"
+              },
+              {
+                "key": "C",
+                "text": "h = O(n)"
+              },
+              {
+                "key": "D",
+                "text": "h = O(n log n)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Sıralı ekleme durumunda ağaç bağlı listeye dönüşür ve yükseklik h = O(n) olur."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları ve Çarpışma Çözümü",
+            "question": "Hash tablolarında tüm girdilerin doğrudan dizide saklandığı ve çarpışma durumunda boş slot bulunana kadar sonraki slotların denendiği yöntem hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Separate Chaining"
+              },
+              {
+                "key": "B",
+                "text": "Linear Probing"
+              },
+              {
+                "key": "C",
+                "text": "Rehashing"
+              },
+              {
+                "key": "D",
+                "text": "Binary Search"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Open addressing altında yer alan Linear Probing, çarpışma durumunda sonraki slotları dener."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir BST üzerinde düğüm silme işleminde karşılaşılan üç temel durumu açıklayabilir misin?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Üç durum şunlardır: yaprak düğümün silinmesi, tek çocuklu bir düğümün silinmesi ve iki çocuklu bir düğümün silinmesi (bu durumda inorder successor veya predecessor ile değiştirilir)."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tabloları Yük Faktörü",
+            "question": "Hash tablolarında yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında sistem performansını korumak için ne yapılır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n / m). Eşik aşıldığında daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Binary Search Tree (BST)\",\n    \"Hash Tables and Collision Resolution\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Özellikleri\",\n      \"question\": \"Bir İkili Arama Ağacında (BST) hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sıralı düzende ziyaret eder?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Preorder traversal (Root, Left, Right)\"},\n        {\"key\": \"B\", \"text\": \"Inorder traversal (Left, Root, Right)\"},\n        {\"key\": \"C\", \"text\": \"Postorder traversal (Left, Right, Root)\"},\n        {\"key\": \"D\", \"text\": \"Level-order traversal\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder traversal (Left, Root, Right) BST yapısında anahtarları artan sırada ziyaret eder.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"BST Karmaşıklığı\",\n      \"question\": \"Elemanların halihazırda sıralı bir düzende eklendiği en kötü durum (worst-case) senaryosunda, BST ağacının yüksekliği (h) ve işlem süresi ne olur?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"h = O(log n)\"},\n        {\"key\": \"B\", \"text\": \"h = O(1)\"},\n        {\"key\": \"C\", \"text\": \"h = O(n)\"},\n        {\"key\": \"D\", \"text\": \"h = O(n log n)\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Sıralı ekleme durumunda ağaç bağlı listeye dönüşür ve yükseklik h = O(n) olur.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tabloları ve Çarpışma Çözümü\",\n      \"question\": \"Hash tablolarında tüm girdilerin doğrudan dizide saklandığı ve çarpışma durumunda boş slot bulunana kadar sonraki slotların denendiği yöntem hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Separate Chaining\"},\n        {\"key\": \"B\", \"text\": \"Linear Probing\"},\n        {\"key\": \"C\", \"text\": \"Rehashing\"},\n        {\"key\": \"D\", \"text\": \"Binary Search\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Open addressing altında yer alan Linear Probing, çarpışma durumunda sonraki slotları dener.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"BST Silme İşlemi\",\n      \"question\": \"Bir BST üzerinde düğüm silme işleminde karşılaşılan üç temel durumu açıklayabilir misin?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Üç durum şunlardır: yaprak düğümün silinmesi, tek çocuklu bir düğümün silinmesi ve iki çocuklu bir düğümün silinmesi (bu durumda inorder successor veya predecessor ile değiştirilir).\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tabloları Yük Faktörü\",\n      \"question\": \"Hash tablolarında yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında sistem performansını korumak için ne yapılır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n / m). Eşik aşıldığında daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.16,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "Üç durum şunlardır: yaprak düğümün silinmesi, tek çocuklu bir düğümün silinmesi ve iki çocuklu bir düğümün silinmesi (bu durumda inorder successor veya predecessor ile değiştirilir)."
+        },
+        {
+          "question_id": 5,
+          "answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m)."
+        }
+      ],
+      "response": {
+        "quiz_id": "v2_s02_normal_en_ds_r1",
+        "overall_score": 70,
+        "mcq_score": 67,
+        "open_ended_score": 75,
+        "coach_summary": "Genel olarak veri yapıları ve özellikle ikili arama ağaçları (BST) konusunu oldukça iyi kavramışsın. Ancak hash tabloları ve çarpışma çözme yöntemleri ile yük faktörünün yönetimi konusunda biraz daha pratik yapman faydalı olacaktır. Çalışmalarında başarılar dilerim, harika ilerliyorsun!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "BST Özellikleri",
+            "question": "Bir İkili Arama Ağacında (BST) hangi ağaç dolaşma (traversal) yöntemi anahtarları her zaman artan sıralı düzende ziyaret eder?",
+            "student_answer": "B) Inorder traversal (Left, Root, Right)",
+            "correct_answer": "B) Inorder traversal (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "BST Karmaşıklığı",
+            "question": "Elemanların halihazırda sıralı bir düzende eklendiği en kötü durum (worst-case) senaryosunda, BST ağacının yüksekliği (h) ve işlem süresi ne olur?",
+            "student_answer": "C) h = O(n)",
+            "correct_answer": "C) h = O(n)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sıralı ekleme durumunda BST bir bağlı listeye dönüşür ve yükseklik h = O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tabloları ve Çarpışma Çözümü",
+            "question": "Hash tablolarında tüm girdilerin doğrudan dizide saklandığı ve çarpışma durumunda boş slot bulunana kadar sonraki slotların denendiği yöntem hangisidir?",
+            "student_answer": "A) Separate Chaining",
+            "correct_answer": "B) Linear Probing",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Açık adresleme yöntemlerinden biri olan Linear Probing, çarpışma durumunda sonraki boş slotları sırayla denner."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "BST Silme İşlemi",
+            "question": "Bir BST üzerinde düğüm silme işleminde karşılaşılan üç temel durumu açıklayabilir misin?",
+            "student_answer": "Üç durum şunlardır: yaprak düğümün silinmesi, tek çocuklu bir düğümün silinmesi ve iki çocuklu bir düğümün silinmesi (bu durumda inorder successor veya predecessor ile değiştirilir).",
+            "correct_answer": "Üç durum şunlardır: yaprak düğümün silinmesi, tek çocuklu bir düğümün silinmesi ve iki çocuklu bir düğümün silinmesi (bu durumda inorder successor veya predecessor ile değiştirilir).",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir cevap! Beklenen üç silme durumunu da ve iki çocuklu düğümler için inorder successor/predecessor mekanizmasını eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tabloları Yük Faktörü",
+            "question": "Hash tablolarında yük faktörü (load factor, alpha) nedir ve bu değer eşik değerini aştığında sistem performansını korumak için ne yapılır?",
+            "student_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m).",
+            "correct_answer": "Yük faktörü, saklanan eleman sayısının (n) tablo boyutuna (m) oranıdır (alpha = n / m). Eşik aşıldığında daha büyük bir tabloya yeniden hashleme (rehashing) yapılarak O(1) ortalama performans korunur.",
+            "score": 50,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Yük faktörünün tanımını (alpha = n / m) doğru yaptın, ancak eşik değer aşıldığında sistem performansını korumak için ne yapılması gerektiğini (rehashing ile daha büyük tabloya geçiş) eksik bıraktın."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları Çarpışma Çözümleri",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda Separate Chaining ile Linear Probing yöntemlerini karıştırarak yanlış cevap verdin."
+          },
+          {
+            "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+            "priority": "orta",
+            "reason": "Açık uçlu soruda yük faktörünün tanımını yapmana rağmen, eşik değeri aşınca yapılması gereken rehashing işleminden bahsetmedin."
+          }
+        ],
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir cevap! Beklenen üç silme durumunu da ve iki çocuklu düğümler için inorder successor/predecessor mekanizmasını eksiksiz olarak ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "score": 50,
+            "status": "kismen_dogru",
+            "feedback": "Yük faktörünün tanımını (alpha = n / m) doğru yaptın, ancak eşik değer aşıldığında sistem performansını korumak için ne yapılması gerektiğini (rehashing ile daha büyük tabloya geçiş) eksik bıraktın."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sıralı ekleme durumunda BST bir bağlı listeye dönüşür ve yükseklik h = O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Açık adresleme yöntemlerinden biri olan Linear Probing, çarpışma durumunda sonraki boş slotları sırayla denner."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tabloları Çarpışma Çözümleri",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda Separate Chaining ile Linear Probing yöntemlerini karıştırarak yanlış cevap verdin."
+          },
+          {
+            "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+            "priority": "orta",
+            "reason": "Açık uçlu soruda yük faktörünün tanımını yapmana rağmen, eşik değeri aşınca yapılması gereken rehashing işleminden bahsetmedin."
+          }
+        ],
+        "coach_summary": "Genel olarak veri yapıları ve özellikle ikili arama ağaçları (BST) konusunu oldukça iyi kavramışsın. Ancak hash tabloları ve çarpışma çözme yöntemleri ile yük faktörünün yönetimi konusunda biraz daha pratik yapman faydalı olacaktır. Çalışmalarında başarılar dilerim, harika ilerliyorsun!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir cevap! Beklenen üç silme durumunu da ve iki çocuklu düğümler için inorder successor/predecessor mekanizmasını eksiksiz olarak ifade ettin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 50,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Yük faktörünün tanımını (alpha = n / m) doğru yaptın, ancak eşik değer aşıldığında sistem performansını korumak için ne yapılması gerektiğini (rehashing ile daha büyük tabloya geçiş) eksik bıraktın.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal (Left, Root, Right) BST yapısı gereği anahtarları her zaman artan sırada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sıralı ekleme durumunda BST bir bağlı listeye dönüşür ve yükseklik h = O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Açık adresleme yöntemlerinden biri olan Linear Probing, çarpışma durumunda sonraki boş slotları sırayla denner.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tabloları Çarpışma Çözümleri\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli soruda Separate Chaining ile Linear Probing yöntemlerini karıştırarak yanlış cevap verdin.\"\n    },\n    {\n      \"topic\": \"Hash Tabloları Yük Faktörü ve Rehashing\",\n      \"priority\": \"orta\",\n      \"reason\": \"Açık uçlu soruda yük faktörünün tanımını yapmana rağmen, eşik değeri aşınca yapılması gereken rehashing işleminden bahsetmedin.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak veri yapıları ve özellikle ikili arama ağaçları (BST) konusunu oldukça iyi kavramışsın. Ancak hash tabloları ve çarpışma çözme yöntemleri ile yük faktörünün yönetimi konusunda biraz daha pratik yapman faydalı olacaktır. Çalışmalarında başarılar dilerim, harika ilerliyorsun!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.03,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 45,
+                "task": "Separate Chaining ve Linear Probing yöntemlerinin çalışma mantığını karşılaştırmalı olarak oku ve kendi cümlelerinle bir sayfa özet çıkar."
+              },
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 45,
+                "task": "Linear Probing ve Separate Chaining yöntemlerini içeren en az 3 farklı senaryo sorusu çöz."
+              },
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 30,
+                "task": "Bugün öğrendiğin çarpışma çözümleri üzerinde takıldığın yerleri gözden geçir ve mini bir zihin haritası hazırla."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 50,
+                "task": "Yük faktörünün tanımını ve eşik değerlerinin önemini çalış, ardından rehashing sürecini adım adım anlatan bir akış şeması çiz."
+              },
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 40,
+                "task": "Yük faktörü hesaplama ve rehashing gerektiren durumlarla ilgili 2 adet açık uçlu senaryo problemi çöz."
+              },
+              {
+                "topic": "Kapsamlı Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Her iki konuyu da içeren karışık karmaşık bir soru grubu üzerinde çalış."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 60,
+                "task": "Önceki yanlış yaptığın soru tiplerine benzer 5 özgün soru bul ve çöz."
+              },
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 60,
+                "task": "Rehashing maliyeti ve başarım analizini inceleyerek eksik kaldığını düşündüğün noktaları tekrar et."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günde tüm konuların özetlerini hızlıca gözden geçirebilir ve eksik olduğun noktalara yönelik kapsamlı deneme sınavları çözebilirsin.",
+        "motivation_note": "Harika bir ivme yakaladın, bu küçük eksikleri de kapatarak sınavda hedefine kolayca ulaşacaksın, kendine inan!",
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 45,
+                "task": "Separate Chaining ve Linear Probing yöntemlerinin çalışma mantığını karşılaştırmalı olarak oku ve kendi cümlelerinle bir sayfa özet çıkar."
+              },
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 45,
+                "task": "Linear Probing ve Separate Chaining yöntemlerini içeren en az 3 farklı senaryo sorusu çöz."
+              },
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 30,
+                "task": "Bugün öğrendiğin çarpışma çözümleri üzerinde takıldığın yerleri gözden geçir ve mini bir zihin haritası hazırla."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 50,
+                "task": "Yük faktörünün tanımını ve eşik değerlerinin önemini çalış, ardından rehashing sürecini adım adım anlatan bir akış şeması çiz."
+              },
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 40,
+                "task": "Yük faktörü hesaplama ve rehashing gerektiren durumlarla ilgili 2 adet açık uçlu senaryo problemi çöz."
+              },
+              {
+                "topic": "Kapsamlı Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Her iki konuyu da içeren karışık karmaşık bir soru grubu üzerinde çalış."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tabloları Çarpışma Çözümleri",
+                "duration_minutes": 60,
+                "task": "Önceki yanlış yaptığın soru tiplerine benzer 5 özgün soru bul ve çöz."
+              },
+              {
+                "topic": "Hash Tabloları Yük Faktörü ve Rehashing",
+                "duration_minutes": 60,
+                "task": "Rehashing maliyeti ve başarım analizini inceleyerek eksik kaldığını düşündüğün noktaları tekrar et."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan 4 günde tüm konuların özetlerini hızlıca gözden geçirebilir ve eksik olduğun noktalara yönelik kapsamlı deneme sınavları çözebilirsin.",
+        "motivation_note": "Harika bir ivme yakaladın, bu küçük eksikleri de kapatarak sınavda hedefine kolayca ulaşacaksın, kendine inan!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Çarpışma Çözümleri\",\n          \"duration_minutes\": 45,\n          \"task\": \"Separate Chaining ve Linear Probing yöntemlerinin çalışma mantığını karşılaştırmalı olarak oku ve kendi cümlelerinle bir sayfa özet çıkar.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Çarpışma Çözümleri\",\n          \"duration_minutes\": 45,\n          \"task\": \"Linear Probing ve Separate Chaining yöntemlerini içeren en az 3 farklı senaryo sorusu çöz.\"\n        },\n        {\n          \"topic\": \"Genel Tekrar\",\n          \"duration_minutes\": 30,\n          \"task\": \"Bugün öğrendiğin çarpışma çözümleri üzerinde takıldığın yerleri gözden geçir ve mini bir zihin haritası hazırla.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Yük Faktörü ve Rehashing\",\n          \"duration_minutes\": 50,\n          \"task\": \"Yük faktörünün tanımını ve eşik değerlerinin önemini çalış, ardından rehashing sürecini adım adım anlatan bir akış şeması çiz.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Yük Faktörü ve Rehashing\",\n          \"duration_minutes\": 40,\n          \"task\": \"Yük faktörü hesaplama ve rehashing gerektiren durumlarla ilgili 2 adet açık uçlu senaryo problemi çöz.\"\n        },\n        {\n          \"topic\": \"Kapsamlı Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Her iki konuyu da içeren karışık karmaşık bir soru grubu üzerinde çalış.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tabloları Çarpışma Çözümleri\",\n          \"duration_minutes\": 60,\n          \"task\": \"Önceki yanlış yaptığın soru tiplerine benzer 5 özgün soru bul ve çöz.\"\n        },\n        {\n          \"topic\": \"Hash Tabloları Yük Faktörü ve Rehashing\",\n          \"duration_minutes\": 60,\n          \"task\": \"Rehashing maliyeti ve başarım analizini inceleyerek eksik kaldığını düşündüğün noktaları tekrar et.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan 4 günde tüm konuların özetlerini hızlıca gözden geçirebilir ve eksik olduğun noktalara yönelik kapsamlı deneme sınavları çözebilirsin.\",\n  \"motivation_note\": \"Harika bir ivme yakaladın, bu küçük eksikleri de kapatarak sınavda hedefine kolayca ulaşacaksın, kendine inan!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": false,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": false,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 14,
+    "total_checks": 15,
+    "notes": []
+  }
+}

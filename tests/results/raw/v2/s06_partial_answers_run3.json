@@ -1,0 +1,488 @@
+{
+  "scenario_id": "s06_partial_answers",
+  "scenario_title": "Kısmen Doğru Açık Uçlu Cevaplar (OOP)",
+  "category": "partial_answers",
+  "prompt_version": "v2",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:59:59",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 6.1,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Kapsülleme",
+          "Kalıtım",
+          "Çok Biçimlilik"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Kapsülleme",
+            "question": "Nesne Yönelimli Programlamada kapsülleme (encapsulation) ilkesiyle ilgili olarak aşağıdakilerden hangisi doğrudur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Veriler dışarıdan doğrudan erişilebilir hale getirilir."
+              },
+              {
+                "key": "B",
+                "text": "Alanlar private tanımlanarak veri bütünlüğü korunur."
+              },
+              {
+                "key": "C",
+                "text": "Kod tekrarını azaltmak için üst sınıf özellikleri devralınır."
+              },
+              {
+                "key": "D",
+                "text": "Aynı metot çağrısı tüm nesnelerde aynı sonucu üretir."
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Kapsüllemede veriler dışarıdan doğrudan erişime kapatılır ve private alanlar üzerinden veri bütünlüğü korunur."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Kalıtım",
+            "question": "Kalıtım (inheritance) kavramının temel amaçlarından biri aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Kod tekrarını azaltmak"
+              },
+              {
+                "key": "B",
+                "text": "Doğrudan erişim sağlamak"
+              },
+              {
+                "key": "C",
+                "text": "Dinamik bağlamayı engellemek"
+              },
+              {
+                "key": "D",
+                "text": "Getter ve setter metotları oluşturmak"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Kalıtım, alt sınıfın üst sınıf özelliklerini devralmasıyla kod tekrarını azaltmayı sağlar."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Çok Biçimlilik",
+            "question": "Çok biçimlilik (polymorphism) mekanizması en çok hangi kavramla doğrudan ilişkilidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "private alan tanımlama"
+              },
+              {
+                "key": "B",
+                "text": "is-a ilişkisi kurma"
+              },
+              {
+                "key": "C",
+                "text": "Metot geçersiz kılma (method overriding)"
+              },
+              {
+                "key": "D",
+                "text": "getter ve setter kullanımı"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Çok biçimlilik, metot geçersiz kılma ve dinamik bağlama ile farklı davranışlar sergiler."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Kapsülleme",
+            "question": "Kapsülleme ilkesinde alanların private tanımlanması ve public getter/setter metotlarının kullanılmasının temel nedeni nedir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "İç durumu dışarıdan doğrudan erişime kapatmak ve kontrollü erişim/doğrulama ile veri bütünlüğünü korumaktır."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Çok Biçimlilik",
+            "question": "Çok biçimliliğin (polymorphism) çalışma mantığını metot geçersiz kılma (method overriding) kavramını kullanarak açıklayabilir misin?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Aynı arayüz veya üst sınıf referansının, farklı alt sınıflarda metot geçersiz kılma yoluyla farklı davranışlar ve sonuçlar üretmesidir."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Kapsülleme\",\n    \"Kalıtım\",\n    \"Çok Biçimlilik\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Kapsülleme\",\n      \"question\": \"Nesne Yönelimli Programlamada kapsülleme (encapsulation) ilkesiyle ilgili olarak aşağıdakilerden hangisi doğrudur?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Veriler dışarıdan doğrudan erişilebilir hale getirilir.\"},\n        {\"key\": \"B\", \"text\": \"Alanlar private tanımlanarak veri bütünlüğü korunur.\"},\n        {\"key\": \"C\", \"text\": \"Kod tekrarını azaltmak için üst sınıf özellikleri devralınır.\"},\n        {\"key\": \"D\", \"text\": \"Aynı metot çağrısı tüm nesnelerde aynı sonucu üretir.\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Kapsüllemede veriler dışarıdan doğrudan erişime kapatılır ve private alanlar üzerinden veri bütünlüğü korunur.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Kalıtım\",\n      \"question\": \"Kalıtım (inheritance) kavramının temel amaçlarından biri aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Kod tekrarını azaltmak\"},\n        {\"key\": \"B\", \"text\": \"Doğrudan erişim sağlamak\"},\n        {\"key\": \"C\", \"text\": \"Dinamik bağlamayı engellemek\"},\n        {\"key\": \"D\", \"text\": \"Getter ve setter metotları oluşturmak\"}\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Kalıtım, alt sınıfın üst sınıf özelliklerini devralmasıyla kod tekrarını azaltmayı sağlar.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Çok Biçimlilik\",\n      \"question\": \"Çok biçimlilik (polymorphism) mekanizması en çok hangi kavramla doğrudan ilişkilidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"private alan tanımlama\"},\n        {\"key\": \"B\", \"text\": \"is-a ilişkisi kurma\"},\n        {\"key\": \"C\", \"text\": \"Metot geçersiz kılma (method overriding)\"},\n        {\"key\": \"D\", \"text\": \"getter ve setter kullanımı\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Çok biçimlilik, metot geçersiz kılma ve dinamik bağlama ile farklı davranışlar sergiler.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Kapsülleme\",\n      \"question\": \"Kapsülleme ilkesinde alanların private tanımlanması ve public getter/setter metotlarının kullanılmasının temel nedeni nedir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"İç durumu dışarıdan doğrudan erişime kapatmak ve kontrollü erişim/doğrulama ile veri bütünlüğünü korumaktır.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Çok Biçimlilik\",\n      \"question\": \"Çok biçimliliğin (polymorphism) çalışma mantığını metot geçersiz kılma (method overriding) kavramını kullanarak açıklayabilir misin?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Aynı arayüz veya üst sınıf referansının, farklı alt sınıflarda metot geçersiz kılma yoluyla farklı davranışlar ve sonuçlar üretmesidir.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 4.85,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "A"
+        },
+        {
+          "question_id": 2,
+          "answer": "B"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "Kapsülleme verilerin ve metotların bir sınıf içinde birlikte tutulmasıdır."
+        },
+        {
+          "question_id": 5,
+          "answer": "Aynı metodun farklı sınıflarda farklı şekilde çalışmasıdır, örneğin Daire ve Dikdörtgen alan hesabı."
+        }
+      ],
+      "response": {
+        "quiz_id": "v2_s06_partial_answers_r3",
+        "overall_score": 66,
+        "mcq_score": 67,
+        "open_ended_score": 65,
+        "coach_summary": "Genel olarak nesne yönelimli programlama temel ilkelerini iyi kavramsallaştırmışsın ancak özellikle çok biçimlilik mekanizmaları ve kapsüllemenin teknik detaylarında eksiklerin var. Notları tekrar gözden geçirerek eksik bıraktığın alt bileşenleri tamamlamanı öneririm, başarılar dilerim.",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Kapsülleme",
+            "question": "Kapsülleme ilkesinde sınıf alanlarına doğrudan erişimi engellemek için hangi erişim belirleyici kullanılır?",
+            "student_answer": "A) private",
+            "correct_answer": "A) private",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Kapsülleme ilkesinde sınıf alanlarını dışarıdan doğrudan erişime kapatmak için 'private' erişim belirleyicisi kullanılır."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Kalıtım",
+            "question": "Kalıtım (Inheritance) sınıflar arasında hangi tür ilişkiyi temsil eder?",
+            "student_answer": "B) is-a ilişkisi",
+            "correct_answer": "B) is-a ilişkisi",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Kalıtım (Inheritance), sınıflar arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Çok Biçimlilik",
+            "question": "Çalışma zamanı çok biçimliliği (runtime polymorphism) hangi mekanizma ile sağlanır?",
+            "student_answer": "A) Veri silme",
+            "correct_answer": "C) Metot geçersiz kılma (method overriding) ve dinamik bağlama",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Kapsülleme",
+            "question": "Kapsülleme (Encapsulation) nedir ve veri bütünlüğünü nasıl korur?",
+            "student_answer": "Kapsülleme verilerin ve metotların bir sınıf içinde birlikte tutulmasıdır.",
+            "correct_answer": "Veri ve metotları sınıf içinde toplayıp alanları private yaparak dış erişime kapatır; getter/setter metotlarıyla kontrollü doğrulama sağlayarak veri bütünlüğünü korur.",
+            "score": 55,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Kapsüllemenin verileri ve metotları bir sınıf içinde birlikte tutma amacını doğru ifade ettin. Ancak alanların private yapılarak dış erişime kapatılması ve getter/setter ile kontrollü doğrulama sağlanarak veri bütünlüğünün nasıl korunduğu kısmını eksik bıraktığın için puanın kısmi oldu."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Çok Biçimlilik",
+            "question": "Çok biçimliliği (Polymorphism) kısaca açıklayıp ders notundaki örnekle destekleyin.",
+            "student_answer": "Aynı metodun farklı sınıflarda farklı şekilde çalışmasıdır, örneğin Daire ve Dikdörtgen alan hesabı.",
+            "correct_answer": "Aynı üst sınıf referansının farklı alt sınıflarda method overriding ve dinamik bağlama ile farklı davranmasıdır; örneğin Şekil sınıfındaki alanHesapla() metodunun Daire ve Dikdörtgen sınıflarında farklı uygulanması.",
+            "score": 75,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Çok biçimliliğin aynı metodun farklı sınıflarda farklı çalışması olduğunu ve Daire ile Dikdörtgen alan hesabı örneğini doğru belirttin. Üst sınıf referansı ve metot geçersiz kılma (method overriding) kavramlarını da ekleyerek cevabını daha eksiksiz hale getirebilirdin."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda ve açık uçlu sorularda method overriding ve dinamik bağlama detaylarında eksikliklerin görüldü."
+          },
+          {
+            "topic": "Kapsülleme ile Veri Bütünlüğü",
+            "priority": "orta",
+            "reason": "Kapsüllemenin private alanlar ve getter/setter metotları aracılığıyla veri bütünlüğünü nasıl koruduğunu daha detaylı ifade etmelisin."
+          }
+        ],
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 55,
+            "status": "kismen_dogru",
+            "feedback": "Kapsüllemenin verileri ve metotları bir sınıf içinde birlikte tutma amacını doğru ifade ettin. Ancak alanların private yapılarak dış erişime kapatılması ve getter/setter ile kontrollü doğrulama sağlanarak veri bütünlüğünün nasıl korunduğu kısmını eksik bıraktığın için puanın kısmi oldu."
+          },
+          {
+            "question_id": 5,
+            "score": 75,
+            "status": "kismen_dogru",
+            "feedback": "Çok biçimliliğin aynı metodun farklı sınıflarda farklı çalışması olduğunu ve Daire ile Dikdörtgen alan hesabı örneğini doğru belirttin. Üst sınıf referansı ve metot geçersiz kılma (method overriding) kavramlarını da ekleyerek cevabını daha eksiksiz hale getirebilirdin."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Kapsülleme ilkesinde sınıf alanlarını dışarıdan doğrudan erişime kapatmak için 'private' erişim belirleyicisi kullanılır."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Kalıtım (Inheritance), sınıflar arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda ve açık uçlu sorularda method overriding ve dinamik bağlama detaylarında eksikliklerin görüldü."
+          },
+          {
+            "topic": "Kapsülleme ile Veri Bütünlüğü",
+            "priority": "orta",
+            "reason": "Kapsüllemenin private alanlar ve getter/setter metotları aracılığıyla veri bütünlüğünü nasıl koruduğunu daha detaylı ifade etmelisin."
+          }
+        ],
+        "coach_summary": "Genel olarak nesne yönelimli programlama temel ilkelerini iyi kavramsallaştırmışsın ancak özellikle çok biçimlilik mekanizmaları ve kapsüllemenin teknik detaylarında eksiklerin var. Notları tekrar gözden geçirerek eksik bıraktığın alt bileşenleri tamamlamanı öneririm, başarılar dilerim."
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 55,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Kapsüllemenin verileri ve metotları bir sınıf içinde birlikte tutma amacını doğru ifade ettin. Ancak alanların private yapılarak dış erişime kapatılması ve getter/setter ile kontrollü doğrulama sağlanarak veri bütünlüğünün nasıl korunduğu kısmını eksik bıraktığın için puanın kısmi oldu.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 75,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Çok biçimliliğin aynı metodun farklı sınıflarda farklı çalışması olduğunu ve Daire ile Dikdörtgen alan hesabı örneğini doğru belirttin. Üst sınıf referansı ve metot geçersiz kılma (method overriding) kavramlarını da ekleyerek cevabını daha eksiksiz hale getirebilirdin.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Kapsülleme ilkesinde sınıf alanlarını dışarıdan doğrudan erişime kapatmak için 'private' erişim belirleyicisi kullanılır.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Kalıtım (Inheritance), sınıflar arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli soruda ve açık uçlu sorularda method overriding ve dinamik bağlama detaylarında eksikliklerin görüldü.\"\n    },\n    {\n      \"topic\": \"Kapsülleme ile Veri Bütünlüğü\",\n      \"priority\": \"orta\",\n      \"reason\": \"Kapsüllemenin private alanlar ve getter/setter metotları aracılığıyla veri bütünlüğünü nasıl koruduğunu daha detaylı ifade etmelisin.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak nesne yönelimli programlama temel ilkelerini iyi kavramsallaştırmışsın ancak özellikle çok biçimlilik mekanizmaları ve kapsüllemenin teknik detaylarında eksiklerin var. Notları tekrar gözden geçirerek eksik bıraktığın alt bileşenleri tamamlamanı öneririm, başarılar dilerim.\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.93,
+      "retries": 1,
+      "response": {
+        "days_until_exam": 4,
+        "planned_days": 4,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 45,
+                "task": "Method overriding kurallarını ve dinamik bağlama (dynamic binding) mantığını oku."
+              },
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 45,
+                "task": "Örnek kodlar üzerinden çıktı tahmin etme ve açık uçlu sorular çöz."
+              },
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 30,
+                "task": "Kendi cümlelerinle 1 sayfalık kısa bir kavram özeti çıkar."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 60,
+                "task": "Çoktan seçmeli zor seviye 10 soru çöz ve yanlışlarını analiz et."
+              },
+              {
+                "topic": "Kapsülleme ile Veri Bütünlüğü",
+                "duration_minutes": 60,
+                "task": "Private alanlar ve getter/setter metotları ile veri sızıntısını önleme senaryolarını çalış."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Kapsülleme ile Veri Bütünlüğü",
+                "duration_minutes": 50,
+                "task": "Kapsülleme kullanarak veri bütünlüğünü sağlayan örnek bir sınıf tasarımı yap."
+              },
+              {
+                "topic": "Tüm Konular Genel Tekrar",
+                "duration_minutes": 40,
+                "task": "Her iki konunun anahtar terimlerini gözden geçir."
+              },
+              {
+                "topic": "Karışık Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Eksik kalan noktalara yönelik hızlıca 5 yeni nesneye dayalı soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 100,
+            "sessions": [
+              {
+                "topic": "Genel Deneme ve Hata Analizi",
+                "duration_minutes": 60,
+                "task": "Sınav provası niteliğinde karışık karma test çöz ve tüm yanlışlarını gözden geçir."
+              },
+              {
+                "topic": "Son Dakika Özeti",
+                "duration_minutes": 40,
+                "task": "Çıkması muhtemel kritik kod bloklarını ve formülleri hızlıca tara."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Sınava çok az bir zaman kaldığını biliyorum ancak 4 günlük bu stratejik programla eksiklerini hızla kapatabilirsin. Kendine inan, düzenli ilerle, başaracaksın!",
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 45,
+                "task": "Method overriding kurallarını ve dinamik bağlama (dynamic binding) mantığını oku."
+              },
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 45,
+                "task": "Örnek kodlar üzerinden çıktı tahmin etme ve açık uçlu sorular çöz."
+              },
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 30,
+                "task": "Kendi cümlelerinle 1 sayfalık kısa bir kavram özeti çıkar."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları",
+                "duration_minutes": 60,
+                "task": "Çoktan seçmeli zor seviye 10 soru çöz ve yanlışlarını analiz et."
+              },
+              {
+                "topic": "Kapsülleme ile Veri Bütünlüğü",
+                "duration_minutes": 60,
+                "task": "Private alanlar ve getter/setter metotları ile veri sızıntısını önleme senaryolarını çalış."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Kapsülleme ile Veri Bütünlüğü",
+                "duration_minutes": 50,
+                "task": "Kapsülleme kullanarak veri bütünlüğünü sağlayan örnek bir sınıf tasarımı yap."
+              },
+              {
+                "topic": "Tüm Konular Genel Tekrar",
+                "duration_minutes": 40,
+                "task": "Her iki konunun anahtar terimlerini gözden geçir."
+              },
+              {
+                "topic": "Karışık Soru Çözümü",
+                "duration_minutes": 30,
+                "task": "Eksik kalan noktalara yönelik hızlıca 5 yeni nesneye dayalı soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Deneme ve Hata Analizi",
+                "duration_minutes": 60,
+                "task": "Sınav provası niteliğinde karışık karma test çöz ve tüm yanlışlarını gözden geçir."
+              },
+              {
+                "topic": "Son Dakika Özeti",
+                "duration_minutes": 40,
+                "task": "Çıkması muhtemel kritik kod bloklarını ve formülleri hızlıca tara."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Sınava çok az bir zaman kaldığını biliyorum ancak 4 günlük bu stratejik programla eksiklerini hızla kapatabilirsin. Kendine inan, düzenli ilerle, başaracaksın!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları\",\n          \"duration_minutes\": 45,\n          \"task\": \"Method overriding kurallarını ve dinamik bağlama (dynamic binding) mantığını oku.\"\n        },\n        {\n          \"topic\": \"Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları\",\n          \"duration_minutes\": 45,\n          \"task\": \"Örnek kodlar üzerinden çıktı tahmin etme ve açık uçlu sorular çöz.\"\n        },\n        {\n          \"topic\": \"Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları\",\n          \"duration_minutes\": 30,\n          \"task\": \"Kendi cümlelerinle 1 sayfalık kısa bir kavram özeti çıkar.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çok Biçimlilik ve Çalışma Zamanı Mekanizmaları\",\n          \"duration_minutes\": 60,\n          \"task\": \"Çoktan seçmeli zor seviye 10 soru çöz ve yanlışlarını analiz et.\"\n        },\n        {\n          \"topic\": \"Kapsülleme ile Veri Bütünlüğü\",\n          \"duration_minutes\": 60,\n          \"task\": \"Private alanlar ve getter/setter metotları ile veri sızıntısını önleme senaryolarını çalış.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kapsülleme ile Veri Bütünlüğü\",\n          \"duration_minutes\": 50,\n          \"task\": \"Kapsülleme kullanarak veri bütünlüğünü sağlayan örnek bir sınıf tasarımı yap.\"\n        },\n        {\n          \"topic\": \"Tüm Konular Genel Tekrar\",\n          \"duration_minutes\": 40,\n          \"task\": \"Her iki konunun anahtar terimlerini gözden geçir.\"\n        },\n        {\n          \"topic\": \"Karışık Soru Çözümü\",\n          \"duration_minutes\": 30,\n          \"task\": \"Eksik kalan noktalara yönelik hızlıca 5 yeni nesneye dayalı soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Deneme ve Hata Analizi\",\n          \"duration_minutes\": 60,\n          \"task\": \"Sınav provası niteliğinde karışık karma test çöz ve tüm yanlışlarını gözden geçir.\"\n        },\n        {\n          \"topic\": \"Son Dakika Özeti\",\n          \"duration_minutes\": 40,\n          \"task\": \"Çıkması muhtemel kritik kod bloklarını ve formülleri hızlıca tara.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Sınava çok az bir zaman kaldığını biliyorum ancak 4 günlük bu stratejik programla eksiklerini hızla kapatabilirsin. Kendine inan, düzenli ilerle, başaracaksın!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "partial_in_mid_range": true,
+      "partial_status_detected": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 16,
+    "total_checks": 16,
+    "notes": [
+      "Açık uçlu puanlar: S4=55(kismen_dogru), S5=75(kismen_dogru)"
+    ]
+  }
+}

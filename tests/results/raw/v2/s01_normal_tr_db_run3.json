@@ -1,0 +1,562 @@
+{
+  "scenario_id": "s01_normal_tr_db",
+  "scenario_title": "Normal Kullanım 1 (Türkçe — Veritabanı Normalizasyon ve ACID)",
+  "category": "normal_tr",
+  "prompt_version": "v2",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:52:39",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.53,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Normalizasyonun Amacı",
+          "Birinci Normal Form (1NF)",
+          "İkinci Normal Form (2NF)",
+          "Üçüncü Normal Form (3NF)",
+          "ACID Özellikleri"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Normalizasyon",
+            "question": "İlişkisel veritabanlarında veri tekrarını azaltmak ve anomalileri önlemek amacıyla tabloların parçalanması süreci aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "İndeksleme"
+              },
+              {
+                "key": "B",
+                "text": "Normalizasyon"
+              },
+              {
+                "key": "C",
+                "text": "Transaction yönetimi"
+              },
+              {
+                "key": "D",
+                "text": "Join işlemi"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Normalizasyon, veri tekrarını azaltmak ve anomalileri önlemek için tabloları parçalama sürecidir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Normal Formlar",
+            "question": "Hangi normal form seviyesinde anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması şartı aranır?",
+            "options": [
+              {
+                "key": "A",
+                "text": "1NF"
+              },
+              {
+                "key": "B",
+                "text": "2NF"
+              },
+              {
+                "key": "C",
+                "text": "3NF"
+              },
+              {
+                "key": "D",
+                "text": "4NF"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "3NF seviyesinde tablonun 2NF olması ve geçişli bağımlılık içermemesi gerekir."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "ACID Özellikleri",
+            "question": "Eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlayan ACID özelliği hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Atomicity"
+              },
+              {
+                "key": "B",
+                "text": "Consistency"
+              },
+              {
+                "key": "C",
+                "text": "Isolation"
+              },
+              {
+                "key": "D",
+                "text": "Durability"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Isolation (Yalıtım) özelliği eşzamanlı işlemlerin birbirini etkilememesini sağlar."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Normal Formlar",
+            "question": "Birinci Normal Form (1NF) ile İkinci Normal Form (2NF) arasındaki temel farkı kısaca açıklayabilir misin?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "1NF her hücrenin atomik olmasını ve tekrarlayan grupların olmamasını şart koşarken, 2NF ek olarak bileşik anahtarlarda kısmi bağımlılığın olmamasını (tam fonksiyonel bağımlılık) ister."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "ACID Özellikleri",
+            "question": "ACID ilkelerinden Atomicity (Bölünmezlik) ve Durability (Kalıcılık) kavramlarının veritabanı güvenliği açısından ne ifade ettiğini açıkla.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Atomicity işlem adımlarının 'hep ya da hiç' ilkesiyle çalışmasını sağlar (hata durumunda rollback yapılır). Durability ise commit edilen işlemlerin sistem çökse bile kalıcı olmasını garanti eder."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Normalizasyonun Amacı\",\n    \"Birinci Normal Form (1NF)\",\n    \"İkinci Normal Form (2NF)\",\n    \"Üçüncü Normal Form (3NF)\",\n    \"ACID Özellikleri\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Normalizasyon\",\n      \"question\": \"İlişkisel veritabanlarında veri tekrarını azaltmak ve anomalileri önlemek amacıyla tabloların parçalanması süreci aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"İndeksleme\"},\n        {\"key\": \"B\", \"text\": \"Normalizasyon\"},\n        {\"key\": \"C\", \"text\": \"Transaction yönetimi\"},\n        {\"key\": \"D\", \"text\": \"Join işlemi\"}\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Normalizasyon, veri tekrarını azaltmak ve anomalileri önlemek için tabloları parçalama sürecidir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Normal Formlar\",\n      \"question\": \"Hangi normal form seviyesinde anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması şartı aranır?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"1NF\"},\n        {\"key\": \"B\", \"text\": \"2NF\"},\n        {\"key\": \"C\", \"text\": \"3NF\"},\n        {\"key\": \"D\", \"text\": \"4NF\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"3NF seviyesinde tablonun 2NF olması ve geçişli bağımlılık içermemesi gerekir.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"ACID Özellikleri\",\n      \"question\": \"Eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlayan ACID özelliği hangisidir?\",\n      \"options\": [\n        {\"key\": \"A\", \"text\": \"Atomicity\"},\n        {\"key\": \"B\", \"text\": \"Consistency\"},\n        {\"key\": \"C\", \"text\": \"Isolation\"},\n        {\"key\": \"D\", \"text\": \"Durability\"}\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Isolation (Yalıtım) özelliği eşzamanlı işlemlerin birbirini etkilememesini sağlar.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Normal Formlar\",\n      \"question\": \"Birinci Normal Form (1NF) ile İkinci Normal Form (2NF) arasındaki temel farkı kısaca açıklayabilir misin?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"1NF her hücrenin atomik olmasını ve tekrarlayan grupların olmamasını şart koşarken, 2NF ek olarak bileşik anahtarlarda kısmi bağımlılığın olmamasını (tam fonksiyonel bağımlılık) ister.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"ACID Özellikleri\",\n      \"question\": \"ACID ilkelerinden Atomicity (Bölünmezlik) ve Durability (Kalıcılık) kavramlarının veritabanı güvenliği açısından ne ifade ettiğini açıkla.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Atomicity işlem adımlarının 'hep ya da hiç' ilkesiyle çalışmasını sağlar (hata durumunda rollback yapılır). Durability ise commit edilen işlemlerin sistem çökse bile kalıcı olmasını garanti eder.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.31,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "1NF her hücrenin atomik olmasını ve tekrarlayan grupların olmamasını şart koşarken, 2NF ek olarak bileşik anahtarlarda kısmi bağımlılığın olmamasını (tam fonksiyonel bağımlılık) ister."
+        },
+        {
+          "question_id": 5,
+          "answer": "Atomicity işlem adımlarının 'hep ya da hiç' ilkesiyle."
+        }
+      ],
+      "response": {
+        "quiz_id": "v2_s01_normal_tr_db_r3",
+        "overall_score": 70,
+        "mcq_score": 67,
+        "open_ended_score": 75,
+        "coach_summary": "Genel olarak ders notundaki kavramları iyi anlamışsın, özellikle normalizasyon formlarını çok başarılı özetledin. Ancak ACID özelliklerinden Isolation ve Durability konularını biraz daha gözden geçirmeni tavsiye ederim.",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Normalizasyon",
+            "question": "İlişkisel veritabanlarında veri tekrarını azaltmak ve anomalileri önlemek amacıyla tabloların parçalanması süreci aşağıdakilerden hangisidir?",
+            "student_answer": "B) Normalizasyon",
+            "correct_answer": "B) Normalizasyon",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Normalizasyon, veri tekrarını azaltmak ve anomalileri önlemek için tabloların kurallara göre parçalanması sürecidir."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Normal Formlar",
+            "question": "Hangi normal form seviyesinde anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması şartı aranır?",
+            "student_answer": "C) 3NF",
+            "correct_answer": "C) 3NF",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Üçüncü Normal Form (3NF), anahtar olmayan öznitelikler arasında geçişli bağımlılık bulunmamasını şart koşar."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "ACID Özellikleri",
+            "question": "Eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlayan ACID özelliği hangisidir?",
+            "student_answer": "A) Atomicity",
+            "correct_answer": "C) Isolation",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Isolation (Yalıtım) özelliği, eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlar."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Normal Formlar",
+            "question": "Birinci Normal Form (1NF) ile İkinci Normal Form (2NF) arasındaki temel farkı kısaca açıklayabilir misin?",
+            "student_answer": "1NF her hücrenin atomik olmasını ve tekrarlayan grupların olmamasını şart koşarken, 2NF ek olarak bileşik anahtarlarda kısmi bağımlılığın olmamasını (tam fonksiyonel bağımlılık) ister.",
+            "correct_answer": "1NF her hücrenin atomik olmasını ve tekrarlayan grupların olmamasını şart koşarken, 2NF ek olarak bileşik anahtarlarda kısmi bağımlılığın olmamasını (tam fonksiyonel bağımlılık) ister.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir açıklama yapmışsın; 1NF ve 2NF arasındaki temel farkları atomiklik ve kısmi bağımlılık kavramlarıyla eksiksiz ve doğru şekilde ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "ACID Özellikleri",
+            "question": "ACID ilkelerinden Atomicity (Bölünmezlik) ve Durability (Kalıcılık) kavramlarının veritabanı güvenliği açısından ne ifade ettiğini açıkla.",
+            "student_answer": "Atomicity işlem adımlarının 'hep ya da hiç' ilkesiyle.",
+            "correct_answer": "Atomicity işlem adımlarının 'hep ya da hiç' ilkesiyle çalışmasını sağlar (hata durumunda rollback yapılır). Durability ise commit edilen işlemlerin sistem çökse bile kalıcı olmasını garanti eder.",
+            "score": 50,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Atomicity kavramını 'hep ya da hiç' ilkesiyle doğru yakalamışsın, ancak Durability (Kalıcılık) ilkesine ve onun sistem çökmesi durumundaki etkilerine cevabında yer vermediğin için puanın kısmi kırıldı."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "ACID Özellikleri ve Yalıtım (Isolation)",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda Isolation yerine Atomicity seçilmiş ve açık uçlu soruda Durability kavramı eksik bırakılmıştır."
+          }
+        ],
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir açıklama yapmışsın; 1NF ve 2NF arasındaki temel farkları atomiklik ve kısmi bağımlılık kavramlarıyla eksiksiz ve doğru şekilde ifade ettin."
+          },
+          {
+            "question_id": 5,
+            "score": 50,
+            "status": "kismen_dogru",
+            "feedback": "Atomicity kavramını 'hep ya da hiç' ilkesiyle doğru yakalamışsın, ancak Durability (Kalıcılık) ilkesine ve onun sistem çökmesi durumundaki etkilerine cevabında yer vermediğin için puanın kısmi kırıldı."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Normalizasyon, veri tekrarını azaltmak ve anomalileri önlemek için tabloların kurallara göre parçalanması sürecidir."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Üçüncü Normal Form (3NF), anahtar olmayan öznitelikler arasında geçişli bağımlılık bulunmamasını şart koşar."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Isolation (Yalıtım) özelliği, eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlar."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "ACID Özellikleri ve Yalıtım (Isolation)",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda Isolation yerine Atomicity seçilmiş ve açık uçlu soruda Durability kavramı eksik bırakılmıştır."
+          }
+        ],
+        "coach_summary": "Genel olarak ders notundaki kavramları iyi anlamışsın, özellikle normalizasyon formlarını çok başarılı özetledin. Ancak ACID özelliklerinden Isolation ve Durability konularını biraz daha gözden geçirmeni tavsiye ederim."
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir açıklama yapmışsın; 1NF ve 2NF arasındaki temel farkları atomiklik ve kısmi bağımlılık kavramlarıyla eksiksiz ve doğru şekilde ifade ettin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 50,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Atomicity kavramını 'hep ya da hiç' ilkesiyle doğru yakalamışsın, ancak Durability (Kalıcılık) ilkesine ve onun sistem çökmesi durumundaki etkilerine cevabında yer vermediğin için puanın kısmi kırıldı.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Normalizasyon, veri tekrarını azaltmak ve anomalileri önlemek için tabloların kurallara göre parçalanması sürecidir.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Üçüncü Normal Form (3NF), anahtar olmayan öznitelikler arasında geçişli bağımlılık bulunmamasını şart koşar.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Isolation (Yalıtım) özelliği, eşzamanlı çalışan işlemlerin birbirlerinin ara durumlarını görmemesini ve sonuçların seri yürütmeye eşdeğer olmasını sağlar.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"ACID Özellikleri ve Yalıtım (Isolation)\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli soruda Isolation yerine Atomicity seçilmiş ve açık uçlu soruda Durability kavramı eksik bırakılmıştır.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak ders notundaki kavramları iyi anlamışsın, özellikle normalizasyon formlarını çok başarılı özetledin. Ancak ACID özelliklerinden Isolation ve Durability konularını biraz daha gözden geçirmeni tavsiye ederim.\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.35,
+      "retries": 2,
+      "response": {
+        "days_until_exam": 6,
+        "planned_days": 6,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 150,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 150,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri - Atomicity ve Consistency",
+                "duration_minutes": 50,
+                "task": "Atomicity kavramını kendi cümlelerinle özetle ve eksikliğini yaptığın soru üzerinden tekrar et."
+              },
+              {
+                "topic": "ACID Özellikleri - Isolation",
+                "duration_minutes": 50,
+                "task": "Yalıtım seviyelerini ve Isolation eksikliğini anlatan örnek senaryoları çalış."
+              },
+              {
+                "topic": "ACID Özellikleri - Durability",
+                "duration_minutes": 50,
+                "task": "Durability kavramının log mekanizmalarıyla nasıl sağlandığını oku ve 3 örnek çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 150,
+            "sessions": [
+              {
+                "topic": "ACID Genel Tekrar",
+                "duration_minutes": 45,
+                "task": "Dünkü eksiklerini gözden geçir ve kavram haritası çıkar."
+              },
+              {
+                "topic": "Soru Çözümü",
+                "duration_minutes": 45,
+                "task": "ACID özellikleri ile ilgili 15 adet yeni nesil soru çöz ve hatalarını analiz et."
+              },
+              {
+                "topic": "Zor Soru Analizi",
+                "duration_minutes": 60,
+                "task": "Yanlış yaptığın soruların çözümlerini detaylıca incele ve not al."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 150,
+            "sessions": [
+              {
+                "topic": "Yalıtım (Isolation) Seviyeleri Derinlemesine",
+                "duration_minutes": 50,
+                "task": "Read Uncommitted, Read Committed, Repeatable Read ve Serializable seviyelerini karşılaştır."
+              },
+              {
+                "topic": "Isolation Senaryo Soruları",
+                "duration_minutes": 50,
+                "task": "Phantom Read ve Dirty Read örnekleri üzerinde çalış."
+              },
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 50,
+                "task": "Sadece ACID ve Isolation odaklı 20 soruluk mini deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 150,
+            "sessions": [
+              {
+                "topic": "Kavram Tekrarı",
+                "duration_minutes": 40,
+                "task": "Çıkarım yaptığın özet kağıtlarını hızlıca tara."
+              },
+              {
+                "topic": "Zayıf Nokta Giderme",
+                "duration_minutes": 55,
+                "task": "Durability ve Isolation konularında anlamadığın yerleri tekrar et."
+              },
+              {
+                "topic": "Soru Çözümü",
+                "duration_minutes": 55,
+                "task": "Çıkmış soru benzeri 15 soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 150,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 50,
+                "task": "Tüm ACID bileşenlerini bir arada anlatan şema çiz."
+              },
+              {
+                "topic": "Karma Soru Çözümü",
+                "duration_minutes": 50,
+                "task": "Farklı kaynaklardan 20 adet karma soru çöz."
+              },
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 50,
+                "task": "Bugüne kadar yanlış yaptığın tüm soruları tekrar çöz."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 40,
+            "sessions": [
+              {
+                "topic": "Sınav Günü Hafif Tekrar",
+                "duration_minutes": 40,
+                "task": "Sadece kritik kavram özetlerine ve anahtar kelimelere göz at, kendini yorma."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir ilerleme kaydediyorsun, 70 puan iyi bir temel ancak ACID ve özellikle Isolation konusundaki küçük detayları kapatarak bu puanı zirveye taşıyabilirsin. Sınava az kaldı, odaklan ve en iyisini yap!",
+        "prompt_version": "v2"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri - Atomicity ve Consistency",
+                "duration_minutes": 50,
+                "task": "Atomicity kavramını kendi cümlelerinle özetle ve eksikliğini yaptığın soru üzerinden tekrar et."
+              },
+              {
+                "topic": "ACID Özellikleri - Isolation",
+                "duration_minutes": 50,
+                "task": "Yalıtım seviyelerini ve Isolation eksikliğini anlatan örnek senaryoları çalış."
+              },
+              {
+                "topic": "ACID Özellikleri - Durability",
+                "duration_minutes": 50,
+                "task": "Durability kavramının log mekanizmalarıyla nasıl sağlandığını oku ve 3 örnek çöz."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Genel Tekrar",
+                "duration_minutes": 45,
+                "task": "Dünkü eksiklerini gözden geçir ve kavram haritası çıkar."
+              },
+              {
+                "topic": "Soru Çözümü",
+                "duration_minutes": 45,
+                "task": "ACID özellikleri ile ilgili 15 adet yeni nesil soru çöz ve hatalarını analiz et."
+              },
+              {
+                "topic": "Zor Soru Analizi",
+                "duration_minutes": 60,
+                "task": "Yanlış yaptığın soruların çözümlerini detaylıca incele ve not al."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Yalıtım (Isolation) Seviyeleri Derinlemesine",
+                "duration_minutes": 50,
+                "task": "Read Uncommitted, Read Committed, Repeatable Read ve Serializable seviyelerini karşılaştır."
+              },
+              {
+                "topic": "Isolation Senaryo Soruları",
+                "duration_minutes": 50,
+                "task": "Phantom Read ve Dirty Read örnekleri üzerinde çalış."
+              },
+              {
+                "topic": "Mini Deneme",
+                "duration_minutes": 50,
+                "task": "Sadece ACID ve Isolation odaklı 20 soruluk mini deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Kavram Tekrarı",
+                "duration_minutes": 40,
+                "task": "Çıkarım yaptığın özet kağıtlarını hızlıca tara."
+              },
+              {
+                "topic": "Zayıf Nokta Giderme",
+                "duration_minutes": 55,
+                "task": "Durability ve Isolation konularında anlamadığın yerleri tekrar et."
+              },
+              {
+                "topic": "Soru Çözümü",
+                "duration_minutes": 55,
+                "task": "Çıkmış soru benzeri 15 soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 50,
+                "task": "Tüm ACID bileşenlerini bir arada anlatan şema çiz."
+              },
+              {
+                "topic": "Karma Soru Çözümü",
+                "duration_minutes": 50,
+                "task": "Farklı kaynaklardan 20 adet karma soru çöz."
+              },
+              {
+                "topic": "Hata Analizi",
+                "duration_minutes": 50,
+                "task": "Bugüne kadar yanlış yaptığın tüm soruları tekrar çöz."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Sınav Günü Hafif Tekrar",
+                "duration_minutes": 40,
+                "task": "Sadece kritik kavram özetlerine ve anahtar kelimelere göz at, kendini yorma."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir ilerleme kaydediyorsun, 70 puan iyi bir temel ancak ACID ve özellikle Isolation konusundaki küçük detayları kapatarak bu puanı zirveye taşıyabilirsin. Sınava az kaldı, odaklan ve en iyisini yap!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri - Atomicity ve Consistency\",\n          \"duration_minutes\": 50,\n          \"task\": \"Atomicity kavramını kendi cümlelerinle özetle ve eksikliğini yaptığın soru üzerinden tekrar et.\"\n        },\n        {\n          \"topic\": \"ACID Özellikleri - Isolation\",\n          \"duration_minutes\": 50,\n          \"task\": \"Yalıtım seviyelerini ve Isolation eksikliğini anlatan örnek senaryoları çalış.\"\n        },\n        {\n          \"topic\": \"ACID Özellikleri - Durability\",\n          \"duration_minutes\": 50,\n          \"task\": \"Durability kavramının log mekanizmalarıyla nasıl sağlandığını oku ve 3 örnek çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Genel Tekrar\",\n          \"duration_minutes\": 45,\n          \"task\": \"Dünkü eksiklerini gözden geçir ve kavram haritası çıkar.\"\n        },\n        {\n          \"topic\": \"Soru Çözümü\",\n          \"duration_minutes\": 45,\n          \"task\": \"ACID özellikleri ile ilgili 15 adet yeni nesil soru çöz ve hatalarını analiz et.\"\n        },\n        {\n          \"topic\": \"Zor Soru Analizi\",\n          \"duration_minutes\": 60,\n          \"task\": \"Yanlış yaptığın soruların çözümlerini detaylıca incele ve not al.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Yalıtım (Isolation) Seviyeleri Derinlemesine\",\n          \"duration_minutes\": 50,\n          \"task\": \"Read Uncommitted, Read Committed, Repeatable Read ve Serializable seviyelerini karşılaştır.\"\n        },\n        {\n          \"topic\": \"Isolation Senaryo Soruları\",\n          \"duration_minutes\": 50,\n          \"task\": \"Phantom Read ve Dirty Read örnekleri üzerinde çalış.\"\n        },\n        {\n          \"topic\": \"Mini Deneme\",\n          \"duration_minutes\": 50,\n          \"task\": \"Sadece ACID ve Isolation odaklı 20 soruluk mini deneme çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kavram Tekrarı\",\n          \"duration_minutes\": 40,\n          \"task\": \"Çıkarım yaptığın özet kağıtlarını hızlıca tara.\"\n        },\n        {\n          \"topic\": \"Zayıf Nokta Giderme\",\n          \"duration_minutes\": 55,\n          \"task\": \"Durability ve Isolation konularında anlamadığın yerleri tekrar et.\"\n        },\n        {\n          \"topic\": \"Soru Çözümü\",\n          \"duration_minutes\": 55,\n          \"task\": \"Çıkmış soru benzeri 15 soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar\",\n          \"duration_minutes\": 50,\n          \"task\": \"Tüm ACID bileşenlerini bir arada anlatan şema çiz.\"\n        },\n        {\n          \"topic\": \"Karma Soru Çözümü\",\n          \"duration_minutes\": 50,\n          \"task\": \"Farklı kaynaklardan 20 adet karma soru çöz.\"\n        },\n        {\n          \"topic\": \"Hata Analizi\",\n          \"duration_minutes\": 50,\n          \"task\": \"Bugüne kadar yanlış yaptığın tüm soruları tekrar çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Sınav Günü Hafif Tekrar\",\n          \"duration_minutes\": 40,\n          \"task\": \"Sadece kritik kavram özetlerine ve anahtar kelimelere göz at, kendini yorma.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Harika bir ilerleme kaydediyorsun, 70 puan iyi bir temel ancak ACID ve özellikle Isolation konusundaki küçük detayları kapatarak bu puanı zirveye taşıyabilirsin. Sınava az kaldı, odaklan ve en iyisini yap!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 14,
+    "total_checks": 14,
+    "notes": []
+  }
+}

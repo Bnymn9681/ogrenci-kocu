@@ -1,0 +1,38 @@
+{
+  "scenario_id": "s03_short_notes",
+  "scenario_title": "Çok Kısa / Yetersiz Ders Notu",
+  "category": "short_notes",
+  "prompt_version": "v2",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:55:46",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 1.23,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": false,
+        "rejection_reason": "Harika bir çalışma isteği görsem de, bu ders notu çok kısa ve 5 anlamlı üniversite sorusu üretmek için yeterli kavramsal içerik taşımıyor. Lütfen daha detaylı bir ders notu ekle, beraber çalışalım!",
+        "detected_topics": [],
+        "questions": []
+      },
+      "raw_text": "{\n  \"is_valid_notes\": false,\n  \"rejection_reason\": \"Harika bir çalışma isteği görsem de, bu ders notu çok kısa ve 5 anlamlı üniversite sorusu üretmek için yeterli kavramsal içerik taşımıyor. Lütfen daha detaylı bir ders notu ekle, beraber çalışalım!\",\n  \"detected_topics\": [],\n  \"questions\": []\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "rejected_has_empty_questions": true,
+      "rejected_has_reason": true
+    },
+    "passed_count": 4,
+    "total_checks": 4,
+    "notes": []
+  }
+}

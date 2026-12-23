@@ -1,0 +1,428 @@
+{
+  "scenario_id": "s06_partial_answers",
+  "scenario_title": "Kısmen Doğru Açık Uçlu Cevaplar (OOP)",
+  "category": "partial_answers",
+  "prompt_version": "v1",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:44:57",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.57,
+      "retries": 0,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Kapsülleme (Encapsulation)",
+          "Kalıtım (Inheritance)",
+          "Çok Biçimlilik (Polymorphism)"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Kapsülleme (Encapsulation)",
+            "question": "Kapsülleme ilkesine göre bir sınıfın alanları genellikle nasıl tanımlanır?",
+            "options": [
+              {
+                "key": "A",
+                "text": "public"
+              },
+              {
+                "key": "B",
+                "text": "private"
+              },
+              {
+                "key": "C",
+                "text": "protected"
+              },
+              {
+                "key": "D",
+                "text": "static"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "private olarak tanımlanır."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Kalıtım (Inheritance)",
+            "question": "Kalıtım ilkesi alt sınıf ile üst sınıf arasında hangi ilişkinin kurulmasını sağlar?",
+            "options": [
+              {
+                "key": "A",
+                "text": "has-a"
+              },
+              {
+                "key": "B",
+                "text": "use-a"
+              },
+              {
+                "key": "C",
+                "text": "is-a"
+              },
+              {
+                "key": "D",
+                "text": "part-of"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "is-a ilişkisi kurulmasını sağlar."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Çok Biçimlilik (Polymorphism)",
+            "question": "Aşağıdakilerden hangisi çok biçimliliğin sağlanmasında rol oynayan kavramlardan biridir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Method overloading"
+              },
+              {
+                "key": "B",
+                "text": "Method overriding"
+              },
+              {
+                "key": "C",
+                "text": "Data hiding"
+              },
+              {
+                "key": "D",
+                "text": "Constructor chaining"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Metot geçersiz kılma (method overriding)."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Kapsülleme (Encapsulation)",
+            "question": "Kapsülleme ilkesinde private olarak tanımlanan alanlara kontrollü erişim sağlamak için hangi metotlar kullanılır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Public getter ve setter metotları kullanılır."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Çok Biçimlilik (Polymorphism)",
+            "question": "Notta verilen örnekte, Şekil üst sınıfındaki alanHesapla() metodu hangi alt sınıflarda farklı formüllerle uygulanmıştır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Daire ve Dikdörtgen sınıflarında uygulanmıştır."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Kapsülleme (Encapsulation)\",\n    \"Kalıtım (Inheritance)\",\n    \"Çok Biçimlilik (Polymorphism)\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Kapsülleme (Encapsulation)\",\n      \"question\": \"Kapsülleme ilkesine göre bir sınıfın alanları genellikle nasıl tanımlanır?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"public\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"private\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"protected\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"static\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"private olarak tanımlanır.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Kalıtım (Inheritance)\",\n      \"question\": \"Kalıtım ilkesi alt sınıf ile üst sınıf arasında hangi ilişkinin kurulmasını sağlar?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"has-a\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"use-a\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"is-a\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"part-of\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"is-a ilişkisi kurulmasını sağlar.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Çok Biçimlilik (Polymorphism)\",\n      \"question\": \"Aşağıdakilerden hangisi çok biçimliliğin sağlanmasında rol oynayan kavramlardan biridir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Method overloading\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Method overriding\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Data hiding\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Constructor chaining\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Metot geçersiz kılma (method overriding).\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Kapsülleme (Encapsulation)\",\n      \"question\": \"Kapsülleme ilkesinde private olarak tanımlanan alanlara kontrollü erişim sağlamak için hangi metotlar kullanılır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Public getter ve setter metotları kullanılır.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Çok Biçimlilik (Polymorphism)\",\n      \"question\": \"Notta verilen örnekte, Şekil üst sınıfındaki alanHesapla() metodu hangi alt sınıflarda farklı formüllerle uygulanmıştır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Daire ve Dikdörtgen sınıflarında uygulanmıştır.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.18,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "A"
+        },
+        {
+          "question_id": 2,
+          "answer": "B"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "Kapsülleme verilerin ve metotların bir sınıf içinde birlikte tutulmasıdır."
+        },
+        {
+          "question_id": 5,
+          "answer": "Aynı metodun farklı sınıflarda farklı şekilde çalışmasıdır, örneğin Daire ve Dikdörtgen alan hesabı."
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s06_partial_answers_r3",
+        "overall_score": 65,
+        "mcq_score": 67,
+        "open_ended_score": 62,
+        "coach_summary": "Genel olarak Nesne Yönelimli Programlama ilkelerine hakimsin, özellikle kalıtım konusunda başarılısın. Ancak Çok Biçimliliğin çalışma zamanı mekanizmaları ve Kapsüllemenin veri bütünlüğü sağlama detayları üzerinde biraz daha çalışmalısın. Eksik olduğun konuları tekrar edip örnekleri gözden geçirerek başarı oranını daha da artırabilirsin, harika bir ilerleme kaydediyorsun!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Kapsülleme",
+            "question": "Kapsülleme ilkesinde sınıf alanlarına doğrudan erişimi engellemek için hangi erişim belirleyici kullanılır?",
+            "student_answer": "A) private",
+            "correct_answer": "A) private",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Kapsülleme ilkesinde verileri dış erişime kapatmak için private erişim belirleyicisi kullanılır."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Kalıtım",
+            "question": "Kalıtım (Inheritance) sınıflar arasında hangi tür ilişkiyi temsil eder?",
+            "student_answer": "B) is-a ilişkisi",
+            "correct_answer": "B) is-a ilişkisi",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Kalıtım, alt sınıf ile üst sınıf arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Çok Biçimlilik",
+            "question": "Çalışma zamanı çok biçimliliği (runtime polymorphism) hangi mekanizma ile sağlanır?",
+            "student_answer": "A) Veri silme",
+            "correct_answer": "C) Metot geçersiz kılma (method overriding) ve dinamik bağlama",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Kapsülleme",
+            "question": "Kapsülleme (Encapsulation) nedir ve veri bütünlüğünü nasıl korur?",
+            "student_answer": "Kapsülleme verilerin ve metotların bir sınıf içinde birlikte tutulmasıdır.",
+            "correct_answer": "Veri ve metotları sınıf içinde toplayıp alanları private yaparak dış erişime kapatır; getter/setter metotlarıyla kontrollü doğrulama sağlayarak veri bütünlüğünü korur.",
+            "score": 50,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Kapsüllemenin verileri ve metotları bir arada tutma yönünü doğru ifade ettin; ancak alanların private yapılması ve getter/setter ile kontrollü erişim sağlanarak veri bütünlüğünün korunması detayını eksik bıraktın."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Çok Biçimlilik",
+            "question": "Çok biçimliliği (Polymorphism) kısaca açıklayıp ders notundaki örnekle destekleyin.",
+            "student_answer": "Aynı metodun farklı sınıflarda farklı şekilde çalışmasıdır, örneğin Daire ve Dikdörtgen alan hesabı.",
+            "correct_answer": "Aynı üst sınıf referansının farklı alt sınıflarda method overriding ve dinamik bağlama ile farklı davranmasıdır; örneğin Şekil sınıfındaki alanHesapla() metodunun Daire ve Dikdörtgen sınıflarında farklı uygulanması.",
+            "score": 75,
+            "status": "kismen_dogru",
+            "graded_by": "llm",
+            "feedback": "Çok biçimliliğin tanımını ve Daire/Dikdörtgen alan hesabı örneğini doğru verdin; fakat ders notunda vurgulanan metot geçersiz kılma (method overriding) ve dinamik bağlama kavramlarına değinmedin."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Çok Biçimlilik ve Mekanizmaları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda yanlış cevap verilmiş ve açık uçlu soruda metot geçersiz kılma ile dinamik bağlama detayları eksik bırakılmıştır."
+          },
+          {
+            "topic": "Kapsülleme ve Veri Bütünlüğü",
+            "priority": "orta",
+            "reason": "Açık uçlu soruda kapsüllemenin temel tanımı yapılmış ancak getter/setter ve private alan mantığı eksik açıklanmıştır."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 50,
+            "status": "kismen_dogru",
+            "feedback": "Kapsüllemenin verileri ve metotları bir arada tutma yönünü doğru ifade ettin; ancak alanların private yapılması ve getter/setter ile kontrollü erişim sağlanarak veri bütünlüğünün korunması detayını eksik bıraktın."
+          },
+          {
+            "question_id": 5,
+            "score": 75,
+            "status": "kismen_dogru",
+            "feedback": "Çok biçimliliğin tanımını ve Daire/Dikdörtgen alan hesabı örneğini doğru verdin; fakat ders notunda vurgulanan metot geçersiz kılma (method overriding) ve dinamik bağlama kavramlarına değinmedin."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Kapsülleme ilkesinde verileri dış erişime kapatmak için private erişim belirleyicisi kullanılır."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Kalıtım, alt sınıf ile üst sınıf arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Çok Biçimlilik ve Mekanizmaları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli soruda yanlış cevap verilmiş ve açık uçlu soruda metot geçersiz kılma ile dinamik bağlama detayları eksik bırakılmıştır."
+          },
+          {
+            "topic": "Kapsülleme ve Veri Bütünlüğü",
+            "priority": "orta",
+            "reason": "Açık uçlu soruda kapsüllemenin temel tanımı yapılmış ancak getter/setter ve private alan mantığı eksik açıklanmıştır."
+          }
+        ],
+        "coach_summary": "Genel olarak Nesne Yönelimli Programlama ilkelerine hakimsin, özellikle kalıtım konusunda başarılısın. Ancak Çok Biçimliliğin çalışma zamanı mekanizmaları ve Kapsüllemenin veri bütünlüğü sağlama detayları üzerinde biraz daha çalışmalısın. Eksik olduğun konuları tekrar edip örnekleri gözden geçirerek başarı oranını daha da artırabilirsin, harika bir ilerleme kaydediyorsun!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 50,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Kapsüllemenin verileri ve metotları bir arada tutma yönünü doğru ifade ettin; ancak alanların private yapılması ve getter/setter ile kontrollü erişim sağlanarak veri bütünlüğünün korunması detayını eksik bıraktın.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 75,\n      \"status\": \"kismen_dogru\",\n      \"feedback\": \"Çok biçimliliğin tanımını ve Daire/Dikdörtgen alan hesabı örneğini doğru verdin; fakat ders notunda vurgulanan metot geçersiz kılma (method overriding) ve dinamik bağlama kavramlarına değinmedin.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Kapsülleme ilkesinde verileri dış erişime kapatmak için private erişim belirleyicisi kullanılır.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Kalıtım, alt sınıf ile üst sınıf arasında 'is-a' ilişkisi kurarak kod tekrarını azaltır.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Çalışma zamanı çok biçimliliği, metot geçersiz kılma (method overriding) ve dinamik bağlama mekanizmalarıyla sağlanır.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Çok Biçimlilik ve Mekanizmaları\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli soruda yanlış cevap verilmiş ve açık uçlu soruda metot geçersiz kılma ile dinamik bağlama detayları eksik bırakılmıştır.\"\n    },\n    {\n      \"topic\": \"Kapsülleme ve Veri Bütünlüğü\",\n      \"priority\": \"orta\",\n      \"reason\": \"Açık uçlu soruda kapsüllemenin temel tanımı yapılmış ancak getter/setter ve private alan mantığı eksik açıklanmıştır.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak Nesne Yönelimli Programlama ilkelerine hakimsin, özellikle kalıtım konusunda başarılısın. Ancak Çok Biçimliliğin çalışma zamanı mekanizmaları ve Kapsüllemenin veri bütünlüğü sağlama detayları üzerinde biraz daha çalışmalısın. Eksik olduğun konuları tekrar edip örnekleri gözden geçirerek başarı oranını daha da artırabilirsin, harika bir ilerleme kaydediyorsun!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 1.49,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 4,
+        "planned_days": 4,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Mekanizmaları",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve temel metot geçersiz kılma örnekleri inceleme"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Mekanizmaları",
+                "duration_minutes": 120,
+                "task": "Dinamik bağlama üzerine kod örnekleri yazma ve soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Kapsülleme ve Veri Bütünlüğü",
+                "duration_minutes": 120,
+                "task": "Private alanlar ile getter ve setter metotlarını uygulama çalışmaları"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Soru Çözümü",
+                "duration_minutes": 120,
+                "task": "Eksik kalan noktaları gözden geçirme ve hızlı bir genel tekrar yapma"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir tempoyla eksiklerini kapatabilirsin, sınavda başarılar dilerim!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Mekanizmaları",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve temel metot geçersiz kılma örnekleri inceleme"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çok Biçimlilik ve Mekanizmaları",
+                "duration_minutes": 120,
+                "task": "Dinamik bağlama üzerine kod örnekleri yazma ve soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Kapsülleme ve Veri Bütünlüğü",
+                "duration_minutes": 120,
+                "task": "Private alanlar ile getter ve setter metotlarını uygulama çalışmaları"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Soru Çözümü",
+                "duration_minutes": 120,
+                "task": "Eksik kalan noktaları gözden geçirme ve hızlı bir genel tekrar yapma"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir tempoyla eksiklerini kapatabilirsin, sınavda başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çok Biçimlilik ve Mekanizmaları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Konu özeti çıkarma ve temel metot geçersiz kılma örnekleri inceleme\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çok Biçimlilik ve Mekanizmaları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Dinamik bağlama üzerine kod örnekleri yazma ve soru çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Kapsülleme ve Veri Bütünlüğü\",\n          \"duration_minutes\": 120,\n          \"task\": \"Private alanlar ile getter ve setter metotlarını uygulama çalışmaları\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar ve Soru Çözümü\",\n          \"duration_minutes\": 120,\n          \"task\": \"Eksik kalan noktaları gözden geçirme ve hızlı bir genel tekrar yapma\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Harika bir tempoyla eksiklerini kapatabilirsin, sınavda başarılar dilerim!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "partial_in_mid_range": true,
+      "partial_status_detected": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 16,
+    "total_checks": 16,
+    "notes": [
+      "Açık uçlu puanlar: S4=50(kismen_dogru), S5=75(kismen_dogru)"
+    ]
+  }
+}

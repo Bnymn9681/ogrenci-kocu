@@ -1,0 +1,450 @@
+{
+  "scenario_id": "s05_empty_nonsense",
+  "scenario_title": "Boş veya Anlamsız Öğrenci Cevapları",
+  "category": "empty_nonsense",
+  "prompt_version": "v1",
+  "run_index": 1,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:40:05",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 3.39,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Şelale (Waterfall) Modeli",
+          "Çevik (Agile) Yaklaşım",
+          "Scrum Rolleri",
+          "Scrum Toplantıları"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Doğrusal bir yaklaşım izlemesi"
+              },
+              {
+                "key": "B",
+                "text": "Bir aşama bitmeden diğerine geçilmemesi"
+              },
+              {
+                "key": "C",
+                "text": "Proje ilerledikten sonra gelen değişiklik maliyetinin düşük olması"
+              },
+              {
+                "key": "D",
+                "text": "Gereksinimlerin baştan net ve değişmez olduğu projelerde uygun olması"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Proje ilerledikten sonra gelen değişikliklerin maliyeti çok yüksektir, düşük değildir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Product Owner"
+              },
+              {
+                "key": "B",
+                "text": "Scrum Master"
+              },
+              {
+                "key": "C",
+                "text": "Geliştirme Ekibi"
+              },
+              {
+                "key": "D",
+                "text": "Proje Yöneticisi"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Scrum Master, sürecin önündeki engelleri kaldırır ve ilkelerin uygulanmasına rehberlik eder."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Scrum Toplantıları",
+            "question": "Notlara göre Günlük Scrum (Daily Standup) toplantısının süresi ne kadardır?",
+            "options": [
+              {
+                "key": "A",
+                "text": "15 dakika"
+              },
+              {
+                "key": "B",
+                "text": "30 dakika"
+              },
+              {
+                "key": "C",
+                "text": "45 dakika"
+              },
+              {
+                "key": "D",
+                "text": "1 saat"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Günlük Scrum toplantısı 15 dakikadır."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Çevik (Agile) Yaklaşım",
+            "question": "Çevik (Agile) geliştirme yaklaşımının temel amacı nedir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Yazılımı kısa yinelemeler (sprint) halinde, çalışan küçük parçalar üreterek ve kullanıcı geri bildirimini sürekli dahil ederek geliştirmektir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Toplantıları",
+            "question": "Scrum süreçlerinde ürün demosunun yapıldığı toplantı hangisidir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Sprint Gözden Geçirme (Review) toplantısıdır."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Şelale (Waterfall) Modeli\",\n    \"Çevik (Agile) Yaklaşım\",\n    \"Scrum Rolleri\",\n    \"Scrum Toplantıları\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Şelale (Waterfall) Modeli\",\n      \"question\": \"Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Doğrusal bir yaklaşım izlemesi\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Bir aşama bitmeden diğerine geçilmemesi\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Proje ilerledikten sonra gelen değişiklik maliyetinin düşük olması\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Gereksinimlerin baştan net ve değişmez olduğu projelerde uygun olması\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Proje ilerledikten sonra gelen değişikliklerin maliyeti çok yüksektir, düşük değildir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Scrum Rolleri\",\n      \"question\": \"Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Product Owner\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Scrum Master\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Geliştirme Ekibi\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Proje Yöneticisi\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Scrum Master, sürecin önündeki engelleri kaldırır ve ilkelerin uygulanmasına rehberlik eder.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Scrum Toplantıları\",\n      \"question\": \"Notlara göre Günlük Scrum (Daily Standup) toplantısının süresi ne kadardır?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"15 dakika\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"30 dakika\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"45 dakika\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"1 saat\"\n        }\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Günlük Scrum toplantısı 15 dakikadır.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Çevik (Agile) Yaklaşım\",\n      \"question\": \"Çevik (Agile) geliştirme yaklaşımının temel amacı nedir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Yazılımı kısa yinelemeler (sprint) halinde, çalışan küçük parçalar üreterek ve kullanıcı geri bildirimini sürekli dahil ederek geliştirmektir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Scrum Toplantıları\",\n      \"question\": \"Scrum süreçlerinde ürün demosunun yapıldığı toplantı hangisidir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Sprint Gözden Geçirme (Review) toplantısıdır.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.15,
+      "retries": 1,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": ""
+        },
+        {
+          "question_id": 2,
+          "answer": "A"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": ""
+        },
+        {
+          "question_id": 5,
+          "answer": "asdfghjkl bilmiyorum ya neyse"
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s05_empty_nonsense_r1",
+        "overall_score": 0,
+        "mcq_score": 0,
+        "open_ended_score": 0,
+        "coach_summary": "Merhaba! Bu sınavda hem çoktan seçmeli hem de açık uçlu sorularda bazı eksikliklerin olduğunu görüyoruz. Özellikle Scrum süreçleri ve SDLC modelleri üzerine biraz daha çalışman gerekiyor. Ders notlarını dikkatle tekrar gözden geçirerek pratik yaparsan bir sonraki seferde çok daha başarılı olacağına inanıyorum. Çalışmalarında başarılar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "C) Proje ilerledikten sonra gelen değişiklik maliyetinin düşük olması",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "code",
+            "feedback": "Şelale modelinde proje ilerledikten sonra gelen değişikliklerin maliyeti yüksek olur, düşük değildir."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?",
+            "student_answer": "A) Product Owner",
+            "correct_answer": "B) Scrum Master",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Scrum Toplantıları",
+            "question": "Notlara göre Günlük Scrum (Daily Standup) toplantısının süresi ne kadardır?",
+            "student_answer": "B) 30 dakika",
+            "correct_answer": "A) 15 dakika",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Notlara göre Günlük Scrum (Daily Standup) toplantısı 15 dakika sürer."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Çevik (Agile) Yaklaşım",
+            "question": "Çevik (Agile) geliştirme yaklaşımının temel amacı nedir?",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "Yazılımı kısa yinelemeler (sprint) halinde, çalışan küçük parçalar üreterek ve kullanıcı geri bildirimini sürekli dahil ederek geliştirmektir.",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "llm",
+            "feedback": "Bu soruyu boş bıraktın. Çevik (Agile) geliştirmenin temel amacının kısa yinelemeler (sprint) halinde çalışan parçalar üretmek ve kullanıcı geri bildirimini dahil etmek olduğunu ders notundan tekrar inceleyebilirsin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Toplantıları",
+            "question": "Scrum süreçlerinde ürün demosunun yapıldığı toplantı hangisidir?",
+            "student_answer": "asdfghjkl bilmiyorum ya neyse",
+            "correct_answer": "Sprint Gözden Geçirme (Review) toplantısıdır.",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "llm",
+            "feedback": "Cevabın anlamsız veya geçersiz olduğu için puan alamadın. Notlara göre ürün demosunun yapıldığı toplantı Sprint Gözden Geçirme (Review) toplantısıdır."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Scrum Rolleri ve Toplantıları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli ve açık uçlu sorularda Scrum rollerini ve toplantı sürelerini/amaçlarını karıştırmışsın."
+          },
+          {
+            "topic": "Şelale ve Çevik Yaklaşım",
+            "priority": "orta",
+            "reason": "Şelale modelinin maliyet özellikleri ve Çevik yaklaşımın temel amacı sorularında boş bırakmış veya hatalı seçim yapmışsın."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 0,
+            "status": "bos",
+            "feedback": "Bu soruyu boş bıraktın. Çevik (Agile) geliştirmenin temel amacının kısa yinelemeler (sprint) halinde çalışan parçalar üretmek ve kullanıcı geri bildirimini dahil etmek olduğunu ders notundan tekrar inceleyebilirsin."
+          },
+          {
+            "question_id": 5,
+            "score": 0,
+            "status": "yanlis",
+            "feedback": "Cevabın anlamsız veya geçersiz olduğu için puan alamadın. Notlara göre ürün demosunun yapıldığı toplantı Sprint Gözden Geçirme (Review) toplantısıdır."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Şelale modelinde proje ilerledikten sonra gelen değişikliklerin maliyeti yüksek olur, düşük değildir."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Notlara göre Günlük Scrum (Daily Standup) toplantısı 15 dakika sürer."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Scrum Rolleri ve Toplantıları",
+            "priority": "yuksek",
+            "reason": "Çoktan seçmeli ve açık uçlu sorularda Scrum rollerini ve toplantı sürelerini/amaçlarını karıştırmışsın."
+          },
+          {
+            "topic": "Şelale ve Çevik Yaklaşım",
+            "priority": "orta",
+            "reason": "Şelale modelinin maliyet özellikleri ve Çevik yaklaşımın temel amacı sorularında boş bırakmış veya hatalı seçim yapmışsın."
+          }
+        ],
+        "coach_summary": "Merhaba! Bu sınavda hem çoktan seçmeli hem de açık uçlu sorularda bazı eksikliklerin olduğunu görüyoruz. Özellikle Scrum süreçleri ve SDLC modelleri üzerine biraz daha çalışman gerekiyor. Ders notlarını dikkatle tekrar gözden geçirerek pratik yaparsan bir sonraki seferde çok daha başarılı olacağına inanıyorum. Çalışmalarında başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 0,\n      \"status\": \"bos\",\n      \"feedback\": \"Bu soruyu boş bıraktın. Çevik (Agile) geliştirmenin temel amacının kısa yinelemeler (sprint) halinde çalışan parçalar üretmek ve kullanıcı geri bildirimini dahil etmek olduğunu ders notundan tekrar inceleyebilirsin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 0,\n      \"status\": \"yanlis\",\n      \"feedback\": \"Cevabın anlamsız veya geçersiz olduğu için puan alamadın. Notlara göre ürün demosunun yapıldığı toplantı Sprint Gözden Geçirme (Review) toplantısıdır.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Şelale modelinde proje ilerledikten sonra gelen değişikliklerin maliyeti yüksek olur, düşük değildir.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Notlara göre Günlük Scrum (Daily Standup) toplantısı 15 dakika sürer.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Scrum Rolleri ve Toplantıları\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Çoktan seçmeli ve açık uçlu sorularda Scrum rollerini ve toplantı sürelerini/amaçlarını karıştırmışsın.\"\n    },\n    {\n      \"topic\": \"Şelale ve Çevik Yaklaşım\",\n      \"priority\": \"orta\",\n      \"reason\": \"Şelale modelinin maliyet özellikleri ve Çevik yaklaşımın temel amacı sorularında boş bırakmış veya hatalı seçim yapmışsın.\"\n    }\n  ],\n  \"coach_summary\": \"Merhaba! Bu sınavda hem çoktan seçmeli hem de açık uçlu sorularda bazı eksikliklerin olduğunu görüyoruz. Özellikle Scrum süreçleri ve SDLC modelleri üzerine biraz daha çalışman gerekiyor. Ders notlarını dikkatle tekrar gözden geçirerek pratik yaparsan bir sonraki seferde çok daha başarılı olacağına inanıyorum. Çalışmalarında başarılar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.31,
+      "retries": 1,
+      "response": {
+        "days_until_exam": 5,
+        "planned_days": 5,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Product Owner, Scrum Master ve Geliştirici rollerinin sorumluluklarını oku ve kavram haritası çıkar."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Sprint Planlama, Günlük Scrum, Sprint İnceleme ve Retrospektif toplantılarının sürelerini ve amaçlarını karşılaştırıp örnek soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale ve Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Şelale modelinin aşamalarını, maliyet özelliklerini ve geleneksel yapıdaki dezavantajlarını çalış."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale ve Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Çevik yaklaşımın temel ilkelerini, esneklik özelliklerini incele ve çıkmış soru tarzlarını çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Soru Çözümü",
+                "duration_minutes": 120,
+                "task": "Tüm eksik konuların özetlerini gözden geçir ve genel bir deneme sınavı çözerek eksiklerini kapat."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "5 günlük kısa ve yoğun bir maratonumuz var. Günlük 2 saatlik çalışmayla bu eksikleri rahatlıkla kapatabilirsin, harika iş çıkaracağına inanıyorum!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Product Owner, Scrum Master ve Geliştirici rollerinin sorumluluklarını oku ve kavram haritası çıkar."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Sprint Planlama, Günlük Scrum, Sprint İnceleme ve Retrospektif toplantılarının sürelerini ve amaçlarını karşılaştırıp örnek soru çöz."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale ve Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Şelale modelinin aşamalarını, maliyet özelliklerini ve geleneksel yapıdaki dezavantajlarını çalış."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale ve Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Çevik yaklaşımın temel ilkelerini, esneklik özelliklerini incele ve çıkmış soru tarzlarını çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Soru Çözümü",
+                "duration_minutes": 120,
+                "task": "Tüm eksik konuların özetlerini gözden geçir ve genel bir deneme sınavı çözerek eksiklerini kapat."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "5 günlük kısa ve yoğun bir maratonumuz var. Günlük 2 saatlik çalışmayla bu eksikleri rahatlıkla kapatabilirsin, harika iş çıkaracağına inanıyorum!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Rolleri ve Toplantıları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Product Owner, Scrum Master ve Geliştirici rollerinin sorumluluklarını oku ve kavram haritası çıkar.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Rolleri ve Toplantıları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Sprint Planlama, Günlük Scrum, Sprint İnceleme ve Retrospektif toplantılarının sürelerini ve amaçlarını karşılaştırıp örnek soru çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale ve Çevik Yaklaşım\",\n          \"duration_minutes\": 120,\n          \"task\": \"Şelale modelinin aşamalarını, maliyet özelliklerini ve geleneksel yapıdaki dezavantajlarını çalış.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale ve Çevik Yaklaşım\",\n          \"duration_minutes\": 120,\n          \"task\": \"Çevik yaklaşımın temel ilkelerini, esneklik özelliklerini incele ve çıkmış soru tarzlarını çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar ve Soru Çözümü\",\n          \"duration_minutes\": 120,\n          \"task\": \"Tüm eksik konuların özetlerini gözden geçir ve genel bir deneme sınavı çözerek eksiklerini kapat.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"5 günlük kısa ve yoğun bir maratonumuz var. Günlük 2 saatlik çalışmayla bu eksikleri rahatlıkla kapatabilirsin, harika iş çıkaracağına inanıyorum!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "nonsense_open_low_score": true,
+      "nonsense_weak_topics_found": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 16,
+    "total_checks": 16,
+    "notes": []
+  }
+}

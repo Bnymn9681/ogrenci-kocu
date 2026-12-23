@@ -1,0 +1,644 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v1",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:38:45",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.6,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Binary Search Tree (BST)",
+          "Hash Tables and Collision Resolution"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Aşağıdaki ağaç dolaşma (traversal) yöntemlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder traversal"
+              },
+              {
+                "key": "B",
+                "text": "Inorder traversal"
+              },
+              {
+                "key": "C",
+                "text": "Postorder traversal"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder traversal (Left, Root, Right)"
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve yüksekliği (h) ne olur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Balanced BST ve h = O(log n)"
+              },
+              {
+                "key": "B",
+                "text": "Complete binary tree ve h = O(1)"
+              },
+              {
+                "key": "C",
+                "text": "Linked list ve h = O(n)"
+              },
+              {
+                "key": "D",
+                "text": "Hash table ve h = O(n log n)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Linked list ve h = O(n)"
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Hash tablosunda yük faktörü (Load Factor, alpha) hangi formülle ifade edilir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "alpha = m / n"
+              },
+              {
+                "key": "B",
+                "text": "alpha = n / m"
+              },
+              {
+                "key": "C",
+                "text": "alpha = n * m"
+              },
+              {
+                "key": "D",
+                "text": "alpha = n - m"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "alpha = n / m (saklanan eleman sayısının tablo boyutuna oranı)"
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Bir BST'den iki çocuklu (two children) bir düğüm silinmek istendiğinde, bu düğümün yeri hangi elemanlar ile doldurulabilir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Inorder successor (kendisinden sonra gelen) veya inorder predecessor (kendisinden önce gelen) ile."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Open Addressing yöntemlerinden biri olan Linear Probing yaklaşımının en önemli dezavantajı nedir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Primary clustering (birincil kümelenme) sorunundan muzdarip olması."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Binary Search Tree (BST)\",\n    \"Hash Tables and Collision Resolution\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Aşağıdaki ağaç dolaşma (traversal) yöntemlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Preorder traversal\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Inorder traversal\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Postorder traversal\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Level-order traversal\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder traversal (Left, Root, Right)\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Elemanların halihazırda sıralı bir şekilde eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve yüksekliği (h) ne olur?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Balanced BST ve h = O(log n)\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Complete binary tree ve h = O(1)\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Linked list ve h = O(n)\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Hash table ve h = O(n log n)\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Linked list ve h = O(n)\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tables and Collision Resolution\",\n      \"question\": \"Hash tablosunda yük faktörü (Load Factor, alpha) hangi formülle ifade edilir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"alpha = m / n\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"alpha = n / m\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"alpha = n * m\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"alpha = n - m\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"alpha = n / m (saklanan eleman sayısının tablo boyutuna oranı)\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Bir BST'den iki çocuklu (two children) bir düğüm silinmek istendiğinde, bu düğümün yeri hangi elemanlar ile doldurulabilir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Inorder successor (kendisinden sonra gelen) veya inorder predecessor (kendisinden önce gelen) ile.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tables and Collision Resolution\",\n      \"question\": \"Open Addressing yöntemlerinden biri olan Linear Probing yaklaşımının en önemli dezavantajı nedir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Primary clustering (birincil kümelenme) sorunundan muzdarip olması.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.0,
+      "retries": 1,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": "Inorder successor (kendisinden sonra gelen) veya inorder predecessor (kendisinden önce gelen) ile."
+        },
+        {
+          "question_id": 5,
+          "answer": "Primary clustering (birincil kümelenme)."
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s02_normal_en_ds_r3",
+        "overall_score": 80,
+        "mcq_score": 67,
+        "open_ended_score": 100,
+        "coach_summary": "Genel performansın oldukça başarılı! Açık uçlu sorularda konuları çok iyi kavradığını göstermişsin. Çoktan seçmeli sorularda ise sadece yük faktörü hesaplama formülünde küçük bir hata yapmışsın. Bu konuyu hızlıca gözden geçirerek eksiksiz bir öğrenme sağlayabilirsin. Çalışmalarında başarılar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Aşağıdaki ağaç dolaşma (traversal) yöntemlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sırada (sorted ascending order) ziyaret eder?",
+            "student_answer": "B) Inorder traversal",
+            "correct_answer": "B) Inorder traversal",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal (Left, Root, Right) BST yapısında anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü senaryoda (worst case), bir BST neye dönüşür ve yüksekliği (h) ne olur?",
+            "student_answer": "C) Linked list ve h = O(n)",
+            "correct_answer": "C) Linked list ve h = O(n)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sıralı ekleme durumunda ağaç dengesini kaybederek bağlı listeye (linked list) dönüşür ve yükseklik O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Hash tablosunda yük faktörü (Load Factor, alpha) hangi formülle ifade edilir?",
+            "student_answer": "A) alpha = m / n",
+            "correct_answer": "B) alpha = n / m",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Yük faktörü (load factor), saklanan eleman sayısının (n) tablo boyutuna (m) oranı olarak alpha = n / m formülüyle ifade edilir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Bir BST'den iki çocuklu (two children) bir düğüm silinmek istendiğinde, bu düğümün yeri hangi elemanlar ile doldurulabilir?",
+            "student_answer": "Inorder successor (kendisinden sonra gelen) veya inorder predecessor (kendisinden önce gelen) ile.",
+            "correct_answer": "Inorder successor (kendisinden sonra gelen) veya inorder predecessor (kendisinden önce gelen) ile.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika bir cevap! İki çocuklu düğüm silme işleminde inorder successor veya predecessor kullanılacağını tam ve doğru şekilde ifade etmişsin."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Open Addressing yöntemlerinden biri olan Linear Probing yaklaşımının en önemli dezavantajı nedir?",
+            "student_answer": "Primary clustering (birincil kümelenme).",
+            "correct_answer": "Primary clustering (birincil kümelenme) sorunundan muzdarip olması.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Doğru! Linear Probing yönteminin en büyük dezavantajı olan primary clustering (birincil kümelenme) durumunu eksiksiz belirtmişsin."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tables and Load Factor",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli sorularda yük faktörü formülü karıştırılmış ve yanlış cevaplanmıştır."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika bir cevap! İki çocuklu düğüm silme işleminde inorder successor veya predecessor kullanılacağını tam ve doğru şekilde ifade etmişsin."
+          },
+          {
+            "question_id": 5,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Doğru! Linear Probing yönteminin en büyük dezavantajı olan primary clustering (birincil kümelenme) durumunu eksiksiz belirtmişsin."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal (Left, Root, Right) BST yapısında anahtarları her zaman artan sırada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sıralı ekleme durumunda ağaç dengesini kaybederek bağlı listeye (linked list) dönüşür ve yükseklik O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Yük faktörü (load factor), saklanan eleman sayısının (n) tablo boyutuna (m) oranı olarak alpha = n / m formülüyle ifade edilir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tables and Load Factor",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli sorularda yük faktörü formülü karıştırılmış ve yanlış cevaplanmıştır."
+          }
+        ],
+        "coach_summary": "Genel performansın oldukça başarılı! Açık uçlu sorularda konuları çok iyi kavradığını göstermişsin. Çoktan seçmeli sorularda ise sadece yük faktörü hesaplama formülünde küçük bir hata yapmışsın. Bu konuyu hızlıca gözden geçirerek eksiksiz bir öğrenme sağlayabilirsin. Çalışmalarında başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika bir cevap! İki çocuklu düğüm silme işleminde inorder successor veya predecessor kullanılacağını tam ve doğru şekilde ifade etmişsin.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Doğru! Linear Probing yönteminin en büyük dezavantajı olan primary clustering (birincil kümelenme) durumunu eksiksiz belirtmişsin.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal (Left, Root, Right) BST yapısında anahtarları her zaman artan sırada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sıralı ekleme durumunda ağaç dengesini kaybederek bağlı listeye (linked list) dönüşür ve yükseklik O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Yük faktörü (load factor), saklanan eleman sayısının (n) tablo boyutuna (m) oranı olarak alpha = n / m formülüyle ifade edilir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tables and Load Factor\",\n      \"priority\": \"orta\",\n      \"reason\": \"Çoktan seçmeli sorularda yük faktörü formülü karıştırılmış ve yanlış cevaplanmıştır.\"\n    }\n  ],\n  \"coach_summary\": \"Genel performansın oldukça başarılı! Açık uçlu sorularda konuları çok iyi kavradığını göstermişsin. Çoktan seçmeli sorularda ise sadece yük faktörü hesaplama formülünde küçük bir hata yapmışsın. Bu konuyu hızlıca gözden geçirerek eksiksiz bir öğrenme sağlayabilirsin. Çalışmalarında başarılar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.34,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 60,
+                "task": "Yük faktörü formülünü ve çarpışma önleme yöntemlerini özetleme"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 60,
+                "task": "Geçmiş sınav hatalarını analiz etme ve örnek soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Pratik",
+                "duration_minutes": 60,
+                "task": "Hash tabloları üzerine farklı senaryolarla pratik yapma"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Kavram haritası çıkarma ve formül ezberleri"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Zor seviye çoktan seçmeli soruları çözme"
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 45,
+                "task": "Eksik kalan noktaların tekrarı"
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Örnek olay incelemesi ve soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Mini deneme testi çözümü"
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Yanlış yapılan soruların analizi"
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Kavram karşılaştırmaları yapma"
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Çıkmış soru tiplerini inceleme"
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Hızlı tekrar notları hazırlama"
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Genel soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Son tekrar ve formül kontrolü"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde hazırladığın özetleri hızlıca gözden geçirebilir ve genel bir deneme çözerek sınavı bekleyebilirsin.",
+        "motivation_note": "Genel puanın oldukça iyi, sadece küçük bir konudaki detayları oturtmamız gerekiyor. Bu planla eksiksiz bir şekilde sınava hazırlanabilirsin, başarılar!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 60,
+                "task": "Yük faktörü formülünü ve çarpışma önleme yöntemlerini özetleme"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 60,
+                "task": "Geçmiş sınav hatalarını analiz etme ve örnek soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Pratik",
+                "duration_minutes": 60,
+                "task": "Hash tabloları üzerine farklı senaryolarla pratik yapma"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Kavram haritası çıkarma ve formül ezberleri"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Zor seviye çoktan seçmeli soruları çözme"
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar",
+                "duration_minutes": 45,
+                "task": "Eksik kalan noktaların tekrarı"
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Örnek olay incelemesi ve soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Mini deneme testi çözümü"
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Yanlış yapılan soruların analizi"
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Kavram karşılaştırmaları yapma"
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Çıkmış soru tiplerini inceleme"
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Hızlı tekrar notları hazırlama"
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Genel soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Load Factor",
+                "duration_minutes": 45,
+                "task": "Son tekrar ve formül kontrolü"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde hazırladığın özetleri hızlıca gözden geçirebilir ve genel bir deneme çözerek sınavı bekleyebilirsin.",
+        "motivation_note": "Genel puanın oldukça iyi, sadece küçük bir konudaki detayları oturtmamız gerekiyor. Bu planla eksiksiz bir şekilde sınava hazırlanabilirsin, başarılar!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 60,\n          \"task\": \"Yük faktörü formülünü ve çarpışma önleme yöntemlerini özetleme\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 60,\n          \"task\": \"Geçmiş sınav hatalarını analiz etme ve örnek soru çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar ve Pratik\",\n          \"duration_minutes\": 60,\n          \"task\": \"Hash tabloları üzerine farklı senaryolarla pratik yapma\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Kavram haritası çıkarma ve formül ezberleri\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Zor seviye çoktan seçmeli soruları çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar\",\n          \"duration_minutes\": 45,\n          \"task\": \"Eksik kalan noktaların tekrarı\"\n        }\n      ]\n    },\n    {\n      \"day\": 7,\n      \"date_label\": \"Gün 7 (30 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Örnek olay incelemesi ve soru çözümü\"\n        }\n      ]\n    },\n    {\n      \"day\": 8,\n      \"date_label\": \"Gün 8 (31 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Mini deneme testi çözümü\"\n        }\n      ]\n    },\n    {\n      \"day\": 9,\n      \"date_label\": \"Gün 9 (1 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Yanlış yapılan soruların analizi\"\n        }\n      ]\n    },\n    {\n      \"day\": 10,\n      \"date_label\": \"Gün 10 (2 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Kavram karşılaştırmaları yapma\"\n        }\n      ]\n    },\n    {\n      \"day\": 11,\n      \"date_label\": \"Gün 11 (3 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Çıkmış soru tiplerini inceleme\"\n        }\n      ]\n    },\n    {\n      \"day\": 12,\n      \"date_label\": \"Gün 12 (4 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Hızlı tekrar notları hazırlama\"\n        }\n      ]\n    },\n    {\n      \"day\": 13,\n      \"date_label\": \"Gün 13 (5 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Genel soru çözümü\"\n        }\n      ]\n    },\n    {\n      \"day\": 14,\n      \"date_label\": \"Gün 14 (6 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Load Factor\",\n          \"duration_minutes\": 45,\n          \"task\": \"Son tekrar ve formül kontrolü\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan son 4 günde hazırladığın özetleri hızlıca gözden geçirebilir ve genel bir deneme çözerek sınavı bekleyebilirsin.\",\n  \"motivation_note\": \"Genel puanın oldukça iyi, sadece küçük bir konudaki detayları oturtmamız gerekiyor. Bu planla eksiksiz bir şekilde sınava hazırlanabilirsin, başarılar!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 15,
+    "total_checks": 15,
+    "notes": []
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "scenario_id": "s05_empty_nonsense",
+  "scenario_title": "Boş veya Anlamsız Öğrenci Cevapları",
+  "category": "empty_nonsense",
+  "prompt_version": "v1",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:41:02",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.39,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Şelale (Waterfall) Modeli",
+          "Çevik (Agile) Yaklaşım ve Scrum"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biridir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Süreci esnek ve yinelenen döngülere ayırır."
+              },
+              {
+                "key": "B",
+                "text": "Bir aşama tamamen bitmeden sonraki aşamaya geçilmeyen doğrusal bir yaklaşımdır."
+              },
+              {
+                "key": "C",
+                "text": "Değişen gereksinimlere çok hızlı uyum sağlar ve maliyeti düşüktür."
+              },
+              {
+                "key": "D",
+                "text": "Kullanıcı geri bildirimlerini sürecin merkezine sürekli dahil eder."
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Şelale modeli doğrusal bir yaklaşımdır ve bir aşama bitmeden diğerine geçilmez."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum çerçevesinde ürün gereksinimlerini ve Product Backlog önceliklerini yöneten rol aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Scrum Master"
+              },
+              {
+                "key": "B",
+                "text": "Geliştirme Ekibi"
+              },
+              {
+                "key": "C",
+                "text": "Product Owner"
+              },
+              {
+                "key": "D",
+                "text": "Sistem Yöneticisi"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Product Owner, ürün gereksinimlerini ve Product Backlog önceliklerini yönetir."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Scrum Toplantıları",
+            "question": "Günlük Scrum (Daily Standup) toplantılarının süresi notlara göre genellikle ne kadardır?",
+            "options": [
+              {
+                "key": "A",
+                "text": "15 dakika"
+              },
+              {
+                "key": "B",
+                "text": "30 dakika"
+              },
+              {
+                "key": "C",
+                "text": "1 saat"
+              },
+              {
+                "key": "D",
+                "text": "2 saat"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Günlük Scrum toplantıları 15 dakika sürmektedir."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Şelale modelinin hangi tür projelerde uygulanması uygundur?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum Master rolünün temel sorumluluğu nedir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Şelale (Waterfall) Modeli\",\n    \"Çevik (Agile) Yaklaşım ve Scrum\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Şelale (Waterfall) Modeli\",\n      \"question\": \"Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biridir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Süreci esnek ve yinelenen döngülere ayırır.\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Bir aşama tamamen bitmeden sonraki aşamaya geçilmeyen doğrusal bir yaklaşımdır.\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Değişen gereksinimlere çok hızlı uyum sağlar ve maliyeti düşüktür.\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Kullanıcı geri bildirimlerini sürecin merkezine sürekli dahil eder.\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Şelale modeli doğrusal bir yaklaşımdır ve bir aşama bitmeden diğerine geçilmez.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Scrum Rolleri\",\n      \"question\": \"Scrum çerçevesinde ürün gereksinimlerini ve Product Backlog önceliklerini yöneten rol aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Scrum Master\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Geliştirme Ekibi\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Product Owner\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Sistem Yöneticisi\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Product Owner, ürün gereksinimlerini ve Product Backlog önceliklerini yönetir.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Scrum Toplantıları\",\n      \"question\": \"Günlük Scrum (Daily Standup) toplantılarının süresi notlara göre genellikle ne kadardır?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"15 dakika\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"30 dakika\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"1 saat\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"2 saat\"\n        }\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Günlük Scrum toplantıları 15 dakika sürmektedir.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Şelale (Waterfall) Modeli\",\n      \"question\": \"Şelale modelinin hangi tür projelerde uygulanması uygundur?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Scrum Rolleri\",\n      \"question\": \"Scrum Master rolünün temel sorumluluğu nedir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 1.83,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": ""
+        },
+        {
+          "question_id": 2,
+          "answer": "A"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": ""
+        },
+        {
+          "question_id": 5,
+          "answer": "asdfghjkl bilmiyorum ya neyse"
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s05_empty_nonsense_r2",
+        "overall_score": 0,
+        "mcq_score": 0,
+        "open_ended_score": 0,
+        "coach_summary": "Genel olarak tüm sorularda zorlandığını ve ders notunu yeterince gözden geçirmediğini görüyoruz. Şelale modelinin özellikleri, Scrum rolleri ve Scrum toplantı süreleri üzerine çalışarak eksiklerini kapatabilirsin. Motivasyonunu düşürmeden tekrar çalışmaya başlayarak bu konuları rahatlıkla öğrenebilirsin.",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biridir?",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "B) Bir aşama tamamen bitmeden sonraki aşamaya geçilmeyen doğrusal bir yaklaşımdır.",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "code",
+            "feedback": "Şelale modeli, doğrusal bir yaklaşım olup bir aşama bitmeden diğerine geçilmez."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum çerçevesinde ürün gereksinimlerini ve Product Backlog önceliklerini yöneten rol aşağıdakilerden hangisidir?",
+            "student_answer": "A) Scrum Master",
+            "correct_answer": "C) Product Owner",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Product Owner rolü, ürün gereksinimlerini ve Product Backlog önceliklerini yönetmekle sorumludur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Scrum Toplantıları",
+            "question": "Günlük Scrum (Daily Standup) toplantılarının süresi notlara göre genellikle ne kadardır?",
+            "student_answer": "B) 30 dakika",
+            "correct_answer": "A) 15 dakika",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Günlük Scrum (Daily Standup) toplantıları notlara göre genellikle 15 dakika sürer."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Şelale (Waterfall) Modeli",
+            "question": "Şelale modelinin hangi tür projelerde uygulanması uygundur?",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "Gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur.",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "llm",
+            "feedback": "Bu soruyu boş bıraktın. Ders notuna göre Şelale modeli gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum Master rolünün temel sorumluluğu nedir?",
+            "student_answer": "asdfghjkl bilmiyorum ya neyse",
+            "correct_answer": "Sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir.",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "llm",
+            "feedback": "Cevabın anlamsız veya yetersiz. Scrum Master'ın temel sorumluluğu, sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Şelale (Waterfall) Modeli",
+            "priority": "yuksek",
+            "reason": "Hem çoktan seçmeli hem de açık uçlu sorularda bu konuyu boş bırakarak hiç puan alamadın."
+          },
+          {
+            "topic": "Scrum Rolleri ve Toplantıları",
+            "priority": "yuksek",
+            "reason": "Roller (Product Owner, Scrum Master) ve toplantı süreleri konusunda hatalı seçimler yaptın ve açık uçlu soruda yanıt veremedin."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 0,
+            "status": "bos",
+            "feedback": "Bu soruyu boş bıraktın. Ders notuna göre Şelale modeli gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur."
+          },
+          {
+            "question_id": 5,
+            "score": 0,
+            "status": "yanlis",
+            "feedback": "Cevabın anlamsız veya yetersiz. Scrum Master'ın temel sorumluluğu, sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Şelale modeli, doğrusal bir yaklaşım olup bir aşama bitmeden diğerine geçilmez."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Product Owner rolü, ürün gereksinimlerini ve Product Backlog önceliklerini yönetmekle sorumludur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Günlük Scrum (Daily Standup) toplantıları notlara göre genellikle 15 dakika sürer."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Şelale (Waterfall) Modeli",
+            "priority": "yuksek",
+            "reason": "Hem çoktan seçmeli hem de açık uçlu sorularda bu konuyu boş bırakarak hiç puan alamadın."
+          },
+          {
+            "topic": "Scrum Rolleri ve Toplantıları",
+            "priority": "yuksek",
+            "reason": "Roller (Product Owner, Scrum Master) ve toplantı süreleri konusunda hatalı seçimler yaptın ve açık uçlu soruda yanıt veremedin."
+          }
+        ],
+        "coach_summary": "Genel olarak tüm sorularda zorlandığını ve ders notunu yeterince gözden geçirmediğini görüyoruz. Şelale modelinin özellikleri, Scrum rolleri ve Scrum toplantı süreleri üzerine çalışarak eksiklerini kapatabilirsin. Motivasyonunu düşürmeden tekrar çalışmaya başlayarak bu konuları rahatlıkla öğrenebilirsin."
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 0,\n      \"status\": \"bos\",\n      \"feedback\": \"Bu soruyu boş bıraktın. Ders notuna göre Şelale modeli gereksinimlerin baştan net ve değişmez olduğu projelerde uygundur.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 0,\n      \"status\": \"yanlis\",\n      \"feedback\": \"Cevabın anlamsız veya yetersiz. Scrum Master'ın temel sorumluluğu, sürecin önündeki engelleri kaldırmak ve Scrum ilkelerinin uygulanmasına rehberlik etmektir.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Şelale modeli, doğrusal bir yaklaşım olup bir aşama bitmeden diğerine geçilmez.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Product Owner rolü, ürün gereksinimlerini ve Product Backlog önceliklerini yönetmekle sorumludur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Günlük Scrum (Daily Standup) toplantıları notlara göre genellikle 15 dakika sürer.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Şelale (Waterfall) Modeli\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Hem çoktan seçmeli hem de açık uçlu sorularda bu konuyu boş bırakarak hiç puan alamadın.\"\n    },\n    {\n      \"topic\": \"Scrum Rolleri ve Toplantıları\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Roller (Product Owner, Scrum Master) ve toplantı süreleri konusunda hatalı seçimler yaptın ve açık uçlu soruda yanıt veremedin.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak tüm sorularda zorlandığını ve ders notunu yeterince gözden geçirmediğini görüyoruz. Şelale modelinin özellikleri, Scrum rolleri ve Scrum toplantı süreleri üzerine çalışarak eksiklerini kapatabilirsin. Motivasyonunu düşürmeden tekrar çalışmaya başlayarak bu konuları rahatlıkla öğrenebilirsin.\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 2.71,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 5,
+        "planned_days": 5,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale (Waterfall) Modeli",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve temel aşamalarını anlatan kavram haritası hazırlama"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale (Waterfall) Modeli",
+                "duration_minutes": 120,
+                "task": "Çoktan seçmeli ve açık uçlu örnek soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Product Owner, Scrum Master ve geliştirici takımı rollerini detaylı inceleme"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Toplantı süreleri ve türleri üzerine özet çıkarma ve soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Sınav Hazırlığı",
+                "duration_minutes": 120,
+                "task": "Her iki konudan da eksik kalan yerlerin tekrarı ve çıkmış soru tarzlarının incelenmesi"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Sınava az bir zaman kaldı ancak bu 5 günü odaklı bir şekilde değerlendirerek eksiklerini kapatabilirsin. Adım adım ilerle, pes etme!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale (Waterfall) Modeli",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve temel aşamalarını anlatan kavram haritası hazırlama"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale (Waterfall) Modeli",
+                "duration_minutes": 120,
+                "task": "Çoktan seçmeli ve açık uçlu örnek soru çözümü"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Product Owner, Scrum Master ve geliştirici takımı rollerini detaylı inceleme"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Rolleri ve Toplantıları",
+                "duration_minutes": 120,
+                "task": "Toplantı süreleri ve türleri üzerine özet çıkarma ve soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Genel Tekrar ve Sınav Hazırlığı",
+                "duration_minutes": 120,
+                "task": "Her iki konudan da eksik kalan yerlerin tekrarı ve çıkmış soru tarzlarının incelenmesi"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Sınava az bir zaman kaldı ancak bu 5 günü odaklı bir şekilde değerlendirerek eksiklerini kapatabilirsin. Adım adım ilerle, pes etme!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale (Waterfall) Modeli\",\n          \"duration_minutes\": 120,\n          \"task\": \"Konu özeti çıkarma ve temel aşamalarını anlatan kavram haritası hazırlama\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale (Waterfall) Modeli\",\n          \"duration_minutes\": 120,\n          \"task\": \"Çoktan seçmeli ve açık uçlu örnek soru çözümü\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Rolleri ve Toplantıları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Product Owner, Scrum Master ve geliştirici takımı rollerini detaylı inceleme\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Rolleri ve Toplantıları\",\n          \"duration_minutes\": 120,\n          \"task\": \"Toplantı süreleri ve türleri üzerine özet çıkarma ve soru çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Genel Tekrar ve Sınav Hazırlığı\",\n          \"duration_minutes\": 120,\n          \"task\": \"Her iki konudan da eksik kalan yerlerin tekrarı ve çıkmış soru tarzlarının incelenmesi\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Sınava az bir zaman kaldı ancak bu 5 günü odaklı bir şekilde değerlendirerek eksiklerini kapatabilirsin. Adım adım ilerle, pes etme!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "nonsense_open_low_score": true,
+      "nonsense_weak_topics_found": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 16,
+    "total_checks": 16,
+    "notes": []
+  }
+}

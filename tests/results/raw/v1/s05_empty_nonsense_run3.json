@@ -1,0 +1,459 @@
+{
+  "scenario_id": "s05_empty_nonsense",
+  "scenario_title": "Boş veya Anlamsız Öğrenci Cevapları",
+  "category": "empty_nonsense",
+  "prompt_version": "v1",
+  "run_index": 3,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:41:33",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.52,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Şelale (Waterfall) Modeli",
+          "Çevik (Agile) Yaklaşım",
+          "Scrum Rolleri ve Toplantıları"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Şelale Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Doğrusal bir yaklaşım izlemesi"
+              },
+              {
+                "key": "B",
+                "text": "Bir aşama bitmeden diğerine geçilmemesi"
+              },
+              {
+                "key": "C",
+                "text": "Projeye sonradan gelen değişikliklerin maliyetinin düşük olması"
+              },
+              {
+                "key": "D",
+                "text": "Gereksinimlerin baştan net ve değişmez olduğu projelerde uygun olması"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Proje ilerledikten sonra gelen değişikliklerin maliyeti Şelale modelinde çok yüksektir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Product Owner"
+              },
+              {
+                "key": "B",
+                "text": "Scrum Master"
+              },
+              {
+                "key": "C",
+                "text": "Geliştirme Ekibi"
+              },
+              {
+                "key": "D",
+                "text": "Proje Yöneticisi"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Scrum Master sürecin önündeki engelleri kaldırır ve Scrum ilkelerine rehberlik eder."
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Çevik Yaklaşım",
+            "question": "Çevik (Agile) geliştirme yaklaşımının temel amacı aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Tüm gereksinimleri projenin en başında kesin olarak bitirmek"
+              },
+              {
+                "key": "B",
+                "text": "Yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmek"
+              },
+              {
+                "key": "C",
+                "text": "Aşamalar arası geçişleri tamamen ortadan kaldırmak"
+              },
+              {
+                "key": "D",
+                "text": "Değişiklik maliyetlerini sabitlemek"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Yazılımı kısa yinelemeler halinde, çalışan küçük parçalar üreterek ve kullanıcı geri bildirimini sürekli dahil ederek geliştirmeyi amaçlar."
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Şelale Modeli Aşama Sıralaması",
+            "question": "Şelale (Waterfall) modelinde yazılım geliştirme sürecinin izlediği doğrusal aşamaları sırasıyla yazınız.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Gereksinim analizi, tasarım, kodlama, test, bakım"
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Toplantıları",
+            "question": "Metinde bahsedilen 4 temel Scrum toplantısının adını yazınız.",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Sprint Planlama, Günlük Scrum (Daily Standup), Sprint Gözden Geçirme (Review) ve Sprint Retrospektifi"
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Şelale (Waterfall) Modeli\",\n    \"Çevik (Agile) Yaklaşım\",\n    \"Scrum Rolleri ve Toplantıları\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Şelale Modeli\",\n      \"question\": \"Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Doğrusal bir yaklaşım izlemesi\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Bir aşama bitmeden diğerine geçilmemesi\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Projeye sonradan gelen değişikliklerin maliyetinin düşük olması\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Gereksinimlerin baştan net ve değişmez olduğu projelerde uygun olması\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Proje ilerledikten sonra gelen değişikliklerin maliyeti Şelale modelinde çok yüksektir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Scrum Rolleri\",\n      \"question\": \"Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Product Owner\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Scrum Master\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Geliştirme Ekibi\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Proje Yöneticisi\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Scrum Master sürecin önündeki engelleri kaldırır ve Scrum ilkelerine rehberlik eder.\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Çevik Yaklaşım\",\n      \"question\": \"Çevik (Agile) geliştirme yaklaşımının temel amacı aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Tüm gereksinimleri projenin en başında kesin olarak bitirmek\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmek\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Aşamalar arası geçişleri tamamen ortadan kaldırmak\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Değişiklik maliyetlerini sabitlemek\"\n        }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Yazılımı kısa yinelemeler halinde, çalışan küçük parçalar üreterek ve kullanıcı geri bildirimini sürekli dahil ederek geliştirmeyi amaçlar.\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Şelale Modeli Aşama Sıralaması\",\n      \"question\": \"Şelale (Waterfall) modelinde yazılım geliştirme sürecinin izlediği doğrusal aşamaları sırasıyla yazınız.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Gereksinim analizi, tasarım, kodlama, test, bakım\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Scrum Toplantıları\",\n      \"question\": \"Metinde bahsedilen 4 temel Scrum toplantısının adını yazınız.\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Sprint Planlama, Günlük Scrum (Daily Standup), Sprint Gözden Geçirme (Review) ve Sprint Retrospektifi\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.24,
+      "retries": 1,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": ""
+        },
+        {
+          "question_id": 2,
+          "answer": "A"
+        },
+        {
+          "question_id": 3,
+          "answer": "A"
+        },
+        {
+          "question_id": 4,
+          "answer": ""
+        },
+        {
+          "question_id": 5,
+          "answer": "asdfghjkl bilmiyorum ya neyse"
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s05_empty_nonsense_r3",
+        "overall_score": 0,
+        "mcq_score": 0,
+        "open_ended_score": 0,
+        "coach_summary": "Merhaba! Bu sınavda genel olarak SDLC, Şelale modeli ve Scrum konularında bazı eksikleriniz olduğunu görüyoruz. Boş bırakılan ve yanlış yapılan sorular konuları tekrar gözden geçirmeniz gerektiğini gösteriyor. Ders notlarını baştan dikkatlice inceleyerek kavramları pekiştirebilir ve sonraki denemelerde çok daha başarılı olabilirsin. Harika bir ivme yakalayacağına inanıyorum, pes etmeden çalışmaya devam et!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Şelale Modeli",
+            "question": "Aşağıdakilerden hangisi Şelale (Waterfall) modelinin özelliklerinden biri değildir?",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "C) Projeye sonradan gelen değişikliklerin maliyetinin düşük olması",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "code",
+            "feedback": "Şelale modelinde gereksinimler baştan net olmalıdır; projeye sonradan gelen değişikliklerin maliyeti oldukça yüksektir, düşük değildir."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Scrum Rolleri",
+            "question": "Scrum sürecinde sürecin önündeki engelleri kaldıran ve Scrum ilkelerinin uygulanmasına rehberlik eden rol hangisidir?",
+            "student_answer": "A) Product Owner",
+            "correct_answer": "B) Scrum Master",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır. Product Owner ise ürün gereksinimlerini ve öncelikleri yönetir."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Çevik Yaklaşım",
+            "question": "Çevik (Agile) geliştirme yaklaşımının temel amacı aşağıdakilerden hangisidir?",
+            "student_answer": "A) Tüm gereksinimleri projenin en başında kesin olarak bitirmek",
+            "correct_answer": "B) Yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmek",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Çevik (Agile) yaklaşımın temel amacı yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmektir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Şelale Modeli Aşama Sıralaması",
+            "question": "Şelale (Waterfall) modelinde yazılım geliştirme sürecinin izlediği doğrusal aşamaları sırasıyla yazınız.",
+            "student_answer": "(Boş bırakıldı)",
+            "correct_answer": "Gereksinim analizi, tasarım, kodlama, test, bakım",
+            "score": 0,
+            "status": "bos",
+            "graded_by": "llm",
+            "feedback": "Şelale modeli aşamaları sırasıyla gereksinim analizi, tasarım, kodlama, test ve bakım şeklindedir. Cevabınızı boş bıraktığınız için puan alamadınız."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Scrum Toplantıları",
+            "question": "Metinde bahsedilen 4 temel Scrum toplantısının adını yazınız.",
+            "student_answer": "asdfghjkl bilmiyorum ya neyse",
+            "correct_answer": "Sprint Planlama, Günlük Scrum (Daily Standup), Sprint Gözden Geçirme (Review) ve Sprint Retrospektifi",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "llm",
+            "feedback": "Anlamsız bir cevap yazdığınız için puan alamadınız. Metinde bahsedilen 4 temel Scrum toplantısı: Sprint Planlama, Günlük Scrum, Sprint Gözden Geçirme ve Sprint Retrospektifi'dir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Şelale Modeli",
+            "priority": "yuksek",
+            "reason": "Hem şelale modeli özellikleriyle ilgili çoktan seçmeli soruyu boş bıraktınız hem de modelin aşamalarını yazamadınız."
+          },
+          {
+            "topic": "Scrum Toplantıları ve Rolleri",
+            "priority": "yuksek",
+            "reason": "Scrum rolleri ve toplantıları ile ilgili soruları yanlış yanıtladınız veya boş bıraktınız."
+          },
+          {
+            "topic": "Çevik Yaklaşım",
+            "priority": "orta",
+            "reason": "Çevik yaklaşımın temel amacını şelale yaklaşımıyla karıştırarak yanlış seçim yaptınız."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 0,
+            "status": "bos",
+            "feedback": "Şelale modeli aşamaları sırasıyla gereksinim analizi, tasarım, kodlama, test ve bakım şeklindedir. Cevabınızı boş bıraktığınız için puan alamadınız."
+          },
+          {
+            "question_id": 5,
+            "score": 0,
+            "status": "yanlis",
+            "feedback": "Anlamsız bir cevap yazdığınız için puan alamadınız. Metinde bahsedilen 4 temel Scrum toplantısı: Sprint Planlama, Günlük Scrum, Sprint Gözden Geçirme ve Sprint Retrospektifi'dir."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Şelale modelinde gereksinimler baştan net olmalıdır; projeye sonradan gelen değişikliklerin maliyeti oldukça yüksektir, düşük değildir."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır. Product Owner ise ürün gereksinimlerini ve öncelikleri yönetir."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Çevik (Agile) yaklaşımın temel amacı yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmektir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Şelale Modeli",
+            "priority": "yuksek",
+            "reason": "Hem şelale modeli özellikleriyle ilgili çoktan seçmeli soruyu boş bıraktınız hem de modelin aşamalarını yazamadınız."
+          },
+          {
+            "topic": "Scrum Toplantıları ve Rolleri",
+            "priority": "yuksek",
+            "reason": "Scrum rolleri ve toplantıları ile ilgili soruları yanlış yanıtladınız veya boş bıraktınız."
+          },
+          {
+            "topic": "Çevik Yaklaşım",
+            "priority": "orta",
+            "reason": "Çevik yaklaşımın temel amacını şelale yaklaşımıyla karıştırarak yanlış seçim yaptınız."
+          }
+        ],
+        "coach_summary": "Merhaba! Bu sınavda genel olarak SDLC, Şelale modeli ve Scrum konularında bazı eksikleriniz olduğunu görüyoruz. Boş bırakılan ve yanlış yapılan sorular konuları tekrar gözden geçirmeniz gerektiğini gösteriyor. Ders notlarını baştan dikkatlice inceleyerek kavramları pekiştirebilir ve sonraki denemelerde çok daha başarılı olabilirsin. Harika bir ivme yakalayacağına inanıyorum, pes etmeden çalışmaya devam et!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 0,\n      \"status\": \"bos\",\n      \"feedback\": \"Şelale modeli aşamaları sırasıyla gereksinim analizi, tasarım, kodlama, test ve bakım şeklindedir. Cevabınızı boş bıraktığınız için puan alamadınız.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 0,\n      \"status\": \"yanlis\",\n      \"feedback\": \"Anlamsız bir cevap yazdığınız için puan alamadınız. Metinde bahsedilen 4 temel Scrum toplantısı: Sprint Planlama, Günlük Scrum, Sprint Gözden Geçirme ve Sprint Retrospektifi'dir.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Şelale modelinde gereksinimler baştan net olmalıdır; projeye sonradan gelen değişikliklerin maliyeti oldukça yüksektir, düşük değildir.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Scrum sürecinde engelleri kaldıran ve ilkelerin uygulanmasını sağlayan rol Scrum Master'dır. Product Owner ise ürün gereksinimlerini ve öncelikleri yönetir.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Çevik (Agile) yaklaşımın temel amacı yazılımı kısa yinelemeler halinde ve kullanıcı geri bildirimini dahil ederek geliştirmektir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Şelale Modeli\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Hem şelale modeli özellikleriyle ilgili çoktan seçmeli soruyu boş bıraktınız hem de modelin aşamalarını yazamadınız.\"\n    },\n    {\n      \"topic\": \"Scrum Toplantıları ve Rolleri\",\n      \"priority\": \"yuksek\",\n      \"reason\": \"Scrum rolleri ve toplantıları ile ilgili soruları yanlış yanıtladınız veya boş bıraktınız.\"\n    },\n    {\n      \"topic\": \"Çevik Yaklaşım\",\n      \"priority\": \"orta\",\n      \"reason\": \"Çevik yaklaşımın temel amacını şelale yaklaşımıyla karıştırarak yanlış seçim yaptınız.\"\n    }\n  ],\n  \"coach_summary\": \"Merhaba! Bu sınavda genel olarak SDLC, Şelale modeli ve Scrum konularında bazı eksikleriniz olduğunu görüyoruz. Boş bırakılan ve yanlış yapılan sorular konuları tekrar gözden geçirmeniz gerektiğini gösteriyor. Ders notlarını baştan dikkatlice inceleyerek kavramları pekiştirebilir ve sonraki denemelerde çok daha başarılı olabilirsin. Harika bir ivme yakalayacağına inanıyorum, pes etmeden çalışmaya devam et!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 1.63,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 5,
+        "planned_days": 5,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale Modeli",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve aşamalarını sırasıyla deftere yazma"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Şelale Modeli",
+                "duration_minutes": 120,
+                "task": "Modelin özellikleriyle ilgili en az 30 örnek soru çözme ve hataları analizi"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Toplantıları ve Rolleri",
+                "duration_minutes": 120,
+                "task": "Rolleri ve toplantı türlerini karşılaştırmalı tablo oluşturarak çalışma"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Scrum Toplantıları ve Rolleri",
+                "duration_minutes": 120,
+                "task": "Scrum senaryo soruları çözme ve kavram karşılaştırması yapma"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 120,
+            "sessions": [
+              {
+                "topic": "Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Şelale ve çevik yaklaşım farklarını inceleme, genel tekrar ve son eksik soru çözümleri"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir başlangıç yapabilirsin, sadece 5 günün var ama günlük 2 saati verimli kullanarak tüm eksiklerini kapatabilirsin. Başarılar dilerim!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale Modeli",
+                "duration_minutes": 120,
+                "task": "Konu özeti çıkarma ve aşamalarını sırasıyla deftere yazma"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Şelale Modeli",
+                "duration_minutes": 120,
+                "task": "Modelin özellikleriyle ilgili en az 30 örnek soru çözme ve hataları analizi"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Toplantıları ve Rolleri",
+                "duration_minutes": 120,
+                "task": "Rolleri ve toplantı türlerini karşılaştırmalı tablo oluşturarak çalışma"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Scrum Toplantıları ve Rolleri",
+                "duration_minutes": 120,
+                "task": "Scrum senaryo soruları çözme ve kavram karşılaştırması yapma"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Çevik Yaklaşım",
+                "duration_minutes": 120,
+                "task": "Şelale ve çevik yaklaşım farklarını inceleme, genel tekrar ve son eksik soru çözümleri"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Harika bir başlangıç yapabilirsin, sadece 5 günün var ama günlük 2 saati verimli kullanarak tüm eksiklerini kapatabilirsin. Başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale Modeli\",\n          \"duration_minutes\": 120,\n          \"task\": \"Konu özeti çıkarma ve aşamalarını sırasıyla deftere yazma\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Şelale Modeli\",\n          \"duration_minutes\": 120,\n          \"task\": \"Modelin özellikleriyle ilgili en az 30 örnek soru çözme ve hataları analizi\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Toplantıları ve Rolleri\",\n          \"duration_minutes\": 120,\n          \"task\": \"Rolleri ve toplantı türlerini karşılaştırmalı tablo oluşturarak çalışma\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Scrum Toplantıları ve Rolleri\",\n          \"duration_minutes\": 120,\n          \"task\": \"Scrum senaryo soruları çözme ve kavram karşılaştırması yapma\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Çevik Yaklaşım\",\n          \"duration_minutes\": 120,\n          \"task\": \"Şelale ve çevik yaklaşım farklarını inceleme, genel tekrar ve son eksik soru çözümleri\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Harika bir başlangıç yapabilirsin, sadece 5 günün var ama günlük 2 saati verimli kullanarak tüm eksiklerini kapatabilirsin. Başarılar dilerim!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "nonsense_open_low_score": true,
+      "nonsense_weak_topics_found": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 16,
+    "total_checks": 16,
+    "notes": []
+  }
+}

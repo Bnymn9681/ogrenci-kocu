@@ -1,0 +1,644 @@
+{
+  "scenario_id": "s02_normal_en_ds",
+  "scenario_title": "Normal Kullanım 2 (İngilizce Ders Notu — Data Structures: BST & Hash Tables)",
+  "category": "normal_en",
+  "prompt_version": "v1",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:38:11",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.98,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Binary Search Tree (BST)",
+          "Hash Tables and Collision Resolution"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Aşağıdaki ağaç gezinme (traversal) türlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sıralı (sorted ascending) şekilde ziyaret eder?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Preorder (Root, Left, Right)"
+              },
+              {
+                "key": "B",
+                "text": "Inorder (Left, Root, Right)"
+              },
+              {
+                "key": "C",
+                "text": "Postorder (Left, Right, Root)"
+              },
+              {
+                "key": "D",
+                "text": "Level-order traversal"
+              }
+            ],
+            "correct_option": "B",
+            "expected_answer": "Inorder traversal (Left, Root, Right)"
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum (worst case) senaryosunda, dengeli olmayan bir BST ağacının yüksekliği (h) ne olur?",
+            "options": [
+              {
+                "key": "A",
+                "text": "O(1)"
+              },
+              {
+                "key": "B",
+                "text": "O(log n)"
+              },
+              {
+                "key": "C",
+                "text": "O(n)"
+              },
+              {
+                "key": "D",
+                "text": "O(n log n)"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "O(n)"
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Hash tablosunda depolanan eleman sayısı (n) ile tablo boyutunun (m) oranını ifade eden yük faktörü (load factor) formülü aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "alpha = n / m"
+              },
+              {
+                "key": "B",
+                "text": "alpha = m / n"
+              },
+              {
+                "key": "C",
+                "text": "alpha = n * m"
+              },
+              {
+                "key": "D",
+                "text": "alpha = n - m"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "alpha = n / m"
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Bir Binary Search Tree (BST) içerisinde iki çocuğu olan bir düğüm silindiğinde, bu düğüm normalde hangi iki elemandan biriyle değiştirilir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Inorder successor (inorder ardılı) veya inorder predecessor (inorder öncülü) ile değiştirilir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Açık adresleme (Open Addressing) yöntemlerinden biri olan Linear Probing (Doğrusal Sokgulama) stratejisi hangi olumsuz durumdan muzdarip olabilir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Primary clustering (birincil yığılma) durumundan muzdarip olabilir."
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Binary Search Tree (BST)\",\n    \"Hash Tables and Collision Resolution\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Aşağıdaki ağaç gezinme (traversal) türlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sıralı (sorted ascending) şekilde ziyaret eder?\",\n      \"options\": [\n        { \"key\": \"A\", \"text\": \"Preorder (Root, Left, Right)\" },\n        { \"key\": \"B\", \"text\": \"Inorder (Left, Root, Right)\" },\n        { \"key\": \"C\", \"text\": \"Postorder (Left, Right, Root)\" },\n        { \"key\": \"D\", \"text\": \"Level-order traversal\" }\n      ],\n      \"correct_option\": \"B\",\n      \"expected_answer\": \"Inorder traversal (Left, Root, Right)\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum (worst case) senaryosunda, dengeli olmayan bir BST ağacının yüksekliği (h) ne olur?\",\n      \"options\": [\n        { \"key\": \"A\", \"text\": \"O(1)\" },\n        { \"key\": \"B\", \"text\": \"O(log n)\" },\n        { \"key\": \"C\", \"text\": \"O(n)\" },\n        { \"key\": \"D\", \"text\": \"O(n log n)\" }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"O(n)\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"Hash Tables and Collision Resolution\",\n      \"question\": \"Hash tablosunda depolanan eleman sayısı (n) ile tablo boyutunun (m) oranını ifade eden yük faktörü (load factor) formülü aşağıdakilerden hangisidir?\",\n      \"options\": [\n        { \"key\": \"A\", \"text\": \"alpha = n / m\" },\n        { \"key\": \"B\", \"text\": \"alpha = m / n\" },\n        { \"key\": \"C\", \"text\": \"alpha = n * m\" },\n        { \"key\": \"D\", \"text\": \"alpha = n - m\" }\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"alpha = n / m\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Binary Search Tree (BST)\",\n      \"question\": \"Bir Binary Search Tree (BST) içerisinde iki çocuğu olan bir düğüm silindiğinde, bu düğüm normalde hangi iki elemandan biriyle değiştirilir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Inorder successor (inorder ardılı) veya inorder predecessor (inorder öncülü) ile değiştirilir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"Hash Tables and Collision Resolution\",\n      \"question\": \"Açık adresleme (Open Addressing) yöntemlerinden biri olan Linear Probing (Doğrusal Sokgulama) stratejisi hangi olumsuz durumdan muzdarip olabilir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Primary clustering (birincil yığılma) durumundan muzdarip olabilir.\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 3.49,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "B"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Inorder successor (inorder ardılı) veya inorder predecessor (inorder öncülü) ile değiştirilir."
+        },
+        {
+          "question_id": 5,
+          "answer": "Primary clustering (birincil yığılma)."
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s02_normal_en_ds_r2",
+        "overall_score": 80,
+        "mcq_score": 67,
+        "open_ended_score": 100,
+        "coach_summary": "Genel olarak performansiniz oldukca basarili; acik uclu sorularin tumunde ders notuna tam uygun ve dogru yanitlar vermissiniz. Coktan secmeli sorularda ise yuk faktoru taniminda ufak bir karisiklik yasandigi gorulmektedir. Hash tablolari ve yuk faktoru kavramlarini kisaca tekrar ederek bu eksikligi hizla kapatabilirsiniz. Calismalarinizda basarilar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Aşağıdaki ağaç gezinme (traversal) türlerinden hangisi bir BST üzerindeki anahtarları her zaman artan sıralı (sorted ascending) şekilde ziyaret eder?",
+            "student_answer": "B) Inorder (Left, Root, Right)",
+            "correct_answer": "B) Inorder (Left, Root, Right)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Inorder traversal yontemi (Sol, Kok, Sag siralamasi) BST uzerindeki elemanlari her zaman artan sirada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Elemanların halihazırda sıralı bir şekilde eklendiği en kötü durum (worst case) senaryosunda, dengeli olmayan bir BST ağacının yüksekliği (h) ne olur?",
+            "student_answer": "C) O(n)",
+            "correct_answer": "C) O(n)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Sirali ekleme durumunda dengesiz BST bir bagli listeye (linked list) donusur ve yuksekligi O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Hash tablosunda depolanan eleman sayısı (n) ile tablo boyutunun (m) oranını ifade eden yük faktörü (load factor) formülü aşağıdakilerden hangisidir?",
+            "student_answer": "B) alpha = m / n",
+            "correct_answer": "A) alpha = n / m",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Yuk faktoru (load factor), depolanan eleman sayisinin (n) tablo boyutuna (m) orani olarak tanimlanir ve formulu alpha = n / m seklindedir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Binary Search Tree (BST)",
+            "question": "Bir Binary Search Tree (BST) içerisinde iki çocuğu olan bir düğüm silindiğinde, bu düğüm normalde hangi iki elemandan biriyle değiştirilir?",
+            "student_answer": "Inorder successor (inorder ardılı) veya inorder predecessor (inorder öncülü) ile değiştirilir.",
+            "correct_answer": "Inorder successor (inorder ardılı) veya inorder predecessor (inorder öncülü) ile değiştirilir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Cevabiniz tam ve dogrudur. İki cocuklu dugum silme isleminde inorder successor veya predecessor kullanildigini dogru ifade etmissiniz."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "Hash Tables and Collision Resolution",
+            "question": "Açık adresleme (Open Addressing) yöntemlerinden biri olan Linear Probing (Doğrusal Sokgulama) stratejisi hangi olumsuz durumdan muzdarip olabilir?",
+            "student_answer": "Primary clustering (birincil yığılma).",
+            "correct_answer": "Primary clustering (birincil yığılma) durumundan muzdarip olabilir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Harika! Linear probing yonteminin primary clustering (birincil yigilma) problemine yol actigini dogru sekilde belirtmissiniz."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tables and Collision Resolution",
+            "priority": "orta",
+            "reason": "Coktan secmeli sorularda yuk faktoru formulunde hata yapilmistir."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Cevabiniz tam ve dogrudur. İki cocuklu dugum silme isleminde inorder successor veya predecessor kullanildigini dogru ifade etmissiniz."
+          },
+          {
+            "question_id": 5,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Harika! Linear probing yonteminin primary clustering (birincil yigilma) problemine yol actigini dogru sekilde belirtmissiniz."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Inorder traversal yontemi (Sol, Kok, Sag siralamasi) BST uzerindeki elemanlari her zaman artan sirada ziyaret eder."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Sirali ekleme durumunda dengesiz BST bir bagli listeye (linked list) donusur ve yuksekligi O(n) olur."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Yuk faktoru (load factor), depolanan eleman sayisinin (n) tablo boyutuna (m) orani olarak tanimlanir ve formulu alpha = n / m seklindedir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "Hash Tables and Collision Resolution",
+            "priority": "orta",
+            "reason": "Coktan secmeli sorularda yuk faktoru formulunde hata yapilmistir."
+          }
+        ],
+        "coach_summary": "Genel olarak performansiniz oldukca basarili; acik uclu sorularin tumunde ders notuna tam uygun ve dogru yanitlar vermissiniz. Coktan secmeli sorularda ise yuk faktoru taniminda ufak bir karisiklik yasandigi gorulmektedir. Hash tablolari ve yuk faktoru kavramlarini kisaca tekrar ederek bu eksikligi hizla kapatabilirsiniz. Calismalarinizda basarilar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Cevabiniz tam ve dogrudur. İki cocuklu dugum silme isleminde inorder successor veya predecessor kullanildigini dogru ifade etmissiniz.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Harika! Linear probing yonteminin primary clustering (birincil yigilma) problemine yol actigini dogru sekilde belirtmissiniz.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Inorder traversal yontemi (Sol, Kok, Sag siralamasi) BST uzerindeki elemanlari her zaman artan sirada ziyaret eder.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Sirali ekleme durumunda dengesiz BST bir bagli listeye (linked list) donusur ve yuksekligi O(n) olur.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Yuk faktoru (load factor), depolanan eleman sayisinin (n) tablo boyutuna (m) orani olarak tanimlanir ve formulu alpha = n / m seklindedir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"Hash Tables and Collision Resolution\",\n      \"priority\": \"orta\",\n      \"reason\": \"Coktan secmeli sorularda yuk faktoru formulunde hata yapilmistir.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak performansiniz oldukca basarili; acik uclu sorularin tumunde ders notuna tam uygun ve dogru yanitlar vermissiniz. Coktan secmeli sorularda ise yuk faktoru taniminda ufak bir karisiklik yasandigi gorulmektedir. Hash tablolari ve yuk faktoru kavramlarini kisaca tekrar ederek bu eksikligi hizla kapatabilirsiniz. Calismalarinizda basarilar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 3.29,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 18,
+        "planned_days": 14,
+        "remaining_days_after_plan": 4,
+        "daily_max_minutes": 120,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Konu anlatımını tekrar etme ve yük faktörü formüllerini çıkarma"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Çarpışma çözme yöntemleri (Chaining ve Open Addressing) üzerine örnek soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Hatalı yapılan yük faktörü sorularını analiz etme ve tekrar çözme"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Karmaşık hash fonksiyonları ve karmaşıklık analizi çalışma"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Genel tekrar testi ve yanlış yapılan soruların çözümü"
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Çıkmış soru tarzı benzeri özgün sorular çözme"
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Kavram haritası çıkarma ve formül ezberlerini pekiştirme"
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Zamanlı mini deneme sınavı çözme"
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Eksik kalan noktaların üzerinden geçme ve notları gözden geçirme"
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Farklı kaynaklardan Collision Resolution problemleri çözme"
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Yük faktörü hesaplama pratikleri yapma"
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Genel tekrar ve hızlı formül taraması"
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Zor seviye sorularla kendini sınama"
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "total_minutes": 45,
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Genel özet ve son 14 günün değerlendirmesi"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde tüm notların üzerinden hızlıca geçerek genel bir tekrar yapabilir ve sınav simülasyonları çözebilirsin.",
+        "motivation_note": "Genel puanın oldukça iyi durumda, eksik olduğun tek konuyu da bu programla tamamen kapatacaksın. Harika bir iş çıkarıyorsun, aynen devam!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Konu anlatımını tekrar etme ve yük faktörü formüllerini çıkarma"
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Çarpışma çözme yöntemleri (Chaining ve Open Addressing) üzerine örnek soru çözme"
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Hatalı yapılan yük faktörü sorularını analiz etme ve tekrar çözme"
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Karmaşık hash fonksiyonları ve karmaşıklık analizi çalışma"
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 60,
+                "task": "Genel tekrar testi ve yanlış yapılan soruların çözümü"
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Çıkmış soru tarzı benzeri özgün sorular çözme"
+              }
+            ]
+          },
+          {
+            "day": 7,
+            "date_label": "Gün 7 (30 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Kavram haritası çıkarma ve formül ezberlerini pekiştirme"
+              }
+            ]
+          },
+          {
+            "day": 8,
+            "date_label": "Gün 8 (31 Aralık)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Zamanlı mini deneme sınavı çözme"
+              }
+            ]
+          },
+          {
+            "day": 9,
+            "date_label": "Gün 9 (1 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Eksik kalan noktaların üzerinden geçme ve notları gözden geçirme"
+              }
+            ]
+          },
+          {
+            "day": 10,
+            "date_label": "Gün 10 (2 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Farklı kaynaklardan Collision Resolution problemleri çözme"
+              }
+            ]
+          },
+          {
+            "day": 11,
+            "date_label": "Gün 11 (3 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Yük faktörü hesaplama pratikleri yapma"
+              }
+            ]
+          },
+          {
+            "day": 12,
+            "date_label": "Gün 12 (4 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Genel tekrar ve hızlı formül taraması"
+              }
+            ]
+          },
+          {
+            "day": 13,
+            "date_label": "Gün 13 (5 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Zor seviye sorularla kendini sınama"
+              }
+            ]
+          },
+          {
+            "day": 14,
+            "date_label": "Gün 14 (6 Ocak)",
+            "sessions": [
+              {
+                "topic": "Hash Tables and Collision Resolution",
+                "duration_minutes": 45,
+                "task": "Genel özet ve son 14 günün değerlendirmesi"
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": "Kalan son 4 günde tüm notların üzerinden hızlıca geçerek genel bir tekrar yapabilir ve sınav simülasyonları çözebilirsin.",
+        "motivation_note": "Genel puanın oldukça iyi durumda, eksik olduğun tek konuyu da bu programla tamamen kapatacaksın. Harika bir iş çıkarıyorsun, aynen devam!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 60,\n          \"task\": \"Konu anlatımını tekrar etme ve yük faktörü formüllerini çıkarma\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 60,\n          \"task\": \"Çarpışma çözme yöntemleri (Chaining ve Open Addressing) üzerine örnek soru çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Hatalı yapılan yük faktörü sorularını analiz etme ve tekrar çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Karmaşık hash fonksiyonları ve karmaşıklık analizi çalışma\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 60,\n          \"task\": \"Genel tekrar testi ve yanlış yapılan soruların çözümü\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Çıkmış soru tarzı benzeri özgün sorular çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 7,\n      \"date_label\": \"Gün 7 (30 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Kavram haritası çıkarma ve formül ezberlerini pekiştirme\"\n        }\n      ]\n    },\n    {\n      \"day\": 8,\n      \"date_label\": \"Gün 8 (31 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Zamanlı mini deneme sınavı çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 9,\n      \"date_label\": \"Gün 9 (1 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Eksik kalan noktaların üzerinden geçme ve notları gözden geçirme\"\n        }\n      ]\n    },\n    {\n      \"day\": 10,\n      \"date_label\": \"Gün 10 (2 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Farklı kaynaklardan Collision Resolution problemleri çözme\"\n        }\n      ]\n    },\n    {\n      \"day\": 11,\n      \"date_label\": \"Gün 11 (3 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Yük faktörü hesaplama pratikleri yapma\"\n        }\n      ]\n    },\n    {\n      \"day\": 12,\n      \"date_label\": \"Gün 12 (4 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Genel tekrar ve hızlı formül taraması\"\n        }\n      ]\n    },\n    {\n      \"day\": 13,\n      \"date_label\": \"Gün 13 (5 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Zor seviye sorularla kendini sınama\"\n        }\n      ]\n    },\n    {\n      \"day\": 14,\n      \"date_label\": \"Gün 14 (6 Ocak)\",\n      \"sessions\": [\n        {\n          \"topic\": \"Hash Tables and Collision Resolution\",\n          \"duration_minutes\": 45,\n          \"task\": \"Genel özet ve son 14 günün değerlendirmesi\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": \"Kalan son 4 günde tüm notların üzerinden hızlıca geçerek genel bir tekrar yapabilir ve sınav simülasyonları çözebilirsin.\",\n  \"motivation_note\": \"Genel puanın oldukça iyi durumda, eksik olduğun tek konuyu da bu programla tamamen kapatacaksın. Harika bir iş çıkarıyorsun, aynen devam!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true,
+      "plan_has_remaining_period_note": true
+    },
+    "passed_count": 15,
+    "total_checks": 15,
+    "notes": []
+  }
+}

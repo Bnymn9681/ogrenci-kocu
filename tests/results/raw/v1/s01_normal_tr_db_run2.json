@@ -1,0 +1,462 @@
+{
+  "scenario_id": "s01_normal_tr_db",
+  "scenario_title": "Normal Kullanım 1 (Türkçe — Veritabanı Normalizasyon ve ACID)",
+  "category": "normal_tr",
+  "prompt_version": "v1",
+  "run_index": 2,
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "LOW",
+  "timestamp": "2026-12-23T14:34:15",
+  "completed": true,
+  "error": null,
+  "steps": {
+    "quiz": {
+      "schema_valid": true,
+      "elapsed_sec": 2.35,
+      "retries": 1,
+      "parsed": {
+        "is_valid_notes": true,
+        "rejection_reason": null,
+        "detected_topics": [
+          "Normalizasyonun Amacı",
+          "Birinci Normal Form (1NF)",
+          "İkinci Normal Form (2NF)",
+          "Üçüncü Normal Form (3NF)",
+          "ACID Özellikleri"
+        ],
+        "questions": [
+          {
+            "id": 1,
+            "type": "mcq",
+            "topic": "Normalizasyonun Amacı",
+            "question": "Normalizasyon sürecinin temel amaçlarından biri aşağıdakilerden hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Veri tekrarını ve anomalileri azaltmak"
+              },
+              {
+                "key": "B",
+                "text": "Tablo boyutunu maksimum seviyeye çıkararak disk alanını doldurmak"
+              },
+              {
+                "key": "C",
+                "text": "İşlemleri yavaşlatmak"
+              },
+              {
+                "key": "D",
+                "text": "Atomik değerleri ortadan kaldırmak"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Veri tekrarını (redundancy) azaltmak ve ekleme, silme, güncelleme anomalilerini önlemektir."
+          },
+          {
+            "id": 2,
+            "type": "mcq",
+            "topic": "Normal Formlar",
+            "question": "Hangi normal formda anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması gerekir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "1NF"
+              },
+              {
+                "key": "B",
+                "text": "2NF"
+              },
+              {
+                "key": "C",
+                "text": "3NF"
+              },
+              {
+                "key": "D",
+                "text": "Hiçbiri"
+              }
+            ],
+            "correct_option": "C",
+            "expected_answer": "Üçüncü Normal Form (3NF)"
+          },
+          {
+            "id": 3,
+            "type": "mcq",
+            "topic": "ACID Özellikleri",
+            "question": "İşlemdeki adımların ya tamamının gerçekleşmesi ya da hiç gerçekleşmemesi ilkesini ifade eden ACID bileşeni hangisidir?",
+            "options": [
+              {
+                "key": "A",
+                "text": "Atomicity"
+              },
+              {
+                "key": "B",
+                "text": "Consistency"
+              },
+              {
+                "key": "C",
+                "text": "Isolation"
+              },
+              {
+                "key": "D",
+                "text": "Durability"
+              }
+            ],
+            "correct_option": "A",
+            "expected_answer": "Atomicity (Bölünmezlik)"
+          },
+          {
+            "id": 4,
+            "type": "open_ended",
+            "topic": "Normal Formlar",
+            "question": "Birinci Normal Form'a (1NF) göre tabloda her hücre hangi özellikte olmalıdır?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Her hücre atomik (bölünemez) tek bir değer içermelidir."
+          },
+          {
+            "id": 5,
+            "type": "open_ended",
+            "topic": "ACID Özellikleri",
+            "question": "Onaylanan (commit edilen) bir işlemin etkilerinin sistem çökmesi olsa bile kalıcı olarak saklanmasını sağlayan ACID özelliği hangisidir?",
+            "options": null,
+            "correct_option": null,
+            "expected_answer": "Durability (Kalıcılık)"
+          }
+        ]
+      },
+      "raw_text": "{\n  \"is_valid_notes\": true,\n  \"rejection_reason\": null,\n  \"detected_topics\": [\n    \"Normalizasyonun Amacı\",\n    \"Birinci Normal Form (1NF)\",\n    \"İkinci Normal Form (2NF)\",\n    \"Üçüncü Normal Form (3NF)\",\n    \"ACID Özellikleri\"\n  ],\n  \"questions\": [\n    {\n      \"id\": 1,\n      \"type\": \"mcq\",\n      \"topic\": \"Normalizasyonun Amacı\",\n      \"question\": \"Normalizasyon sürecinin temel amaçlarından biri aşağıdakilerden hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Veri tekrarını ve anomalileri azaltmak\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Tablo boyutunu maksimum seviyeye çıkararak disk alanını doldurmak\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"İşlemleri yavaşlatmak\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Atomik değerleri ortadan kaldırmak\"\n        }\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Veri tekrarını (redundancy) azaltmak ve ekleme, silme, güncelleme anomalilerini önlemektir.\"\n    },\n    {\n      \"id\": 2,\n      \"type\": \"mcq\",\n      \"topic\": \"Normal Formlar\",\n      \"question\": \"Hangi normal formda anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması gerekir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"1NF\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"2NF\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"3NF\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Hiçbiri\"\n        }\n      ],\n      \"correct_option\": \"C\",\n      \"expected_answer\": \"Üçüncü Normal Form (3NF)\"\n    },\n    {\n      \"id\": 3,\n      \"type\": \"mcq\",\n      \"topic\": \"ACID Özellikleri\",\n      \"question\": \"İşlemdeki adımların ya tamamının gerçekleşmesi ya da hiç gerçekleşmemesi ilkesini ifade eden ACID bileşeni hangisidir?\",\n      \"options\": [\n        {\n          \"key\": \"A\",\n          \"text\": \"Atomicity\"\n        },\n        {\n          \"key\": \"B\",\n          \"text\": \"Consistency\"\n        },\n        {\n          \"key\": \"C\",\n          \"text\": \"Isolation\"\n        },\n        {\n          \"key\": \"D\",\n          \"text\": \"Durability\"\n        }\n      ],\n      \"correct_option\": \"A\",\n      \"expected_answer\": \"Atomicity (Bölünmezlik)\"\n    },\n    {\n      \"id\": 4,\n      \"type\": \"open_ended\",\n      \"topic\": \"Normal Formlar\",\n      \"question\": \"Birinci Normal Form'a (1NF) göre tabloda her hücre hangi özellikte olmalıdır?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Her hücre atomik (bölünemez) tek bir değer içermelidir.\"\n    },\n    {\n      \"id\": 5,\n      \"type\": \"open_ended\",\n      \"topic\": \"ACID Özellikleri\",\n      \"question\": \"Onaylanan (commit edilen) bir işlemin etkilerinin sistem çökmesi olsa bile kalıcı olarak saklanmasını sağlayan ACID özelliği hangisidir?\",\n      \"options\": null,\n      \"correct_option\": null,\n      \"expected_answer\": \"Durability (Kalıcılık)\"\n    }\n  ]\n}"
+    },
+    "evaluate": {
+      "schema_valid": true,
+      "elapsed_sec": 2.27,
+      "retries": 0,
+      "submitted_answers": [
+        {
+          "question_id": 1,
+          "answer": "A"
+        },
+        {
+          "question_id": 2,
+          "answer": "C"
+        },
+        {
+          "question_id": 3,
+          "answer": "B"
+        },
+        {
+          "question_id": 4,
+          "answer": "Her hücre atomik (bölünemez) tek bir değer içermelidir."
+        },
+        {
+          "question_id": 5,
+          "answer": "Durability (Kalıcılık)."
+        }
+      ],
+      "response": {
+        "quiz_id": "v1_s01_normal_tr_db_r2",
+        "overall_score": 80,
+        "mcq_score": 67,
+        "open_ended_score": 100,
+        "coach_summary": "Genel olarak performansınız oldukça iyi; açık uçlu sorularda konuları çok net kavradığınızı gösterdiniz. Çoktan seçmeli soruların çoğunu doğru yanıtlamış olsanız da ACID bileşenleri arasındaki ince ayrıntıları (özellikle Atomicity ve Consistency farkını) tekrar gözden geçirmenizde fayda var. Çalışmalarınızda bu küçük eksikliği gidererek başarıyı yakalayabilirsiniz, başarılar dilerim!",
+        "evaluations": [
+          {
+            "question_id": 1,
+            "type": "mcq",
+            "topic": "Normalizasyonun Amacı",
+            "question": "Normalizasyon sürecinin temel amaçlarından biri aşağıdakilerden hangisidir?",
+            "student_answer": "A) Veri tekrarını ve anomalileri azaltmak",
+            "correct_answer": "A) Veri tekrarını ve anomalileri azaltmak",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Doğru. Normalizasyonun temel amacı veritabanındaki veri tekrarını ve güncelleme/ekleme anomalilerini azaltmaktır."
+          },
+          {
+            "question_id": 2,
+            "type": "mcq",
+            "topic": "Normal Formlar",
+            "question": "Hangi normal formda anahtar olmayan öznitelikler arasında geçişli bağımlılık (transitive dependency) bulunmaması gerekir?",
+            "student_answer": "C) 3NF",
+            "correct_answer": "C) 3NF",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "code",
+            "feedback": "Doğru. Üçüncü Normal Form'da (3NF) anahtar olmayan alanlar arasında geçişli bağımlılık olmamalıdır."
+          },
+          {
+            "question_id": 3,
+            "type": "mcq",
+            "topic": "ACID Özellikleri",
+            "question": "İşlemdeki adımların ya tamamının gerçekleşmesi ya da hiç gerçekleşmemesi ilkesini ifade eden ACID bileşeni hangisidir?",
+            "student_answer": "B) Consistency",
+            "correct_answer": "A) Atomicity",
+            "score": 0,
+            "status": "yanlis",
+            "graded_by": "code",
+            "feedback": "Yanlış yaptınız. 'Hep ya da hiç' ilkesi olarak bilinen ve adımların tamamının ya da hiçbiri gerçekleşmemesini sağlayan özellik Atomicity (Bölünmezlik) bileşenidir."
+          },
+          {
+            "question_id": 4,
+            "type": "open_ended",
+            "topic": "Normal Formlar",
+            "question": "Birinci Normal Form'a (1NF) göre tabloda her hücre hangi özellikte olmalıdır?",
+            "student_answer": "Her hücre atomik (bölünemez) tek bir değer içermelidir.",
+            "correct_answer": "Her hücre atomik (bölünemez) tek bir değer içermelidir.",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Cevabınız tamamen doğru. Birinci Normal Form için hücrelerin atomik değerler içermesi gerektiğini doğru bir şekilde ifade ettiniz."
+          },
+          {
+            "question_id": 5,
+            "type": "open_ended",
+            "topic": "ACID Özellikleri",
+            "question": "Onaylanan (commit edilen) bir işlemin etkilerinin sistem çökmesi olsa bile kalıcı olarak saklanmasını sağlayan ACID özelliği hangisidir?",
+            "student_answer": "Durability (Kalıcılık).",
+            "correct_answer": "Durability (Kalıcılık)",
+            "score": 100,
+            "status": "dogru",
+            "graded_by": "llm",
+            "feedback": "Tebrikler, sistem çökmesi durumunda bile verinin kalıcı olmasını sağlayan ACID özelliğini (Durability / Kalıcılık) eksiksiz ve doğru yanıtladınız."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "ACID Özellikleri",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli sorularda Atomicity ve Consistency kavramları karıştırılmıştır."
+          }
+        ],
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "open_ended_evaluations": [
+          {
+            "question_id": 4,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Cevabınız tamamen doğru. Birinci Normal Form için hücrelerin atomik değerler içermesi gerektiğini doğru bir şekilde ifade ettiniz."
+          },
+          {
+            "question_id": 5,
+            "score": 100,
+            "status": "dogru",
+            "feedback": "Tebrikler, sistem çökmesi durumunda bile verinin kalıcı olmasını sağlayan ACID özelliğini (Durability / Kalıcılık) eksiksiz ve doğru yanıtladınız."
+          }
+        ],
+        "mcq_feedbacks": [
+          {
+            "question_id": 1,
+            "feedback": "Doğru. Normalizasyonun temel amacı veritabanındaki veri tekrarını ve güncelleme/ekleme anomalilerini azaltmaktır."
+          },
+          {
+            "question_id": 2,
+            "feedback": "Doğru. Üçüncü Normal Form'da (3NF) anahtar olmayan alanlar arasında geçişli bağımlılık olmamalıdır."
+          },
+          {
+            "question_id": 3,
+            "feedback": "Yanlış yaptınız. 'Hep ya da hiç' ilkesi olarak bilinen ve adımların tamamının ya da hiçbiri gerçekleşmemesini sağlayan özellik Atomicity (Bölünmezlik) bileşenidir."
+          }
+        ],
+        "weak_topics": [
+          {
+            "topic": "ACID Özellikleri",
+            "priority": "orta",
+            "reason": "Çoktan seçmeli sorularda Atomicity ve Consistency kavramları karıştırılmıştır."
+          }
+        ],
+        "coach_summary": "Genel olarak performansınız oldukça iyi; açık uçlu sorularda konuları çok net kavradığınızı gösterdiniz. Çoktan seçmeli soruların çoğunu doğru yanıtlamış olsanız da ACID bileşenleri arasındaki ince ayrıntıları (özellikle Atomicity ve Consistency farkını) tekrar gözden geçirmenizde fayda var. Çalışmalarınızda bu küçük eksikliği gidererek başarıyı yakalayabilirsiniz, başarılar dilerim!"
+      },
+      "raw_text": "{\n  \"open_ended_evaluations\": [\n    {\n      \"question_id\": 4,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Cevabınız tamamen doğru. Birinci Normal Form için hücrelerin atomik değerler içermesi gerektiğini doğru bir şekilde ifade ettiniz.\"\n    },\n    {\n      \"question_id\": 5,\n      \"score\": 100,\n      \"status\": \"dogru\",\n      \"feedback\": \"Tebrikler, sistem çökmesi durumunda bile verinin kalıcı olmasını sağlayan ACID özelliğini (Durability / Kalıcılık) eksiksiz ve doğru yanıtladınız.\"\n    }\n  ],\n  \"mcq_feedbacks\": [\n    {\n      \"question_id\": 1,\n      \"feedback\": \"Doğru. Normalizasyonun temel amacı veritabanındaki veri tekrarını ve güncelleme/ekleme anomalilerini azaltmaktır.\"\n    },\n    {\n      \"question_id\": 2,\n      \"feedback\": \"Doğru. Üçüncü Normal Form'da (3NF) anahtar olmayan alanlar arasında geçişli bağımlılık olmamalıdır.\"\n    },\n    {\n      \"question_id\": 3,\n      \"feedback\": \"Yanlış yaptınız. 'Hep ya da hiç' ilkesi olarak bilinen ve adımların tamamının ya da hiçbiri gerçekleşmemesini sağlayan özellik Atomicity (Bölünmezlik) bileşenidir.\"\n    }\n  ],\n  \"weak_topics\": [\n    {\n      \"topic\": \"ACID Özellikleri\",\n      \"priority\": \"orta\",\n      \"reason\": \"Çoktan seçmeli sorularda Atomicity ve Consistency kavramları karıştırılmıştır.\"\n    }\n  ],\n  \"coach_summary\": \"Genel olarak performansınız oldukça iyi; açık uçlu sorularda konuları çok net kavradığınızı gösterdiniz. Çoktan seçmeli soruların çoğunu doğru yanıtlamış olsanız da ACID bileşenleri arasındaki ince ayrıntıları (özellikle Atomicity ve Consistency farkını) tekrar gözden geçirmenizde fayda var. Çalışmalarınızda bu küçük eksikliği gidererek başarıyı yakalayabilirsiniz, başarılar dilerim!\"\n}"
+    },
+    "plan": {
+      "schema_valid": true,
+      "elapsed_sec": 2.58,
+      "retries": 0,
+      "response": {
+        "days_until_exam": 6,
+        "planned_days": 6,
+        "remaining_days_after_plan": 0,
+        "daily_max_minutes": 150,
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "duration_check_passed": true,
+        "duration_violations": [],
+        "duration_adjusted_note": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "total_minutes": 90,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Atomicity ve Consistency kavramlarını detaylı oku ve aralarındaki farkları belirten bir kavram karşılaştırma tablosu haznele."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "total_minutes": 90,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Isolation ve Durability kavramlarını çalışıp eksik noktaları not al."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "total_minutes": 90,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Çoktan seçmeli ACID soruları çöz ve özellikle Atomicity-Consistency çeldiricilerini analiz et."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "total_minutes": 90,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Çıkmış soruları ve benzer senaryo tabanlı veritabanı sorularını çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "total_minutes": 90,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Önceki günlerde karıştırılan kavramlar üzerine hızlı bir tekrar yap ve mini deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "total_minutes": 60,
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 60,
+                "task": "Sınav öncesi son genel tekrar, özet notlara göz atma ve dinlenme."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Genel puanın oldukça iyi ve eksik olduğun konu tek bir odak noktası. Bu kısa sürede ACID özelliklerini kusursuz hale getirerek sınavda başarıyı yakalayacağına inanıyorum!",
+        "prompt_version": "v1"
+      },
+      "llm_parsed": {
+        "is_realistic": true,
+        "feasibility_warning": null,
+        "daily_plan": [
+          {
+            "day": 1,
+            "date_label": "Gün 1 (24 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Atomicity ve Consistency kavramlarını detaylı oku ve aralarındaki farkları belirten bir kavram karşılaştırma tablosu haznele."
+              }
+            ]
+          },
+          {
+            "day": 2,
+            "date_label": "Gün 2 (25 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Isolation ve Durability kavramlarını çalışıp eksik noktaları not al."
+              }
+            ]
+          },
+          {
+            "day": 3,
+            "date_label": "Gün 3 (26 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Çoktan seçmeli ACID soruları çöz ve özellikle Atomicity-Consistency çeldiricilerini analiz et."
+              }
+            ]
+          },
+          {
+            "day": 4,
+            "date_label": "Gün 4 (27 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Çıkmış soruları ve benzer senaryo tabanlı veritabanı sorularını çöz."
+              }
+            ]
+          },
+          {
+            "day": 5,
+            "date_label": "Gün 5 (28 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 90,
+                "task": "Önceki günlerde karıştırılan kavramlar üzerine hızlı bir tekrar yap ve mini deneme çöz."
+              }
+            ]
+          },
+          {
+            "day": 6,
+            "date_label": "Gün 6 (29 Aralık)",
+            "sessions": [
+              {
+                "topic": "ACID Özellikleri",
+                "duration_minutes": 60,
+                "task": "Sınav öncesi son genel tekrar, özet notlara göz atma ve dinlenme."
+              }
+            ]
+          }
+        ],
+        "remaining_period_note": null,
+        "motivation_note": "Genel puanın oldukça iyi ve eksik olduğun konu tek bir odak noktası. Bu kısa sürede ACID özelliklerini kusursuz hale getirerek sınavda başarıyı yakalayacağına inanıyorum!"
+      },
+      "raw_text": "{\n  \"is_realistic\": true,\n  \"feasibility_warning\": null,\n  \"daily_plan\": [\n    {\n      \"day\": 1,\n      \"date_label\": \"Gün 1 (24 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 90,\n          \"task\": \"Atomicity ve Consistency kavramlarını detaylı oku ve aralarındaki farkları belirten bir kavram karşılaştırma tablosu haznele.\"\n        }\n      ]\n    },\n    {\n      \"day\": 2,\n      \"date_label\": \"Gün 2 (25 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 90,\n          \"task\": \"Isolation ve Durability kavramlarını çalışıp eksik noktaları not al.\"\n        }\n      ]\n    },\n    {\n      \"day\": 3,\n      \"date_label\": \"Gün 3 (26 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 90,\n          \"task\": \"Çoktan seçmeli ACID soruları çöz ve özellikle Atomicity-Consistency çeldiricilerini analiz et.\"\n        }\n      ]\n    },\n    {\n      \"day\": 4,\n      \"date_label\": \"Gün 4 (27 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 90,\n          \"task\": \"Çıkmış soruları ve benzer senaryo tabanlı veritabanı sorularını çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 5,\n      \"date_label\": \"Gün 5 (28 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 90,\n          \"task\": \"Önceki günlerde karıştırılan kavramlar üzerine hızlı bir tekrar yap ve mini deneme çöz.\"\n        }\n      ]\n    },\n    {\n      \"day\": 6,\n      \"date_label\": \"Gün 6 (29 Aralık)\",\n      \"sessions\": [\n        {\n          \"topic\": \"ACID Özellikleri\",\n          \"duration_minutes\": 60,\n          \"task\": \"Sınav öncesi son genel tekrar, özet notlara göz atma ve dinlenme.\"\n        }\n      ]\n    }\n  ],\n  \"remaining_period_note\": null,\n  \"motivation_note\": \"Genel puanın oldukça iyi ve eksik olduğun konu tek bir odak noktası. Bu kısa sürede ACID özelliklerini kusursuz hale getirerek sınavda başarıyı yakalayacağına inanıyorum!\"\n}"
+    }
+  },
+  "evaluation": {
+    "passed_all": true,
+    "checks": {
+      "quiz_schema_valid": true,
+      "validity_flag_correct": true,
+      "exact_5_questions": true,
+      "exact_3mcq_2open": true,
+      "mcq_options_valid": true,
+      "quiz_turkish_output": true,
+      "eval_schema_valid": true,
+      "mcq_graded_by_code": true,
+      "open_graded_by_llm": true,
+      "overall_score_matches_code": true,
+      "plan_schema_valid": true,
+      "plan_day_count_exact": true,
+      "plan_daily_duration_within_limit": true,
+      "plan_realism_flag_correct": true
+    },
+    "passed_count": 14,
+    "total_checks": 14,
+    "notes": []
+  }
+}

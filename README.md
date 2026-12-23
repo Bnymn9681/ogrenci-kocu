@@ -1,8 +1,10 @@
-# Yapay Zeka Öğrenci Koçu
+# Yapay Zeka Destekli Öğrenci Koçu
+
+- **Hazırlayan:** Bünyamin Öztürk (`1306230104`)
+- **Ders:** Prompt Engineering Dönem Projesi (2026 Güz)
+- **DOCX Proje Raporu:** [`docs/Prompt_Rapor.docx`](docs/Prompt_Rapor.docx)
 
 Üniversite öğrencilerinin ders notlarından (`.txt`, `.md`, `.pdf` veya doğrudan metin) kişiselleştirilmiş **5 soruluk quiz**, **hibrit değerlendirme ve eksik konu analizi** ve **gerçekçi çalışma planı** üreten sade, mobil uyumlu web uygulaması.
-
-Prompt Engineering dersi dönem projesi olarak geliştirilmiştir.
 
 ---
 
@@ -14,15 +16,15 @@ Prompt Engineering dersi dönem projesi olarak geliştirilmiştir.
   - **Few-Shot Prompting:** Test ve demo konularından bağımsız (Bilgisayar Ağları & Big-O) kalibreli örnekler (`prompts/v2/`, `v3/`)
   - **Structured Output:** Gemini API `response_schema` + Pydantic doğrulaması
   - **Prompt Chaining:** Geçersiz notta zinciri durduran, çıktıları sonraki adıma aktaran 3 aşamalı boru hattı
-- **Hibrit Hesaplama ve Koruma (Kod + LLM):**
-  - Çoktan seçmeli (3 soru) puanlama, genel puan (`overall_score`), sınava kalan gün, en fazla 14 günlük plan ufku, günlük süre aşımı kontrolü ve `1..planned_days` gün sırası doğrulaması deterministik Python koduyla yapılır.
-  - Web uygulamasında plan gün sayısı/sırası eksik kalırsa plan bir kez yeniden üretilir; yine eksik kalırsa Türkçe uyarıyla sunulur (test scripti ilk ham çıktıyı ölçer).
+- **Hibrit Hesaplama ve Uygulama Korumaları (Kod + LLM):**
+  - Çoktan seçmeli (3 soru) puanlama, genel puan (`overall_score`), sınava kalan gün, en fazla 14 günlük plan ufku, günlük süre üst sınırı (`0,5–12` saat), `1..planned_days` gün sırası ve quiz ASCII Türkçe kontrolü deterministik Python koduyla yapılır.
+  - Web uygulamasında plan gün sayısı eksik kalırsa veya quiz tamamen ASCII Türkçe gelirse model 1 kez yeniden çağrılır; yine düzelmezse çıktı Türkçe uyarıyla gösterilir (test scripti ilk ham çıktıyı ölçer).
   - LLM yalnızca 2 açık uçlu soruyu puanlar, koçluk geri bildirimi yazar, eksik konuları çıkarır ve çalışma oturumlarını planlar.
 - **Güvenlik ve Kullanılabilirlik:**
   - Doğru cevaplar quiz gönderilene kadar tarayıcıya gönderilmez.
   - Model çıktıları sayfaya yalnızca düz metin (`textContent`) olarak basılır (HTML/XSS engelli).
   - İngilizce ders notu yüklense bile çıktılar Türkçe üretilir.
-  - "Örnek notla dene" düğmesi ile tek tıkla denenebilir.
+  - "Örnek notla dene" düğmesi ile tek tıkla denenebilir; arayüzde tutarlı `"sen"` dili kullanılır.
   - API anahtarı yalnızca sunucu tarafında `.env` içinde saklanır (`.gitignore` ile hariç tutulur).
 
 ---
@@ -31,8 +33,8 @@ Prompt Engineering dersi dönem projesi olarak geliştirilmiştir.
 
 - **Varsayılan model:** `gemini-3.5-flash-lite` (`.env` dosyasındaki `GEMINI_MODEL` ile değiştirilebilir)
 - **Varsayılan prompt sürümü:** `v3` (`PROMPT_VERSION` ile değiştirilebilir)
-- **Akıl yürütme düzeyi:** `GEMINI_THINKING_LEVEL=LOW` (bu modelde `temperature`/`top_p` yok sayılır; v1, v2 ve v3 testlerinde `LOW` sabitlenmiştir)
-- **Ücretsiz katman notu:** Google AI Studio ücretsiz katmanında kredi kartı gerekmez; proje bazlı kotalar dinamik yönetilir ve `gemini-3.5-flash-lite` için **yaklaşık 15 RPM / yaklaşık 500 RPD / yaklaşık 250.000 TPM** düzeyindedir (günlük kotalar Pasifik gece yarısı sıfırlanır; ücretsiz katman verileri Google ürün geliştirme için incelenebilir). Önceki nesil `gemini-2.5-flash` modeline erişim resmi sayfaya göre eski kullanıcılarla sınırlıdır.
+- **Akıl yürütme düzeyi:** `GEMINI_THINKING_LEVEL=LOW` (bu modelde `temperature`/`top_p` yok sayılır; `v1`, `v2` ve `v3` testlerinde `LOW` sabitlenmiştir)
+- **Ücretsiz katman notu:** Google AI Studio ücretsiz katmanında kredi kartı gerekmez. Kullanım kotaları **yaklaşık değerler olup hesaba ve zamana göre değişebilir; güncel sınırlar Google AI Studio Rate Limit panelinden kontrol edilmelidir**. Ücretsiz katmanda gönderilen veriler Google ürün geliştirme için incelenebilir. Önceki nesil `gemini-2.5-flash` modeline erişim resmi sayfaya göre eski kullanıcılarla sınırlıdır.
 
 ---
 
@@ -49,7 +51,7 @@ Prompt Engineering dersi dönem projesi olarak geliştirilmiştir.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 2. Bağımlılıkları kur
+# 2. Sabitlenmiş bağımlılıkları kur
 pip install -r requirements.txt
 
 # 3. Ortam değişkenlerini hazırla
@@ -70,7 +72,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 python3 -m venv .venv
 source .venv/bin/activate
 
-# 2. Bağımlılıkları kur
+# 2. Sabitlenmiş bağımlılıkları kur
 pip install -r requirements.txt
 
 # 3. Ortam değişkenlerini hazırla
@@ -88,9 +90,25 @@ Sunucu başladıktan sonra tarayıcıda **http://127.0.0.1:8000** adresini aç.
 
 ---
 
+## Ekran Görüntüleri
+
+| Ders Notu Girişi | Quiz Ekranı |
+| :---: | :---: |
+| ![Ders Notu Girişi](docs/images/01_ders_notu_girisi.png) | ![Quiz Ekranı](docs/images/02_quiz_ekrani.png) |
+
+| Değerlendirme ve Eksik Konular | Çalışma Planı |
+| :---: | :---: |
+| ![Değerlendirme ve Eksik Konular](docs/images/03_degerlendirme_eksikler.png) | ![Çalışma Planı](docs/images/04_calisma_plani.png) |
+
+| Geçersiz Not Hatası | Mobil Görünüm |
+| :---: | :---: |
+| ![Geçersiz Not Hatası](docs/images/05_gecersiz_not_hatasi.png) | ![Mobil Görünüm](docs/images/06_mobil_gorunum.png) |
+
+---
+
 ## Testleri Çalıştırma
 
-### 1. API Gerektirmeyen Birim Testleri (7 Test — Kodla Hesaplama ve Koruma)
+### 1. API Gerektirmeyen Birim Testleri (10 Test)
 ```bash
 # Windows: .\.venv\Scripts\python.exe -m unittest tests/test_unit.py -v
 # macOS/Linux:
@@ -106,8 +124,6 @@ python tests/run_tests.py --version all --runs 3
 python tests/compute_quality_metrics.py
 ```
 
-Ham çıktılar `tests/results/raw/<v1|v2|v3>/` altında, üçlü karşılaştırma ise `tests/results/comparison_v1_v2_v3.md` ve `tests/results/nitel_degerlendirme_onerisi.md` dosyalarında saklanır.
-
 ---
 
 ## Klasör Yapısı
@@ -115,13 +131,14 @@ Ham çıktılar `tests/results/raw/<v1|v2|v3>/` altında, üçlü karşılaştı
 ```text
 ├── app/
 │   ├── config.py              # .env, varsayılan sürüm (v3) ve sabit sınırlar
-│   ├── llm_client.py          # google-genai istemcisi, Structured Output ve Türkçe hata yönetimi
-│   ├── main.py                # FastAPI uçları, statik arayüz ve bellek içi oturumlar
+│   ├── llm_client.py          # google-genai istemcisi, Structured Output ve durum kodlu hata yönetimi
+│   ├── main.py                # FastAPI uçları (run_in_threadpool), statik arayüz ve oturumlar
 │   ├── note_parser.py         # Metin/.txt/.md/.pdf okuyucu ve uzunluk/boş PDF kontrolü
 │   ├── pipeline.py            # 3 adımlı prompt chaining + deterministik Python hesaplamaları/korumaları
 │   ├── prompt_loader.py       # prompts/ klasöründen sürümlü prompt okuyucu
 │   ├── sample_notes.py        # "Örnek notla dene" İşletim Sistemleri notu
-│   └── schemas.py             # Pydantic LLM ve API şemaları
+│   ├── schemas.py             # Pydantic LLM ve API şemaları
+│   └── text_quality.py        # Türkçe karakter (ASCII Türkçe) analiz modülü
 ├── prompts/
 │   ├── v1/                    # Few-shot olmayan başlangıç sistem promptları
 │   ├── v2/                    # Test bulguları + few-shot + veri/talimat sınırlı promptlar
@@ -137,15 +154,17 @@ Ham çıktılar `tests/results/raw/<v1|v2|v3>/` altında, üçlü karşılaştı
 │   ├── compute_quality_metrics.py # Ham çıktılardan ek kalite ölçütleri ve v1-v2-v3 raporu
 │   ├── analyze_results.py     # Derin nitel/nicel inceleme scripti
 │   ├── check_connection.py    # Tek istekli API bağlantı doğrulayıcı
-│   ├── test_unit.py           # Deterministik birim testleri (mock yalnızca test içinde)
+│   ├── test_unit.py           # Deterministik birim testleri (10 test)
 │   └── results/               # Ham JSON çıktıları, özetler ve karşılaştırmalar
 ├── docs/
-│   ├── rapor.md               # Proje raporu, sınırlılıklar ve gereksinim kontrol listesi
+│   ├── Prompt_Rapor.docx      # Teslime hazır Word proje raporu
+│   ├── rapor.md               # Markdown proje raporu, sınırlılıklar ve kontrol listesi
 │   ├── proje-rehberi.md       # Dosya dosya akış, teknikler ve 10 hoca sorusu
-│   └── kararlar.md            # Geliştirme kararları günlüğü
+│   ├── kararlar.md            # Geliştirme kararları günlüğü
+│   └── images/                # Gerçek API akışı ekran görüntüleri ve mimari diyagram
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
+├── requirements.txt           # .venv'de test edilmiş sabit sürümler
 └── README.md
 ```
 
@@ -153,9 +172,10 @@ Ham çıktılar `tests/results/raw/<v1|v2|v3>/` altında, üçlü karşılaştı
 
 ## Belgeler
 
-- [Proje Raporu, Sınırlılıklar ve Kontrol Listesi](docs/rapor.md)
+- [DOCX Proje Raporu](docs/Prompt_Rapor.docx)
+- [Markdown Proje Raporu, Sınırlılıklar ve Kontrol Listesi](docs/rapor.md)
 - [Proje Rehberi (Mimari, Teknikler ve 10 Hoca Sorusu)](docs/proje-rehberi.md)
 - [Prompt Değişiklik Günlüğü (v1 → v2 → v3)](prompts/changelog.md)
 - [Otomatik v1–v2–v3 Karşılaştırma ve Ek Kalite Ölçütleri](tests/results/comparison_v1_v2_v3.md)
-- [Nitel 1–5 Puan Önerileri (Kullanıcı Onayı Bekliyor)](tests/results/nitel_degerlendirme_onerisi.md)
+- [Nitel 1–5 Puan Önerileri (Öğrenci Onayı Bekliyor)](tests/results/nitel_degerlendirme_onerisi.md)
 - [Teknik Kararlar Günlüğü](docs/kararlar.md)
